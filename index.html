@@ -2151,6 +2151,330 @@ body.dark .cmdBadge.cmdExam{background:#2e1f5e;color:#ddd6fe;border-color:#7c3ae
  body.dark .starBadge.s2{background:#0d3745!important;color:#67e8f9!important;border-color:#0891b2!important}
 }
 /* ==========================================================================
+   10c · Visual Depth, Organized Menus, Cursor Spotlight, 3D Lift & Ripples
+   ========================================================================== */
+
+/* 1. Ambient Nebula Parallax & Specular Elevation Tokens */
+#glow{transition:transform .45s cubic-bezier(.16,1,.3,1);will-change:transform}
+:root{
+ --depth-card:0 1px 0 rgba(255,255,255,.82) inset,0 2px 5px rgba(15,35,70,.05),0 14px 32px -10px rgba(15,35,70,.11);
+ --depth-card-hover:0 1px 0 rgba(255,255,255,.92) inset,0 8px 18px -4px rgba(15,35,70,.09),0 22px 44px -12px rgba(24,72,186,.18);
+ --depth-panel:0 1px 0 rgba(255,255,255,.78) inset,0 4px 16px -4px rgba(15,35,70,.08);
+ --spot-color:rgba(37,99,235,.10);
+ --spot-hero:rgba(120,230,255,.22);
+}
+body.dark{
+ --depth-card:0 1px 0 rgba(175,212,255,.12) inset,0 3px 10px rgba(0,0,0,.35),0 18px 40px -12px rgba(0,0,0,.62);
+ --depth-card-hover:0 1px 0 rgba(185,220,255,.20) inset,0 10px 24px rgba(0,0,0,.45),0 26px 52px -12px rgba(0,0,0,.74);
+ --depth-panel:0 1px 0 rgba(175,212,255,.10) inset,0 8px 26px -6px rgba(0,0,0,.52);
+ --spot-color:rgba(110,175,255,.14);
+ --spot-hero:rgba(130,235,255,.20);
+}
+
+/* 2. Upgraded Layered Depth on Cards, Sidebar, Heroes & Welcome Banner */
+body:not(.dark) aside,
+body:not(.dark) article,
+body:not(.dark) nav.panel,
+body:not(.dark) .filters,
+body:not(.dark) .resume,
+body:not(.dark) .quick{
+ box-shadow:var(--depth-card);
+}
+body.dark aside,
+body.dark article,
+body.dark nav.panel,
+body.dark .filters,
+body.dark .resume,
+body.dark .quick{
+ box-shadow:var(--depth-card);
+}
+body:not(.dark) article:hover{
+ box-shadow:var(--depth-card-hover);
+ border-color:color-mix(in srgb,var(--blue) 32%,#bfd0e5);
+}
+body.dark article:hover{
+ box-shadow:var(--depth-card-hover);
+ border-color:#3f5e8c;
+}
+
+/* Richer Welcome & Hero Depth + Regal Midnight-Plum/Amber Past Exams Aurora */
+.welcome{
+ box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 20px 44px -16px rgba(10,30,82,.42);
+ background:
+  radial-gradient(ellipse at 18% 82%,rgba(14,165,233,.36),transparent 48%),
+  radial-gradient(ellipse at 85% 15%,rgba(139,92,246,.32),transparent 46%),
+  linear-gradient(112deg,#071936 0%,#0f357a 48%,#2d32a8 100%);
+}
+.welcome .intro{padding:26px 32px 27px 16px}
+.hubSection{margin-top:20px}
+.hero{
+ box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 14px 32px -12px rgba(10,30,82,.34);
+}
+.hero.examHero{
+ background:
+  radial-gradient(ellipse at 16% 52%,rgba(245,158,11,.34),transparent 48%),
+  radial-gradient(ellipse at 84% 18%,rgba(139,92,246,.38),transparent 46%),
+  linear-gradient(112deg,#140e2d 0%,#361860 44%,#7c2d12 84%,#b45309 100%);
+ box-shadow:0 1px 0 rgba(254,215,170,.22) inset,0 16px 34px -12px rgba(55,18,90,.42);
+}
+.hero.examHero small{color:#fde68a}
+
+/* 3. Organized Single-Line Header Navigation Pills & Sound Toggle Button */
+#app:not(.landing) header>.row:first-child,
+#app:not(.landing) header .settings{
+ flex-wrap:nowrap;gap:6px;min-width:0;
+}
+#app:not(.landing) header select[data-menu="lec"]{
+ max-width:170px;min-width:0;
+}
+.sectionLink{
+ display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+ min-height:34px;padding:4px 10px;border-radius:10px;
+ background:var(--soft);border:1px solid var(--line);
+ color:var(--ink);font-size:12px;font-weight:800;
+ transition:background .16s,border-color .16s,color .16s,transform .15s,box-shadow .16s;
+}
+.sectionLink:hover{
+ background:var(--tint);border-color:var(--blue);color:var(--blue);
+ transform:translateY(-1px);box-shadow:0 4px 10px rgba(37,99,235,.12);
+}
+.sectionLink.scopeSwitch{
+ background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 12%,var(--card)),var(--tint));
+ border-color:color-mix(in srgb,var(--blue) 32%,var(--line));
+ color:var(--blue)!important;
+}
+.sectionLink.scopeSwitch:hover{
+ background:var(--blue);color:#fff!important;border-color:var(--blue);
+}
+.hdrTool.soundBtn{
+ padding:5px 9px;min-width:35px;color:var(--sub);flex:none;
+}
+.hdrTool.soundBtn.is-on{
+ color:var(--good);background:var(--mint);
+ border-color:color-mix(in srgb,var(--good) 32%,var(--card));
+}
+.hdrTool.soundBtn.is-on:hover:enabled{
+ background:var(--good);color:#fff;border-color:var(--good);
+}
+.hdrTool.soundBtn.is-off{
+ opacity:.72;
+}
+@media(max-width:1420px){
+ #app:not(.landing) header .hdrTool kbd{display:none}
+ #app:not(.landing) header [data-a="theme"] .desktop{display:none}
+ #app:not(.landing) header .hdrTool{padding:5px 9px;font-size:12px}
+}
+@media(max-width:1180px){
+ .sectionLink{display:none!important}
+}
+
+/* 4. Reorganized Clean 2-Row Command Filter Bar (.filters) */
+.filters{
+ display:flex;flex-direction:column;align-items:stretch;gap:9px;
+ padding:10px 12px;border-radius:16px;
+}
+.filterTopRow{
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;
+}
+.filterTopRow .switch{flex:none}
+.filterTopRow .searchWrap{
+ flex:1 1 220px;max-width:none;min-width:170px;
+}
+.filters .filterMenus{
+ display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+ padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--line) 85%,transparent);
+ width:100%;
+}
+/* Unified clean select appearance across RTL & LTR dropdowns (beats 05-surface-polish specificity) */
+body:not(.dark) .filters select,
+body.dark .filters select{
+ appearance:none;-webkit-appearance:none;
+ padding-inline-start:12px;padding-inline-end:30px;
+ background-color:var(--soft);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475c7d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-position:left 10px center;
+ background-size:13px;
+ border-radius:11px;min-height:36px;font-size:12.5px;font-weight:800;
+ direction:rtl;text-align:right;
+ transition:border-color .16s,background-color .16s,box-shadow .16s,transform .14s;
+}
+.filters select[data-menu="topic"],
+.filters select[data-menu="source"]{
+ max-width:230px;
+}
+body:not(.dark) .filters select:hover,
+body.dark .filters select:hover{
+ border-color:var(--blue);background-color:var(--tint);color:var(--blue);
+ transform:translateY(-1px);
+}
+body:not(.dark) .filters select:focus,
+body.dark .filters select:focus{
+ background-color:var(--card);border-color:var(--blue);
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent);outline:none;
+}
+body.dark .filters select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239bb6dc' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.filters .clear{
+ margin-inline-start:auto;min-height:36px;padding:5px 12px;border-radius:11px;
+}
+
+/* 5. Mouse-Reactive Cursor Spotlight Sheen (Zero Layout Shift, GPU-Accelerated) */
+.welcome,.hero,.homeTile,.syllabus .route,.resume,.reviewLink,article,.fCard,.eqTile{
+ position:relative;
+}
+.welcome::after,.hero::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ opacity:0;transition:opacity .32s ease;z-index:0;
+ background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),var(--spot-hero),transparent 62%);
+}
+.welcome>.intro,.hero>div{position:relative;z-index:1}
+.welcome.is-lit::after,.hero.is-lit::after{opacity:1}
+
+.homeTile::before,.syllabus .route::before,.resume::before,.reviewLink::before,article::before,.fCard::before,.eqTile::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ opacity:0;transition:opacity .28s ease;z-index:0;
+ background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),var(--spot-color),transparent 65%);
+}
+.syllabus .route::before{
+ background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--tone,var(--blue)) 16%,transparent),transparent 66%);
+}
+.homeTile::before{
+ background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--color,var(--blue)) 14%,transparent),transparent 65%);
+}
+.homeTile.is-lit::before,.syllabus .route.is-lit::before,.resume.is-lit::before,.reviewLink.is-lit::before,article.is-lit::before,.fCard.is-lit::before,.eqTile.is-lit::before{
+ opacity:1;
+}
+/* Ensure content stays cleanly above spotlight pseudo-element */
+.homeTile>*,.syllabus .route>*,.resume>*,.reviewLink>*,.fCard>*,.eqTile>*{position:relative;z-index:1}
+
+/* 6. Whisper-Subtle 3D Micro-Tilt on Standalone Navigation Cards (Desktop Pointer Only) */
+@media(hover:hover) and (pointer:fine){
+ .homeTile,.syllabus .route,.reviewLink{
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .22s ease;
+  will-change:transform;
+ }
+ .homeTile.is-tilting,.syllabus .route.is-tilting{
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);
+ }
+ .reviewLink.is-tilting{
+  transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);
+ }
+ .homeTile:hover{
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 38px -12px color-mix(in srgb,var(--color) 28%,rgba(15,35,70,.24));
+ }
+ body.dark .homeTile:hover{
+  box-shadow:0 1px 0 rgba(185,220,255,.18) inset,0 22px 44px -10px rgba(0,0,0,.72),0 0 28px -8px color-mix(in srgb,var(--color) 38%,transparent);
+ }
+ .syllabus .route:hover{
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 16px 34px -10px color-mix(in srgb,var(--tone) 24%,rgba(15,35,70,.20));
+ }
+ body.dark .syllabus .route:hover{
+  box-shadow:0 1px 0 rgba(185,220,255,.16) inset,0 20px 40px -10px rgba(0,0,0,.7),0 0 24px -8px color-mix(in srgb,var(--tone) 34%,transparent);
+ }
+}
+
+/* 7. Tactile Button Press Micro-Ripple Wave */
+button.primary,.startLecture,a.homeTile strong,.solActions button,.rating button,.fTab,.hdrTool,.iconPill,.hsPill{
+ position:relative;overflow:hidden;
+}
+.uiRipple{
+ position:absolute;border-radius:50%;pointer-events:none;
+ background:currentColor;opacity:.22;
+ transform:scale(0);
+ animation:uiRippleOut .44s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes uiRippleOut{
+ to{transform:scale(1);opacity:0}
+}
+
+/* 8. Animated Progress Track Shimmer & Refined Sidebar Polish */
+.track i{
+ position:relative;overflow:hidden;
+}
+.track i::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.38) 50%,transparent 75%);
+ animation:trackShine 3.2s ease-in-out infinite;
+}
+@keyframes trackShine{
+ 0%{transform:translateX(120%)}
+ 55%,100%{transform:translateX(-120%)}
+}
+aside .map button{
+ transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,border-color .16s ease,background .16s ease;
+}
+@media(hover:hover){
+ aside .map button:hover:enabled{
+  transform:translateY(-2px) scale(1.07);
+  box-shadow:0 4px 10px rgba(37,99,235,.18);
+  z-index:2;
+ }
+}
+aside .brand .logo{
+ transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;
+}
+aside .brand:hover .logo{
+ transform:rotate(-6deg) scale(1.06);
+ box-shadow:0 6px 16px rgba(37,99,235,.38);
+}
+
+/* 9. Hub Icon Badges Depth & PageLinks Polish */
+.hubSecIcon{
+ box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 18px -4px rgba(15,35,70,.24);
+ transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.hubSectionHead:hover .hubSecIcon{transform:rotate(-5deg) scale(1.06)}
+.pageLinks a,.rootLink{
+ transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,color .16s ease,background .16s ease;
+}
+@media(hover:hover){
+ .pageLinks a:hover,.rootLink:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px -3px rgba(37,99,235,.18);
+ }
+}
+
+/* 10. Mobile & Compact Responsive Safety (Zero Overflow on 390px / 360px) */
+@media(max-width:850px){
+ .filters{padding:8px 9px;gap:7px}
+ .filterTopRow{gap:6px}
+ .filterTopRow .switch{width:100%;justify-content:center}
+ .filterTopRow .switch button{flex:1}
+ .filterTopRow .searchWrap{flex:1 1 100%;min-width:0}
+ .filters .filterMenus{padding-top:6px;gap:5px}
+ .filters select{font-size:12px;min-height:34px;padding-inline-end:26px}
+}
+@media(max-width:540px){
+ .hdrTool.soundBtn{padding:5px 6px;min-width:30px}
+ #app:not(.landing) header .hdrTool{min-width:30px;padding:5px 6px}
+ #app:not(.landing) header [data-a="theme"]{min-width:30px;padding:5px 6px}
+ #app:not(.landing) header select[data-menu="lec"]{min-width:74px!important;font-size:12px;padding:5px 6px}
+ #app:not(.landing) header .settings{gap:3px}
+ #app:not(.landing) header>.row:first-child{gap:3px}
+}
+@media(max-width:380px){
+ #app.landing header .hdrTool.soundBtn{min-width:29px;padding:4px 5px}
+ #app:not(.landing) header .hdrTool.soundBtn{min-width:28px;padding:4px 5px}
+ #app:not(.landing) header .hdrTool,#app:not(.landing) header [data-a="theme"]{min-width:28px;padding:4px 5px}
+ #app:not(.landing) header select[data-menu="lec"]{min-width:64px!important;font-size:11.5px;padding:4px 5px}
+}
+
+/* 11. Reduced Motion & Print Total Isolation */
+@media(prefers-reduced-motion:reduce){
+ #glow,.homeTile,.syllabus .route,.reviewLink,.track i::after{animation:none!important;transition:none!important;transform:none!important}
+ .uiRipple{display:none!important}
+}
+@media print{
+ .welcome::after,.hero::after,.homeTile::before,.syllabus .route::before,.resume::before,.reviewLink::before,article::before,.fCard::before,.eqTile::before,.uiRipple,.track i::after{
+  display:none!important;
+ }
+ .homeTile,.syllabus .route,.reviewLink,article,aside{
+  transform:none!important;box-shadow:none!important;
+ }
+}
+/* ==========================================================================
    MASTER AUTHORITATIVE @media print (100% Theme-Faithful: Dark PDF & Light PDF)
    ========================================================================== */
 @media print{
@@ -2451,7 +2775,9 @@ const paths = {
   chart: 'M4 20V10M11 20V4M18 20v-7',
   star: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
   award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM8.21 13.89 7 23l5-3 5 3-1.21-9.12',
-  archive: 'M3 4h18v4H3zM5 8v12h14V8M10 12h4'
+  archive: 'M3 4h18v4H3zM5 8v12h14V8M10 12h4',
+  volOn: 'M11 5 6 9H2v6h4l5 4V5ZM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14',
+  volOff: 'M11 5 6 9H2v6h4l5 4V5ZM23 9l-6 6M17 9l6 6'
 };
 
 const icon = k => k && paths[k]
@@ -2477,6 +2803,7 @@ let s = {
   positions: {},
   id: bank[0]?.id || '',
   dark: false,
+  sound: true,
   size: 100,
   mode: 'focus',
   scope: 'course',
@@ -2550,6 +2877,7 @@ function sanitizeState() {
   s.positions = s.positions && typeof s.positions === 'object' && !Array.isArray(s.positions) ? s.positions : {};
   s.order = Array.isArray(s.order) ? s.order.filter(id => byId(id)) : [];
   s.dark = !!s.dark;
+  s.sound = s.sound !== false;
   s.size = Number.isFinite(+s.size) ? Math.min(150, Math.max(80, Math.round(+s.size / 10) * 10)) : 100;
   s.mode = s.mode === 'all' ? 'all' : 'focus';
   s.scope = s.scope === 'exams' && hasPastExams ? 'exams' : 'course';
@@ -2622,7 +2950,7 @@ window.addEventListener('storage', e => {
     if (!incoming || typeof incoming !== 'object') return;
     const curLec = s.lecture, curId = s.id, curMode = s.mode, curScope = s.scope;
     s.partial = incoming.partial || {};
-    for (const k of ['answers', 'flags', 'ink', 'notes', 'sheets', 'positions', 'last', 'dark', 'size', 'order']) {
+    for (const k of ['answers', 'flags', 'ink', 'notes', 'sheets', 'positions', 'last', 'dark', 'sound', 'size', 'order']) {
       if (k in incoming) s[k] = incoming[k];
     }
     s.lecture = curLec; s.id = curId; s.mode = curMode; s.scope = curScope;
@@ -4046,7 +4374,6 @@ function readPosition() {
   const hh = app.querySelector('header')?.offsetHeight;
   if (hh) {
     document.documentElement.style.setProperty('--mHudTop', (hh + 5) + 'px');
-    document.documentElement.style.setProperty('--navH', hh + 'px');
   }
   const height = document.documentElement.scrollHeight - innerHeight;
   document.getElementById('reading').style.transform = 'scaleX(' + (height > 0 ? Math.min(1, scrollY / height) : 0) + ')';
@@ -4374,7 +4701,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && ti
 
 function settings() {
   const hasFormulas = F.formulaGuide && FORMULA_TABS.length > 0;
-  return `<div class="row settings">${btn('cmd', '<span class="lbl-lg">بحث</span><kbd>Ctrl+K</kbd>', 'search', 'hdrTool', 'title="بحث سريع في كل الأسئلة (Ctrl+K)" aria-label="بحث سريع"')}${hasFormulas ? btn('formulas', '<span class="lbl-lg">' + escHtml(UI.formulaBtnLabel || 'القوانين') + '</span>', 'sigma', 'hdrTool formulaBtn', 'title="' + escHtml(UI.formulaCmdTitle || 'المرجع السريع') + ' (L)" aria-label="مرجع القوانين"') : ''}${F.studyTimer ? btn('timer', '<i class="timerDot"></i><span class="tClock">' + fmtClock(getTimerSec()) + '</span>', 'clock', 'hdrTool timerBtn' + (timerOn ? ' running' : ''), 'title="مؤقت المذاكرة (اضغط مرتين للتصفير)" aria-label="مؤقت المذاكرة"') : ''}${btn('theme', '<span class="desktop">' + (s.dark ? 'الوضع الفاتح' : 'الوضع الداكن') + '</span>', s.dark ? 'sun' : 'moon', '', 'aria-label="تغيير الوضع"')}<div class="row size">${btn('down', 'A−')}${btn('normal', s.size + '%')}${btn('up', 'A+')}</div></div>`;
+  const sndOn = s.sound !== false;
+  return `<div class="row settings">${btn('cmd', '<span class="lbl-lg">بحث</span><kbd>Ctrl+K</kbd>', 'search', 'hdrTool', 'title="بحث سريع في كل الأسئلة (Ctrl+K)" aria-label="بحث سريع"')}${hasFormulas ? btn('formulas', '<span class="lbl-lg">' + escHtml(UI.formulaBtnLabel || 'القوانين') + '</span>', 'sigma', 'hdrTool formulaBtn', 'title="' + escHtml(UI.formulaCmdTitle || 'المرجع السريع') + ' (L)" aria-label="مرجع القوانين"') : ''}${F.studyTimer ? btn('timer', '<i class="timerDot"></i><span class="tClock">' + fmtClock(getTimerSec()) + '</span>', 'clock', 'hdrTool timerBtn' + (timerOn ? ' running' : ''), 'title="مؤقت المذاكرة (اضغط مرتين للتصفير)" aria-label="مؤقت المذاكرة"') : ''}${btn('sound', '', sndOn ? 'volOn' : 'volOff', 'hdrTool soundBtn' + (sndOn ? ' is-on' : ' is-off'), 'aria-pressed="' + sndOn + '" title="' + (sndOn ? 'إيقاف أصوات التفاعل (M)' : 'تشغيل أصوات التفاعل (M)') + '" aria-label="' + (sndOn ? 'إيقاف الأصوات' : 'تشغيل الأصوات') + '"')}${btn('theme', '<span class="desktop">' + (s.dark ? 'الوضع الفاتح' : 'الوضع الداكن') + '</span>', s.dark ? 'sun' : 'moon', '', 'aria-label="تغيير الوضع"')}<div class="row size">${btn('down', 'A−')}${btn('normal', s.size + '%')}${btn('up', 'A+')}</div></div>`;
 }
 const rootLink = () => `<a class="rootLink" aria-label="الرئيسية" href="#home">${icon('home')}<span>الرئيسية</span></a>`;
 
@@ -4721,8 +5049,7 @@ ${settings()}</header>
 <section class="hero${isExams ? ' examHero' : ''}">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; ${escHtml(isExams ? 'PAST EXAMS ARCHIVE' : (META.shortSub || ''))}</small><h1 class="quizName" dir="ltr">${escHtml(heroTitle)}</h1><span>${heroSub}</span></div></section>
 ${mobileHud}
 ${printSummary(visible)}
-<div class="filters"><div class="row switch">${btn('focus', 'سؤال بسؤال', 'focus', single ? 'primary' : '')}${btn('all', 'كل الأسئلة', 'list', single ? '' : 'primary')}</div><div class="searchWrap">${icon('search').replace('ico', 'sIco')}<input type="search" data-search="inline" value="${escHtml(query)}" placeholder="${escHtml(isExams ? 'ابحث بسؤال، دكتور (عبد الحكم / حسن)، سنة، أو موضوع...' : (UI.searchPlaceholder || 'ابحث برقم السؤال أو كلمة...'))}" aria-label="بحث في الأسئلة">${query ? btn('clearq', '', 'x', 'searchClear', 'aria-label="مسح البحث"') : ''}</div><div class="row filterMenus">
-${starMenu}${docMenu}${etMenu}${(lec.topics || []).length > 1 ? menu('topic', [['', 'All topics'], ...(lec.topics || []).map(x => [x, en(x)])], topic, 'الموضوع') : ''}${sourceOptions(all).length > 2 ? menu('source', sourceOptions(all), source, 'المصدر') : ''}${hasAnyFilter ? btn('clear', 'إلغاء الكل', 'x', 'clear') : ''}</div></div>
+<div class="filters"><div class="filterTopRow"><div class="row switch">${btn('focus', 'سؤال بسؤال', 'focus', single ? 'primary' : '')}${btn('all', 'كل الأسئلة', 'list', single ? '' : 'primary')}</div><div class="searchWrap">${icon('search').replace('ico', 'sIco')}<input type="search" data-search="inline" value="${escHtml(query)}" placeholder="${escHtml(isExams ? 'ابحث بسؤال، دكتور (عبد الحكم / حسن)، سنة، أو موضوع...' : (UI.searchPlaceholder || 'ابحث برقم السؤال أو كلمة...'))}" aria-label="بحث في الأسئلة">${query ? btn('clearq', '', 'x', 'searchClear', 'aria-label="مسح البحث"') : ''}</div></div>${(starMenu || docMenu || etMenu || (lec.topics || []).length > 1 || sourceOptions(all).length > 2 || hasAnyFilter) ? `<div class="row filterMenus">${starMenu}${docMenu}${etMenu}${(lec.topics || []).length > 1 ? menu('topic', [['', 'All topics'], ...(lec.topics || []).map(x => [x, en(x)])], topic, 'الموضوع') : ''}${sourceOptions(all).length > 2 ? menu('source', sourceOptions(all), source, 'المصدر') : ''}${hasAnyFilter ? btn('clear', 'إلغاء الكل', 'x', 'clear') : ''}</div>` : ''}</div>
 ${activeFilterChips(visible.length, N)}
 ${storageError ? '<div class="notice">تعذّر حفظ التقدّم في المتصفح.</div>' : ''}
 ${!visible.length ? '<div class="panel empty">مفيش أسئلة مطابقة حاليًا' + btn('clear', 'عرض كل الأسئلة') + '</div>' : single ? card(visible[cursor]) + nav : refresh ? card(visible[cursor]) : visible.map(card).join('')}
@@ -4935,6 +5262,22 @@ app.onclick = e => {
   if (a === 'open' || a === 'close') { open = a === 'open'; document.body.classList.toggle('open', open); if (open) syncMap(); if (open) animate(app.querySelector('aside'), [{ transform: 'translateX(40px)', opacity: .2 }, { transform: 'none', opacity: 1 }], 230); return; }
   if (a === 'draw' || a === 'zoom') return editor(q, a === 'zoom');
   if (a === 'clear') { clear(); return changeList('filter'); }
+  if (a === 'sound') {
+    s.sound = !(s.sound !== false);
+    const sndOn = s.sound;
+    document.querySelectorAll('[data-a="sound"]').forEach(b => {
+      b.innerHTML = icon(sndOn ? 'volOn' : 'volOff');
+      b.classList.toggle('is-on', sndOn);
+      b.classList.toggle('is-off', !sndOn);
+      b.setAttribute('aria-pressed', String(sndOn));
+      b.title = sndOn ? 'إيقاف أصوات التفاعل (M)' : 'تشغيل أصوات التفاعل (M)';
+      b.setAttribute('aria-label', sndOn ? 'إيقاف الأصوات' : 'تشغيل الأصوات');
+    });
+    save();
+    if (sndOn && window.uiSound) window.uiSound.play('flagOn');
+    showToast(sndOn ? 'تم تشغيل أصوات التفاعل 🔊' : 'تم كتم أصوات التفاعل 🔇');
+    return;
+  }
   if (a === 'theme') {
     s.dark = !s.dark;
     syncThemeMeta();
@@ -5639,6 +5982,7 @@ function openToolsModal() {
     `<div class="uxBody">` +
     `<div class="toolRow"><div><h4>ملخص بياناتك المحفوظة</h4><p>${ratedCount} تقييم · ${flagsCount} فلاج · ${notesCount} ملاحظة${F.drawingStudio ? ' · ' + inkCount + ' رسمة' : ''}</p></div></div>` +
     `<div class="toolRow"><div><h4>حجم خط الأسئلة</h4><p>تعديل مريح للقراءة على الموبايل واللابتوب.</p></div><div class="row size"><button type="button" id="t-sz-dn">A−</button><button type="button" id="t-sz-nm">${s.size}%</button><button type="button" id="t-sz-up">A+</button></div></div>` +
+    `<div class="toolRow"><div><h4>أصوات التفاعل (UI Sounds)</h4><p>أصوات خفيفة ومريحة للضغطات والتصحيح والنجاح.</p></div><button type="button" id="t-snd" class="${s.sound !== false ? 'primary' : ''}">${icon(s.sound !== false ? 'volOn' : 'volOff')} ${s.sound !== false ? 'مفعّلة' : 'مكتومة'}</button></div>` +
     `<div class="toolRow"><div><h4>تصدير نسخة احتياطية (Backup)</h4><p>احفظ تقدّمك ورسوماتك وملاحظاتك في ملف JSON عشان تنقلها بين الموبايل واللابتوب.</p></div><button type="button" class="primary" id="t-exp">${icon('save')} تحميل</button></div>` +
     `<div class="toolRow"><div><h4>استيراد نسخة احتياطية (Restore)</h4><p>استرجع ملف JSON سابق من جهازك مباشرة.</p></div><button type="button" id="t-imp">اختيار ملف</button><input type="file" id="t-file" accept=".json,application/json" hidden></div>` +
     (hideReset ? '' : `<div class="toolRow"><div><h4>تصفير تقييمات ${lecTxt}</h4><p>يعيد التقييمات (صح/غلط) للبداية عشان تحل من تاني، مع الاحتفاظ بملاحظاتك ورسوماتك.</p></div><button type="button" class="selfBad" id="t-reset">تصفير</button></div>`) +
@@ -5654,6 +5998,21 @@ function openToolsModal() {
   bd.querySelector('#t-sz-dn').onclick = () => setSz(Math.max(80, s.size - 10));
   bd.querySelector('#t-sz-nm').onclick = () => setSz(100);
   bd.querySelector('#t-sz-up').onclick = () => setSz(Math.min(150, s.size + 10));
+  const sndBtn = bd.querySelector('#t-snd');
+  if (sndBtn) sndBtn.onclick = () => {
+    s.sound = !(s.sound !== false);
+    const on = s.sound;
+    sndBtn.classList.toggle('primary', on);
+    sndBtn.innerHTML = icon(on ? 'volOn' : 'volOff') + ' ' + (on ? 'مفعّلة' : 'مكتومة');
+    document.querySelectorAll('[data-a="sound"]').forEach(b => {
+      b.innerHTML = icon(on ? 'volOn' : 'volOff');
+      b.classList.toggle('is-on', on);
+      b.classList.toggle('is-off', !on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    save();
+    if (on && window.uiSound) window.uiSound.play('flagOn');
+  };
   bd.querySelector('#t-exp').onclick = () => {
     const appId = META.appId || (cfg.code + '-Study-Hub');
     const prefix = cfg.storage?.backupPrefix || (cfg.slug + '-progress');
@@ -5711,6 +6070,7 @@ function openShortcutsModal() {
     ...(F.selfAssessment ? [['1', 'تقييم السؤال الحالي: حلّيت صح ✓'], ['2', 'تقييم السؤال الحالي: غلطت ✗']] : []),
     ...(F.drawingStudio ? [['D', 'فتح مساحة الرسم والتكبير']] : []),
     ...(F.personalNotes ? [['N', 'فتح أو إغلاق ملاحظتك الشخصية']] : []),
+    ['M', 'تشغيل أو كتم أصوات التفاعل'],
     ['?', 'عرض قائمة الاختصارات'],
     ['Esc', 'إغلاق النافذة أو القائمة المفتوحة']
   ];
@@ -5735,6 +6095,12 @@ document.onkeydown = e => {
   if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable) return;
   if (e.key === '/' || e.key === 'ظ') { e.preventDefault(); return openCmdPalette(); }
   if (e.key === '?' || e.key === '؟') { e.preventDefault(); return openShortcutsModal(); }
+  if (['m', 'M', 'ة'].includes(e.key) && !e.repeat) {
+    e.preventDefault();
+    const sb = app.querySelector('[data-a="sound"]');
+    if (sb) sb.click();
+    return;
+  }
   if (F.formulaGuide && FORMULA_TABS.length && ['l', 'L', 'م'].includes(e.key) && !e.repeat) { e.preventDefault(); return openFormulas(); }
   if (page === 'quiz' && !open && visible.length && s.id) {
     const curQ = byId(s.id);
@@ -6121,6 +6487,259 @@ route();
     window.addEventListener('pagehide', sendOfflineSync);
     window.addEventListener('beforeunload', sendOfflineSync);
   } catch {}
+})();
+
+/* ==========================================================================
+   16 · Tactile Web Audio UI Sound Engine & Mouse-Reactive Depth FX
+   ========================================================================== */
+(function initInteractiveFx() {
+  /* ---------- 1. Zero-Dependency Offline Web Audio Synthesizer ---------- */
+  let audioCtx = null;
+  function getCtx() {
+    if (s.sound === false) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch { return null; }
+  }
+
+  function toneEnv(ctx, { freq, endFreq, type = 'sine', dur = 0.045, gain = 0.055, delay = 0, lp = 0 }) {
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq && endFreq !== freq) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+    }
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + Math.min(0.006, dur * 0.25));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    if (lp > 0) {
+      const flt = ctx.createBiquadFilter();
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(lp, t0);
+      osc.connect(flt);
+      flt.connect(g);
+    } else {
+      osc.connect(g);
+    }
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.015);
+  }
+
+  const uiSound = {
+    play(kind = 'tap') {
+      const ctx = getCtx();
+      if (!ctx) return;
+      try {
+        switch (kind) {
+          case 'tap':
+            toneEnv(ctx, { freq: 640, endFreq: 310, type: 'triangle', dur: 0.028, gain: 0.048, lp: 2400 });
+            break;
+          case 'soft':
+            toneEnv(ctx, { freq: 820, endFreq: 520, type: 'sine', dur: 0.022, gain: 0.036 });
+            break;
+          case 'open':
+            toneEnv(ctx, { freq: 440, endFreq: 587, type: 'sine', dur: 0.055, gain: 0.045 });
+            toneEnv(ctx, { freq: 659, endFreq: 784, type: 'sine', dur: 0.075, gain: 0.04, delay: 0.038 });
+            break;
+          case 'close':
+            toneEnv(ctx, { freq: 520, endFreq: 310, type: 'sine', dur: 0.05, gain: 0.038 });
+            break;
+          case 'flagOn':
+            toneEnv(ctx, { freq: 587, endFreq: 610, type: 'sine', dur: 0.045, gain: 0.046 });
+            toneEnv(ctx, { freq: 880, endFreq: 900, type: 'sine', dur: 0.075, gain: 0.044, delay: 0.042 });
+            break;
+          case 'flagOff':
+            toneEnv(ctx, { freq: 620, endFreq: 420, type: 'sine', dur: 0.055, gain: 0.038 });
+            break;
+          case 'good':
+            toneEnv(ctx, { freq: 523.25, type: 'sine', dur: 0.09, gain: 0.058 });
+            toneEnv(ctx, { freq: 659.25, type: 'sine', dur: 0.11, gain: 0.056, delay: 0.065 });
+            toneEnv(ctx, { freq: 783.99, type: 'triangle', dur: 0.17, gain: 0.05, delay: 0.13, lp: 3200 });
+            break;
+          case 'bad':
+            toneEnv(ctx, { freq: 250, endFreq: 215, type: 'triangle', dur: 0.075, gain: 0.052, lp: 900 });
+            toneEnv(ctx, { freq: 195, endFreq: 160, type: 'triangle', dur: 0.11, gain: 0.048, delay: 0.075, lp: 800 });
+            break;
+          case 'celebrate':
+            [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((f, idx) => {
+              toneEnv(ctx, { freq: f, type: 'sine', dur: 0.22, gain: 0.052, delay: idx * 0.065 });
+            });
+            break;
+        }
+      } catch {}
+    }
+  };
+  window.uiSound = uiSound;
+
+  // Hook into celebrate() cleanly if defined
+  if (typeof celebrate === 'function') {
+    const _origCelebrate = celebrate;
+    celebrate = function () {
+      uiSound.play('celebrate');
+      return _origCelebrate.apply(this, arguments);
+    };
+  }
+
+  // Hook into mark() & closeOverlay() & openFormulas() & openCmdPalette() for semantic audio cues
+  if (typeof mark === 'function') {
+    const _origMark = mark;
+    mark = function (id, result, attempt) {
+      const qObj = byId(id);
+      const before = qObj ? status(qObj) : 'left';
+      const target = !attempt && before === result ? 'left' : result;
+      const ret = _origMark.apply(this, arguments);
+      if (target === 'good') uiSound.play('good');
+      else if (target === 'bad') uiSound.play('bad');
+      else uiSound.play('soft');
+      return ret;
+    };
+  }
+
+  // Delegated crisp click sounds + tactile button ripple
+  const RIPPLE_SEL = 'button.primary, .startLecture, a.homeTile strong, .solActions button, .rating button, .fTab, .hdrTool, .iconPill, .hsPill';
+  document.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const target = e.target.closest('button, a[href^="#"], select, .solPick label, .walkDot, .cmdItem');
+    if (!target || target.disabled) return;
+
+    // Semantic click sound selection (skip sounds already handled by mark()/sound toggle)
+    const act = target.dataset?.a || '';
+    if (act === 'sound' || act === 'grade' || act.startsWith('mark-')) {
+      // handled specifically by sound/mark hooks
+    } else if (act === 'flag') {
+      const isActive = target.classList.contains('active');
+      uiSound.play(isActive ? 'flagOff' : 'flagOn');
+    } else if (act === 'concept' || act === 'formulas' || act === 'cmd' || act === 'draw' || act === 'zoom' || act === 'tools' || act === 'shortcuts') {
+      uiSound.play('open');
+    } else if (target.hasAttribute('data-close-ux') || act === 'close' || act === 'done') {
+      uiSound.play('close');
+    } else if (act.startsWith('go-') || act === 'down' || act === 'up' || act === 'normal' || act === 'theme' || act === 'sources' || act === 'note' || target.classList.contains('fTab')) {
+      uiSound.play('soft');
+    } else {
+      uiSound.play('tap');
+    }
+
+    // Tactile micro-ripple wave (reduced-motion safe, auto-cleaned)
+    if (reduced.matches) return;
+    const ripHost = target.closest(RIPPLE_SEL);
+    if (!ripHost) return;
+    const rect = ripHost.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const r = document.createElement('span');
+    r.className = 'uiRipple';
+    const sz = Math.max(rect.width, rect.height) * 1.45;
+    r.style.width = r.style.height = sz + 'px';
+    r.style.left = (e.clientX - rect.left - sz / 2) + 'px';
+    r.style.top = (e.clientY - rect.top - sz / 2) + 'px';
+    ripHost.appendChild(r);
+    setTimeout(() => r.remove(), 460);
+  }, { passive: true });
+
+  // Also play soft tick on <select> change
+  document.addEventListener('change', e => {
+    if (e.target.matches('select, input[type="radio"]')) uiSound.play('soft');
+  }, { passive: true });
+
+  // Also play soft feedback when Salawat Gate button is clicked
+  const gateBtn = document.getElementById('gatebtn');
+  if (gateBtn) {
+    gateBtn.addEventListener('click', () => uiSound.play('open'), { passive: true });
+  }
+
+  /* ---------- 2. Mouse-Reactive Spotlight, 3D Micro-Tilt & Ambient Parallax ---------- */
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const SPOT_SEL = '.welcome, .hero, .homeTile, .syllabus .route, .resume, .reviewLink, article, .fCard, .eqTile';
+  const TILT_SEL = '.homeTile, .syllabus .route, .reviewLink';
+  const glowEl = document.getElementById('glow');
+
+  let activeSpot = null;
+  let activeTilt = null;
+  let rafId = 0;
+  let lastX = 0, lastY = 0;
+
+  function clearTilt(el) {
+    if (!el) return;
+    el.style.removeProperty('--rx');
+    el.style.removeProperty('--ry');
+    el.classList.remove('is-tilting');
+  }
+
+  function clearSpot(el) {
+    if (!el) return;
+    el.classList.remove('is-lit');
+  }
+
+  function updatePointerFx() {
+    rafId = 0;
+    if (reduced.matches || !finePointer.matches || document.querySelector('dialog[open]')) {
+      clearTilt(activeTilt); activeTilt = null;
+      clearSpot(activeSpot); activeSpot = null;
+      return;
+    }
+
+    // Subtle ambient background nebula parallax (±14px max)
+    if (glowEl) {
+      const nx = (lastX / Math.max(1, innerWidth) - 0.5) * 2;
+      const ny = (lastY / Math.max(1, innerHeight) - 0.5) * 2;
+      glowEl.style.transform = `translate3d(${(-nx * 14).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px, 0)`;
+    }
+
+    const under = document.elementFromPoint(lastX, lastY);
+    const spot = under?.closest?.(SPOT_SEL) || null;
+    if (spot !== activeSpot) {
+      clearSpot(activeSpot);
+      activeSpot = spot;
+    }
+    if (spot) {
+      const r = spot.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        spot.style.setProperty('--mx', Math.round(lastX - r.left) + 'px');
+        spot.style.setProperty('--my', Math.round(lastY - r.top) + 'px');
+        spot.classList.add('is-lit');
+      }
+    }
+
+    const tilt = under?.closest?.(TILT_SEL) || null;
+    if (tilt !== activeTilt) {
+      clearTilt(activeTilt);
+      activeTilt = tilt;
+    }
+    if (tilt) {
+      const r = tilt.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        const px = ((lastX - r.left) / r.width) - 0.5;
+        const py = ((lastY - r.top) / r.height) - 0.5;
+        const maxDeg = tilt.classList.contains('homeTile') ? 2.4 : 2.1;
+        tilt.style.setProperty('--rx', (-py * maxDeg * 2).toFixed(2) + 'deg');
+        tilt.style.setProperty('--ry', (px * maxDeg * 2).toFixed(2) + 'deg');
+        tilt.classList.add('is-tilting');
+      }
+    }
+  }
+
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduced.matches || !finePointer.matches) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) rafId = requestAnimationFrame(updatePointerFx);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    clearTilt(activeTilt); activeTilt = null;
+    clearSpot(activeSpot); activeSpot = null;
+    if (glowEl) glowEl.style.transform = '';
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (activeTilt) { clearTilt(activeTilt); activeTilt = null; }
+  }, { passive: true });
 })();
 </script><!--Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
 
