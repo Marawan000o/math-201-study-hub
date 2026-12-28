@@ -1949,6 +1949,14 @@ body.dark .diffTag{background:#422808;color:#fcd34d;border-color:#b45309}
 .exCurrBadge svg{width:13px;height:13px;stroke-width:3}
 .exMergedNote{font-size:12px;font-weight:700;color:var(--gold);line-height:1.5}
 .exStarReason{font-size:12px;color:var(--sub);font-weight:600;line-height:1.55}
+.exVariantNote{font-size:12px;color:var(--gold);background:var(--cream);border:1px solid #e9ba5688;border-radius:9px;padding:6px 10px;line-height:1.55}
+body.dark .exVariantNote{background:#3a2a0e;color:#fde68a;border-color:#b45309}
+.sourcesBtn{background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:800;gap:5px}
+.cardTools .sourcesBtn span{display:inline!important}
+.sourcesBtn:hover{border-color:#d97706;color:#b45309;background:#fffbeb}
+.sourcesBtn.active{background:#fef3c7;color:#92400e;border-color:#d97706}
+body.dark .sourcesBtn:hover{border-color:#f59e0b;color:#fde68a;background:#3a2709}
+body.dark .sourcesBtn.active{background:#452a08;color:#fde68a;border-color:#d97706}
 
 /* Read-Only MCQ Options Preview (Questions-Only Mode) */
 .mcqPreview{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 12px;margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
@@ -2447,6 +2455,7 @@ syncThemeMeta();
 
 let filter = '', source = '', topic = '', query = '', starFilter = '', doctorFilter = '', examTypeFilter = '', open = false, visible = [], cursor = 0, sticky = null, storageError = false;
 const openNotes = new Set();
+const openSources = new Set();
 const lastClearedInk = new Map();
 let suppressSave = false;
 
@@ -3697,7 +3706,10 @@ function pastExamMetaHtml(q) {
   const starNote = q.starReason
     ? `<div class="exStarReason">${escHtml(q.starReason)}</div>`
     : '';
-  return `<div class="examMetaBox"><div class="examSourcesBar">${examPills}${currBadge}</div>${diffNote}${starNote}</div>`;
+  const extraNote = q.note
+    ? `<div class="exVariantNote">${/\[\[/.test(q.note) ? formatMath(q.note) : workText(q.note)}</div>`
+    : '';
+  return `<div class="examMetaBox"><div class="examSourcesBar">${examPills}${currBadge}</div>${diffNote}${starNote}${extraNote}</div>`;
 }
 function mcqPreviewHtml(q) {
   if (!Array.isArray(q.choices) || !q.choices.length || !isQuestionsOnly(q)) return '';
@@ -3712,7 +3724,11 @@ function card(q) {
   const { id } = q, st = status(q), flag = s.flags[id], [mainRef, ...others] = refsFor(q, s.lecture);
   const qOnly = isQuestionsOnly(q), isExam = q._scope === 'exams';
   const pos = posMap.get(id) || pool().indexOf(q) + 1;
-  const noteVal = s.notes[id] || '', noteOpen = openNotes.has(id);
+  const noteVal = s.notes[id] || '', noteOpen = openNotes.has(id), srcOpen = isExam && openSources.has(id);
+  const exCount = isExam ? (q.exams || []).length : 0;
+  const srcBtn = isExam && exCount
+    ? btn('sources', '<span>' + (exCount > 1 ? 'المصادر (' + exCount + ')' : 'المصدر') + '</span>', 'file', 'iconPill sourcesBtn' + (srcOpen ? ' active' : ''), 'aria-expanded="' + srcOpen + '" title="عرض أو إخفاء مصادر السؤال والامتحانات التي ورد بها"')
+    : '';
   const boardKind = boardKindFor(q);
   const showBoard = !!q.img || (!qOnly && F.drawingStudio);
   const boardHtml = showBoard
@@ -3732,12 +3748,12 @@ function card(q) {
     : `<span class="source" dir="ltr">${icon('file')} ${formatMath(mainRef)}</span>`;
   return `<article id="${id}" style="${tone(q.lecture)}" class="is-${st}${isExam ? ' is-past-exam pe-s' + (q.stars || 1) : ''}">
 <div class="between caption"><div class="row"><span class="tag">سؤال ${pos}</span>${starBadge}${s.lecture === -1 ? '<span class="tag">' + describe(q.lecture, q._scope) + '</span>' : ''}<span class="tag topic" lang="en" dir="ltr" title="${escHtml(topicFor(q))}">${escHtml(en(topicFor(q)))}</span>${docBadges}${sourceHtml}</div>
-${flag ? '<span class="printFlag">🚩 معلّم</span>' : ''}<div class="cardTools">${F.questionLinks ? btn('copy', '', 'link', 'iconPill', 'title="نسخ رابط السؤال" aria-label="نسخ رابط السؤال"') : ''}${F.personalNotes ? btn('note', '<span>' + (noteVal ? 'ملاحظتي' : 'ملاحظة') + '</span>', 'note', 'iconPill' + (noteVal ? ' hasNote' : ''), 'aria-expanded="' + noteOpen + '" title="ملاحظتك الشخصية على السؤال (N)"') : ''}${btn('flag', flagText(flag), '', 'flag ' + (flag ? 'active' : ''), 'aria-pressed="' + !!flag + '" title="للمراجعة (F)"')}</div></div>
+${flag ? '<span class="printFlag">🚩 معلّم</span>' : ''}<div class="cardTools">${srcBtn}${F.questionLinks ? btn('copy', '', 'link', 'iconPill', 'title="نسخ رابط السؤال" aria-label="نسخ رابط السؤال"') : ''}${F.personalNotes ? btn('note', '<span>' + (noteVal ? 'ملاحظتي' : 'ملاحظة') + '</span>', 'note', 'iconPill' + (noteVal ? ' hasNote' : ''), 'aria-expanded="' + noteOpen + '" title="ملاحظتك الشخصية على السؤال (N)"') : ''}${btn('flag', flagText(flag), '', 'flag ' + (flag ? 'active' : ''), 'aria-pressed="' + !!flag + '" title="للمراجعة (F)"')}</div></div>
 ${!isExam && others.length ? '<small class="also" dir="ltr">' + formatMath(others.join(' / ')) + '</small>' : ''}
-${pastExamMetaHtml(q)}
+${srcOpen ? pastExamMetaHtml(q) : ''}
 <h2 class="q" dir="${qDir}">${formatMath(q.text)}</h2>
 ${mcqPreviewHtml(q)}
-${q.note ? '<div class="notice">' + (/\[\[/.test(q.note) ? formatMath(q.note) : workText(q.note)) + '</div>' : ''}
+${!isExam && q.note ? '<div class="notice">' + (/\[\[/.test(q.note) ? formatMath(q.note) : workText(q.note)) + '</div>' : ''}
 ${methodPicker(q)}${boardHtml}${valuesFor(q)}
 ${F.personalNotes && noteOpen ? `<div class="noteArea"><div class="between"><span>ملاحظتك الشخصية (تُحفظ تلقائياً على جهازك)</span><span class="noteStatus">تم الحفظ ✓</span></div><textarea data-note="${id}" placeholder="اكتب فكرة الحل، تنبيه لنفسك، أو ملاحظة للمراجعة...">${escHtml(noteVal)}</textarea></div>` : ''}
 ${F.personalNotes && noteVal ? `<div class="printNote"><strong>ملاحظتي:</strong>${escHtml(noteVal)}</div>` : ''}
@@ -4360,9 +4376,9 @@ function route() {
   page = quiz ? 'quiz' : isReview ? 'review' : (view === 'exams-lectures' && hasPastExams) ? 'examLectures' : view === 'lectures' ? 'lectures' : 'home';
   document.title = (META.pageTitlePrefix || cfg.code + ' Study Hub') + ' · ' + (quiz ? (nextScope === 'exams' ? 'امتحانات سابقة · ' : '') + describe(n, nextScope) : page === 'review' ? ('فهرس ' + describe(activeReviewIdx)) : page === 'examLectures' ? 'الامتحانات السابقة' : page === 'lectures' ? 'المحاضرات' : 'الرئيسية');
   scrollTo({ top: 0, behavior: 'instant' });
-  if (!quiz) { openNotes.clear(); showMenu(true); restoreY(snapshot); return; }
+  if (!quiz) { openNotes.clear(); openSources.clear(); showMenu(true); restoreY(snapshot); return; }
   app.className = '';
-  if (s.lecture !== n || s.scope !== nextScope) { s.order = []; openNotes.clear(); }
+  if (s.lecture !== n || s.scope !== nextScope) { s.order = []; openNotes.clear(); openSources.clear(); }
   s.scope = nextScope;
   s.lecture = n;
   if (n === -1 && ['flag', 'bad'].includes(arg)) filter = arg;
@@ -4683,6 +4699,23 @@ app.onclick = e => {
     const done = () => showToast('تم نسخ رابط السؤال ' + posMap.get(q.id) + ' ✓', 'good');
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, () => { prompt('رابط السؤال:', url); });
     else { const ta = document.createElement('textarea'); ta.value = url; document.body.append(ta); ta.select(); try { document.execCommand('copy'); done(); } catch {} ta.remove(); }
+    return;
+  }
+  if (a === 'sources' && q) {
+    const on = !openSources.has(id);
+    if (on) openSources.add(id); else openSources.delete(id);
+    const cardEl = art(q);
+    const sBtn = cardEl?.querySelector('[data-a="sources"]');
+    if (sBtn) {
+      sBtn.classList.toggle('active', on);
+      sBtn.setAttribute('aria-expanded', String(on));
+    }
+    cardEl?.querySelector('.examMetaBox')?.remove();
+    if (on && cardEl) {
+      cardEl.querySelector('.caption')?.insertAdjacentHTML('afterend', pastExamMetaHtml(q));
+      const box = cardEl.querySelector('.examMetaBox');
+      if (box) animate(box, [{ opacity: 0, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'none' }], 180);
+    }
     return;
   }
   if (a === 'note' && q) {
@@ -5330,7 +5363,7 @@ function openToolsModal() {
         }
         s.lecture = curLec;
         sanitizeState(); migrateProgress(); restoreAcceptedAnswers(); syncThemeMeta();
-        pendingWork.clear(); openNotes.clear(); clear(); save();
+        pendingWork.clear(); openNotes.clear(); openSources.clear(); clear(); save();
         closeOverlay(); route();
         if (storageError) showToast('تم الاستيراد مؤقتاً لكن مساحة تخزين المتصفح ممتلئة', 'bad');
         else showToast('تم استيراد بياناتك بنجاح ✓', 'good');
