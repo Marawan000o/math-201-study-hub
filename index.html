@@ -692,6 +692,7 @@ aside,.map,dialog .board{scrollbar-width:thin;scrollbar-color:var(--line) transp
 }
 /* Sheet-grade Mathematical Typography (Offline Pure CSS/SVG) */
 article .q{font-family:'Segoe UI',Cairo,Arial,sans-serif;line-height:1.58;font-weight:600;color:var(--ink)}
+article .q[dir="rtl"]{font-family:Cairo,'Segoe UI',Arial,sans-serif;line-height:1.72}
 .part{display:block;font-weight:500;margin-top:6px;padding-inline-start:2px}
 .plbl,.subpart{font-weight:800;color:var(--blue);margin-inline-end:5px}
 .mblock-labeled{justify-content:flex-start;gap:10px}
@@ -761,8 +762,57 @@ dialog h3 .mrows{column-gap:14px;row-gap:1px}
 @media print{
  .mblock{background:#fff!important;border:1px solid #cbd5e1!important;break-inside:avoid}
  .mfrac,.mint{break-inside:avoid}
+ .mcodeBlock,.mtableWrap{break-inside:avoid}
  dialog{display:none!important}
 }
+/* Code & Trace/Truth Table Blocks (CS, Algorithms, Logic Design, Sciences) */
+.mcodeBlock{
+ margin:10px 0;border-radius:12px;overflow:hidden;
+ border:1px solid var(--line);background:#0f172a;color:#e2e8f0;
+ font-family:'Cascadia Code','Fira Code',Consolas,monospace;text-align:left;
+ box-shadow:0 4px 14px rgba(15,23,42,.12);
+}
+.mcodeHead{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:5px 12px;background:#1e293b;border-bottom:1px solid #334155;
+ font:800 11px/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;color:#93c5fd;
+}
+.mcodeCopy{
+ min-height:22px;padding:2px 8px;border-radius:6px;
+ font:700 11px/1.2 Cairo,Arial,sans-serif;text-transform:none;letter-spacing:0;
+ background:rgba(148,163,184,.16);color:#e2e8f0;border:1px solid rgba(148,163,184,.3);
+}
+.mcodeCopy:hover:enabled{background:#334155;color:#fff;border-color:#60a5fa}
+.mcodeInline,.wCode,.fmCode{
+ display:inline-block;direction:ltr;unicode-bidi:isolate;
+ font:600 .88em/1.35 'Cascadia Code','Fira Code',Consolas,monospace;
+ padding:1px 6px;border-radius:6px;
+ background:color-mix(in srgb,var(--blue) 10%,var(--soft));
+ border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));
+ color:var(--ink);vertical-align:baseline;
+}
+body.dark .mcodeInline,body.dark .wCode,body.dark .fmCode{
+ background:rgba(15,23,42,.72);border-color:#334155;color:#93c5fd;
+}
+.mcodeBlock pre{
+ margin:0;padding:11px 14px;overflow-x:auto;
+ font:500 calc(13.5px * var(--scale,1))/1.6 'Cascadia Code','Fira Code',Consolas,monospace;
+ tab-size:2;white-space:pre;
+}
+.mtableWrap{
+ margin:10px auto;max-width:100%;overflow-x:auto;
+ border-radius:11px;border:1px solid var(--line);background:var(--card);
+}
+.mtable{
+ width:100%;border-collapse:collapse;font:600 calc(14px * var(--scale,1))/1.45 Cairo,Arial,sans-serif;
+}
+.mtable th,.mtable td{
+ padding:7px 12px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);text-align:center;
+}
+.mtable th:last-child,.mtable td:last-child{border-inline-end:0}
+.mtable tr:last-child td{border-bottom:0}
+.mtable thead th{background:var(--soft);color:var(--blue);font-weight:900}
+.mtable tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 55%,var(--card))}
 /* Viewport-Locked Pinned Sidebar (Desktop & Tablet) + Sticky Live Stats HUD (Mobile) */
 aside{
  position:sticky;
@@ -1305,6 +1355,31 @@ article.is-bad{border-right:4px solid var(--red)!important}
 }
 .wBtn.active{background:var(--card);border-color:var(--blue);color:var(--blue)}
 .drawSep{width:1px;height:18px;background:var(--line);margin:0 2px}
+.drawToolsBar{
+ display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;
+ margin:6px 0 4px;padding:5px 8px;background:var(--soft);border:1px solid var(--line);border-radius:11px;
+}
+.drawToolGroup,.drawStencilGroup{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.dtPackLbl{font-size:11px;font-weight:800;color:var(--sub);margin-inline-end:2px}
+.dtBtn,.dtStencil{
+ min-height:28px;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:800;
+ border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .12s;
+}
+.dtStencil{font-family:Arial,sans-serif;direction:ltr;padding:3px 8px;min-width:36px}
+.dtBtn:hover,.dtStencil:hover{border-color:var(--blue);color:var(--blue)}
+.dtBtn.active,.dtStencil.active{background:var(--tint);border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 14%,transparent)}
+.dtSnap.active{background:var(--mint);border-color:var(--good);color:var(--good)}
+.drawTextBar{
+ display:flex;align-items:center;gap:6px;margin:6px 0;padding:6px 8px;
+ background:var(--tint);border:1px solid var(--blue);border-radius:10px;
+}
+.drawTextBar[hidden]{display:none!important}
+.drawTextInp{
+ flex:1;min-width:0;min-height:34px;padding:4px 10px;border-radius:8px;
+ border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Cairo,Arial,sans-serif;
+}
+dialog .circuit.is-erasing{cursor:not-allowed}
+dialog .circuit.is-stamping{cursor:copy}
 
 /* Modern Glassmorphic Overlays (Command Palette, Formula Sheet, Backup, Shortcuts, Confirm) */
 .uxBackdrop{
@@ -1878,19 +1953,26 @@ html.dark #gatebtn:hover:enabled:not(.loading),body.dark #gatebtn:hover:enabled:
 .solGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));gap:8px;margin:11px 0}
 .solEntry,.solPick{min-width:0;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:600 15px/1.45 Arial,sans-serif}
 .solEntry{display:flex;gap:9px;align-items:center;padding:4px 12px;max-width:400px}
+.solEntry.is-text,.solEntry.is-wide{max-width:none;grid-column:1/-1}
+.solEntry.is-wide{padding:7px 12px;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+.solEntry.is-wide b{flex:1 1 220px;font-family:Cairo,'Segoe UI',Arial,sans-serif;line-height:1.55}
 .solEntry b,.solPick legend{color:var(--blue);font-size:15px;font-weight:700}
-.solEntry input{min-width:0;border:0;outline:none!important;box-shadow:none;background:transparent;font:600 16px/1.4 Arial,sans-serif;padding:2px;text-align:center;flex:1;width:45px;min-height:33px}
+.solEntry input{min-width:74px;border:0;outline:none!important;box-shadow:none;background:transparent;font:600 16px/1.4 Arial,sans-serif;padding:2px;text-align:center;flex:1 0 74px;width:78px;min-height:33px}
+.solEntry.is-wide input{flex:0 1 155px;min-width:110px;width:130px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.solEntry.is-wide input:focus{border-color:var(--blue);background:var(--card)}
+.solEntry.is-text input{text-align:start;font-family:Cairo,'Segoe UI',Arial,sans-serif;padding-inline:6px;min-width:140px}
 .solEntry:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 14%,transparent)}
 .solEntry span{color:var(--sub);font-size:14px}
 .solEntry span:empty{display:none}
 .solPick{grid-column:1/-1;padding:5px 10px 10px;margin:0}
-.solPick legend{padding:0 7px}
+.solPick legend{padding:0 7px;font-family:Cairo,'Segoe UI',Arial,sans-serif;line-height:1.6}
 .solPick>div{display:flex;flex-wrap:wrap;gap:7px}
-.solPick label{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;flex:1 1 auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px;overflow-wrap:anywhere}
+.solPick[data-count="2"]>div,.solPick[data-count="4"]>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.solPick label{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;flex:1 1 auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 11px;overflow-wrap:anywhere}
 .solPick input{width:16px;height:16px;min-height:0;margin:0;flex:none;accent-color:var(--blue)}
 .solPick label:has(:checked){color:var(--blue);border-color:var(--blue);background:var(--tint)}
-.solGrid [data-verdict=pass]>:is(b,legend)::before{content:'✓ ';color:var(--good)}
-.solGrid [data-verdict=fail]>:is(b,legend)::before{content:'✕ ';color:var(--bad)}
+.solGrid [data-verdict=pass]>:is(b,legend)::before,.solGrid [data-verdict=pass]>:is(.solBoolHead,.solWidgetHead)>b::before{content:'✓ ';color:var(--good)}
+.solGrid [data-verdict=fail]>:is(b,legend)::before,.solGrid [data-verdict=fail]>:is(.solBoolHead,.solWidgetHead)>b::before{content:'✕ ';color:var(--bad)}
 .solGrid [data-verdict=pass]{border-color:var(--good);background:var(--mint)}
 .solGrid [data-verdict=fail]{border-color:var(--bad);background:var(--rose)}
 .solActions{justify-content:space-between;scroll-margin-top:100px}
@@ -1918,9 +2000,11 @@ html.dark #gatebtn:hover:enabled:not(.loading),body.dark #gatebtn:hover:enabled:
 .solSteps li>*{min-width:0}
 .solSteps li:last-child{border:none;padding-bottom:2px}
 .solNum{display:grid;place-items:center;background:var(--tint);color:var(--blue);font:700 14px/1 Arial;border-radius:9px;aspect-ratio:1}
-.solEq{overflow-wrap:anywhere;font:600 calc(17px * var(--scale))/1.7 'Cambria Math',Cambria,Georgia,serif;letter-spacing:.12px;text-align:left;color:var(--ink)}
+.solEq{overflow-wrap:anywhere;font:600 calc(17px * var(--scale))/1.7 'Cambria Math',Cambria,Georgia,serif;letter-spacing:.12px;text-align:start;color:var(--ink)}
+.solEq[dir="rtl"],.solCheckEq[dir="rtl"]{font-family:Cairo,'Segoe UI',Arial,sans-serif;letter-spacing:normal;text-align:right;font-weight:800}
 .solSteps p{font-weight:650;margin:6px 0 0;line-height:1.95;color:var(--sub);font-size:calc(14px * var(--scale));max-width:100%;overflow-wrap:anywhere}
 .solSteps.exam{direction:ltr}
+.solSteps.exam[dir="rtl"]{direction:rtl}
 .solSteps.exam li{padding:9px 0}
 .solSteps.exam li:last-child .solNum{background:var(--mint);color:var(--good)}
 .solSteps.exam li:last-child .solEq{color:var(--good)}
@@ -1935,6 +2019,75 @@ html.dark #gatebtn:hover:enabled:not(.loading),body.dark #gatebtn:hover:enabled:
  .solEq{font-size:calc(15px * var(--scale))}
  .solNum{font-size:12px;border-radius:7px}
  .solPick label{font-size:14px}
+ .solPick[data-count="2"]>div,.solPick[data-count="4"]>div{grid-template-columns:1fr}
+}
+@container (max-width:580px){
+ .solPick[data-count="4"]>div{grid-template-columns:1fr}
+}
+/* Compact empty blank workspace until the student actually draws ink */
+article .board[data-board="blank"]:not(:has(.ink :is(path,text))){background:var(--soft)}
+article .board[data-board="blank"]:not(:has(.ink :is(path,text))) .buttons{border-bottom:0}
+article .board[data-board="blank"]:not(:has(.ink :is(path,text))) .circuit.blank{display:none}
+
+/* Boolean overbar token [[bar:...]] */
+.mbar{display:inline-block;border-top:1.5px solid currentColor;padding-top:1px;margin-top:2px;line-height:1.15;unicode-bidi:isolate}
+.mbar .mbar{margin-top:3px;padding-top:2px}
+
+/* Declarative Timing Waveform & K-Map SVG blocks (Questions & Solution Steps) */
+.waveBlock,.kmapBlock{margin:8px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.waveSvg{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;font-family:Cairo,'Segoe UI',Arial,sans-serif}
+.kmapBlock{display:flex;flex-direction:column;align-items:center;gap:8px}
+.kmapSvg{display:block;width:100%;max-width:340px;height:auto;font-family:Cairo,'Segoe UI',Arial,sans-serif}
+.kmapLegend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.kmapTag{font:800 13px 'Cambria Math',Cambria,Arial,sans-serif;padding:2px 9px;border-radius:999px;border:1.5px solid}
+
+/* Universal Interactive Widgets: Boolean, Waveform, Grid, Rubric */
+.solBool,.solWaveInput,.solGridInput,.solRubric{grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.solBoolHead,.solWidgetHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.solBoolHead b,.solWidgetHead b{color:var(--blue);font-family:Cairo,'Segoe UI',Arial,sans-serif;font-size:15px;font-weight:700;line-height:1.55}
+.solTypeChip{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 28%,transparent);white-space:nowrap}
+.solMiniReset{font-family:Cairo,Arial,sans-serif;font-size:12px;font-weight:700;padding:3px 9px;min-height:28px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--sub);cursor:pointer}
+.solMiniReset:hover{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+
+.solEntry.is-wide.is-bits input.solBitsInp{flex:0 1 210px;min-width:140px;width:190px;font:800 16px/1.4 Consolas,'Courier New',monospace;letter-spacing:.14em;text-align:center}
+.solBoolInp{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink);font:700 16px/1.4 'Cambria Math',Consolas,Arial,sans-serif;padding:7px 11px;min-height:38px;outline:none}
+.solBoolInp:focus{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 14%,transparent)}
+.boolKeys{display:flex;flex-wrap:wrap;gap:5px}
+.boolKey{min-width:34px;min-height:31px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:800 14px 'Cambria Math',Arial,sans-serif;cursor:pointer;transition:transform .1s,border-color .15s}
+.boolKey.is-var{color:var(--blue);background:var(--tint);border-color:color-mix(in srgb,var(--blue) 28%,transparent)}
+.boolKey:hover{border-color:var(--blue);transform:translateY(-1px)}
+
+.waveCanvasWrap{overflow-x:auto;padding:4px 0}
+.waveCells{display:grid;grid-template-columns:repeat(var(--wn,8),minmax(36px,1fr));gap:5px;overflow-x:auto;padding-bottom:2px}
+.waveCell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--sub);cursor:pointer;font-family:Arial,sans-serif;transition:all .12s}
+.waveCell small{font-size:10px;opacity:.75;font-weight:700}
+.waveCell b{font-size:14px;font-weight:900}
+.waveCell.is-hi{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.waveCell.is-lo{background:var(--card);border-color:var(--line);color:var(--ink)}
+.waveCell[data-cst="pass"]{background:var(--mint);border-color:var(--good);color:var(--good)}
+.waveCell[data-cst="fail"]{background:var(--rose);border-color:var(--bad);color:var(--bad)}
+
+.gridTableWrap{overflow-x:auto}
+.solMatrix{border-collapse:collapse;margin:0 auto;font-family:Arial,sans-serif;font-size:14px}
+.solMatrix th,.solMatrix td{border:1px solid var(--line);padding:4px 8px;text-align:center;min-width:52px}
+.solMatrix th{background:var(--soft);color:var(--blue);font-weight:800;font-size:13px}
+.solMatrix .gCell.is-locked{background:color-mix(in srgb,var(--soft) 70%,var(--card));color:var(--sub);font-weight:800}
+.solMatrix .gCell[data-cst="pass"]{background:var(--mint)}
+.solMatrix .gCell[data-cst="fail"]{background:var(--rose)}
+.gridToggle{width:100%;min-width:42px;min-height:34px;border:0;border-radius:7px;background:transparent;color:var(--sub);font:800 15px Arial,sans-serif;cursor:pointer}
+.gridToggle.is-set{color:var(--ink)}
+.gridToggle:hover{background:var(--tint);color:var(--blue)}
+.gridCellInput{width:54px;min-height:32px;border:0;background:transparent;color:var(--ink);font:700 14px Arial,sans-serif;text-align:center;outline:none}
+
+.rubricTools{display:flex;align-items:center;gap:7px}
+.rubricCount{font-family:Arial,sans-serif;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--blue)}
+.rubricList{display:flex;flex-direction:column;gap:6px}
+.rubricRow{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-family:Cairo,'Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.65;color:var(--ink)}
+.rubricRow:has(:checked){background:var(--mint);border-color:var(--good)}
+.rubricChk{width:17px;height:17px;margin-top:4px;flex:none;accent-color:var(--good)}
+
+@media print{
+ .boolKeys,.waveCells,.solMiniReset,.rubricTools button{display:none!important}
 }
 @media(max-width:600px){.solWrap{padding:12px 10px;border-radius:13px}}
 @media print{
@@ -2490,6 +2643,9 @@ aside .brand:hover .logo{
  /* True serif italics in PDF (Skia drops Cambria Math faux-italics) */
  .mvar,.mblock,.mfrac,.mint{font-family:'Times New Roman',Georgia,'Cambria Math',serif!important}
  .mvar i,.mblock i,.mfrac i,.mint i{font-family:'Times New Roman',Georgia,serif!important;font-style:italic!important}
+ .mcodeCopy{display:none!important}
+ .mcodeBlock pre{white-space:pre-wrap!important;word-break:break-word!important;overflow:visible!important}
+ .mtableWrap{overflow:visible!important}
  /* Fix #5: Keep normal question cards atomic (zero Q10 split), let tall expanded solutions flow cleanly without empty tail slice! */
  article:not(:has(.solSteps)){
   display:inline-block!important;
@@ -2544,6 +2700,12 @@ aside .brand:hover .logo{
  body:not(.dark) .welcome{background:#f3f7fe!important;color:#0f2142!important;border:1.5px solid #bfd0e6!important;box-shadow:none!important;break-inside:avoid!important}
  body:not(.dark) .welcome h1,body:not(.dark) .welcome p,body:not(.dark) .welcome .code{color:#0f2142!important}
  body:not(.dark) .welcome .totals span{background:#ffffff!important;color:#102445!important;border:1px solid #c5d4e8!important}
+ body:not(.dark) article .mcodeBlock{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
+ body:not(.dark) article .mcodeHead{background:#1e293b!important;color:#93c5fd!important;border-bottom-color:#334155!important}
+ body:not(.dark) article .mtableWrap{background:#ffffff!important;border-color:#cbd5e1!important}
+ body:not(.dark) article .mtable th{background:#eef3fc!important;color:#1c4bd3!important;border-color:#cbd5e1!important}
+ body:not(.dark) article .mtable td{color:#0f2142!important;border-color:#cbd5e1!important}
+ body:not(.dark) article .mtable tbody tr:nth-child(even) td{background:#f8fafc!important}
 
  /* ---------- DARK MODE PDF (100% Cohesive Edge-to-Edge Dark Mode!) ---------- */
  html.dark,body.dark,html.dark body{
@@ -2617,6 +2779,12 @@ aside .brand:hover .logo{
  body.dark article .q{color:#f1f5f9!important}
  body.dark article .notice{background:#3a2a0e!important;color:#fde68a!important;border:1px solid #b45309!important}
  body.dark article .mblock{background:#0b1629!important;border:1px solid #2f476b!important;color:#f1f5f9!important}
+ body.dark article .mcodeBlock{background:#091120!important;color:#e2e8f0!important;border-color:#2f476b!important}
+ body.dark article .mcodeHead{background:#13233d!important;color:#93c5fd!important;border-bottom-color:#2f476b!important}
+ body.dark article .mtableWrap{background:#0d192d!important;border-color:#2b4266!important}
+ body.dark article .mtable th{background:#162948!important;color:#93c5fd!important;border-color:#2b4266!important}
+ body.dark article .mtable td{color:#e2e8f0!important;border-color:#2b4266!important}
+ body.dark article .mtable tbody tr:nth-child(even) td{background:#101f38!important}
  body.dark article .mbrace{color:#e2e8f0!important}
  body.dark article .board{background:#0e1a2f!important;border:1px solid #2b4266!important}
  body.dark article .board[data-board="blank"],
@@ -2664,7 +2832,9 @@ aside .brand:hover .logo{
 .paperLine .paperMath{padding-block:.03em}
 .paperLine .paperMath:has(mfrac){padding-block:.12em}
 .solEq,.solCheckEq{font:400 calc(20px * var(--scale,1))/1.5 Notebook,"Cambria Math",serif;letter-spacing:normal}
+.solEq[dir="rtl"],.solCheckEq[dir="rtl"]{font:700 calc(17px * var(--scale,1))/1.75 Cairo,'Segoe UI',Arial,sans-serif;text-align:right}
 .solSteps li>div,.solPick label>span{min-width:0}
+.solPick label>span[dir="rtl"]{font-family:Cairo,'Segoe UI',Arial,sans-serif;font-size:15.5px}
 .solSteps .solNum{margin-top:.32em}
 .solSteps p{line-height:1.95;margin-top:8px}
 .solSteps li:last-child .solEq{color:var(--good)}
@@ -2731,6 +2901,24 @@ const en = t => terms[t] || t;
 const titles = lectures.map(l => l.titleEn || l.name);
 const colors = lectures.map(l => l.color || '#225bcf');
 const qDir = UI.questionDir || 'ltr';
+
+const HAS_AR = /[\u0600-\u06FF]/;
+function detectTextDir(str) {
+  const clean = String(str || '').replace(/\[\[(?:code|table|display|cases|frac|pfrac|int|intgap|m|en|u):[\s\S]*?\]\]/g, ' ');
+  const arIdx = clean.search(HAS_AR);
+  const latIdx = clean.search(/[A-Za-z]/);
+  if (arIdx === -1) return 'ltr';
+  if (latIdx === -1) return 'rtl';
+  return arIdx < latIdx ? 'rtl' : 'ltr';
+}
+function resolveDir(str, fallback = qDir) {
+  if (fallback === 'rtl') return 'rtl';
+  if (fallback === 'ltr') return 'ltr';
+  return detectTextDir(str);
+}
+function textDir(str) {
+  return detectTextDir(str);
+}
 
 // Sync optional CSS custom properties for board labels & course code
 if (UI.boardLabels) {
@@ -2822,10 +3010,18 @@ function cleanStroke(st) {
     const d = st.trim();
     return d && d.length <= 200000 && SAFE_SVG_D.test(d) ? d : null;
   }
-  if (!st || typeof st !== 'object' || typeof st.d !== 'string') return null;
+  if (!st || typeof st !== 'object') return null;
+  const c = typeof st.c === 'string' && SAFE_HEX_COL.test(st.c) ? st.c : '#e11d48';
+  if (st.t === 'text' && typeof st.txt === 'string') {
+    const txt = st.txt.trim().slice(0, 48);
+    const x = +st.x, y = +st.y;
+    if (!txt || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const sz = Number.isFinite(+st.sz) ? Math.min(48, Math.max(10, +st.sz)) : 16;
+    return { t: 'text', x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, txt, c, sz };
+  }
+  if (typeof st.d !== 'string') return null;
   const d = st.d.trim();
   if (!d || d.length > 200000 || !SAFE_SVG_D.test(d)) return null;
-  const c = typeof st.c === 'string' && SAFE_HEX_COL.test(st.c) ? st.c : '#e11d48';
   const w = Number.isFinite(+st.w) ? Math.min(32, Math.max(0.5, +st.w)) : 3;
   const o = Number.isFinite(+st.o) ? Math.min(1, Math.max(0.05, +st.o)) : 1;
   return { d, c, w, o };
@@ -2838,7 +3034,7 @@ function sanitizeState() {
     if (!byId(k) || !v || typeof v !== 'object') continue;
     if (v.result !== 'good' && v.result !== 'bad') continue;
     const entry = { result: v.result, at: Number.isFinite(+v.at) ? +v.at : Date.now() };
-    if (Array.isArray(v.attempt)) entry.attempt = v.attempt.slice(0, 32).map(x => String(x ?? '').slice(0, 120));
+    if (Array.isArray(v.attempt)) entry.attempt = v.attempt.slice(0, 32).map(x => String(x ?? '').slice(0, 300));
     cleanAns[k] = entry;
   }
   s.answers = cleanAns;
@@ -3037,7 +3233,7 @@ function normSearch(str) {
     .replace(/[\u064B-\u065F\u0670]/g, '')
     .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
     .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
-    .replace(/\[\[(?:cases|display|frac|pfrac|int|intgap):|\]\]|;;|\|/g, ' ')
+    .replace(/\[\[(?:cases|display|frac|pfrac|int|intgap|code|table):|\]\]|;;|\|/g, ' ')
     .replace(/[₀₁₂₃₄₅₆₇₈₉ₛₒₐₑₓ]/g, c => UNI_SUB[c] || c)
     .replace(/[’'`_]/g, '')
     .replace(/μ/g, 'u').replace(/ω|Ω/g, 'ohm').replace(/δ|Δ/g, 'delta').replace(/π/g, 'pi')
@@ -3206,11 +3402,40 @@ function strokeAttrs(st) {
   if (typeof cs === 'string') return { d: cs, c: '#e11d48', w: 3, o: 1 };
   return cs;
 }
-const strokes = q => (s.ink[inkKey(q)] || []).map(st => {
+const strokes = q => (s.ink[inkKey(q)] || []).map((st, idx) => {
   const a = strokeAttrs(st);
   if (!a) return '';
-  return `<path d="${a.d}" stroke="${a.c}" stroke-width="${a.w}"${a.o < 1 ? ' stroke-opacity="' + a.o + '"' : ''} fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (a.t === 'text') {
+    return `<text data-si="${idx}" x="${a.x}" y="${a.y}" fill="${a.c}" font-size="${a.sz}" font-weight="800" font-family="Cairo,Arial,sans-serif">${escHtml(a.txt)}</text>`;
+  }
+  return `<path data-si="${idx}" d="${a.d}" stroke="${a.c}" stroke-width="${a.w}"${a.o < 1 ? ' stroke-opacity="' + a.o + '"' : ''} fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
 }).join('');
+
+function boardTableBackdrop(q, width, height) {
+  if (q.img) return '';
+  const m = /\[\[table:([^\]]+)\]\]/.exec(String(q.text || ''));
+  if (!m) return '';
+  const rows = m[1].split(';;').map(r => r.split('|').map(c => c.trim())).filter(r => r.length >= 2);
+  if (rows.length < 2 || rows.length > 6 || rows[0].length > 7) return '';
+  const nR = rows.length, nC = Math.max(...rows.map(r => r.length));
+  const cellW = Math.min(72, Math.floor((width - 80) / nC));
+  const cellH = Math.min(44, Math.floor((height - 40) / nR));
+  const tw = cellW * nC, th = cellH * nR;
+  const x0 = Math.round((width - tw) / 2), y0 = Math.round((height - th) / 2);
+  let out = `<g class="boardTblBg" pointer-events="none"><rect x="${x0}" y="${y0}" width="${tw}" height="${th}" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>`;
+  out += `<rect x="${x0}" y="${y0}" width="${tw}" height="${cellH}" rx="8" fill="#eff6ff"/>`;
+  out += `<rect x="${x0}" y="${y0}" width="${cellW}" height="${th}" rx="8" fill="#f8fafc"/>`;
+  for (let c = 1; c < nC; c++) out += `<line x1="${x0 + c * cellW}" y1="${y0}" x2="${x0 + c * cellW}" y2="${y0 + th}" stroke="#cbd5e1" stroke-width="1.2"/>`;
+  for (let r = 1; r < nR; r++) out += `<line x1="${x0}" y1="${y0 + r * cellH}" x2="${x0 + tw}" y2="${y0 + r * cellH}" stroke="#cbd5e1" stroke-width="1.2"/>`;
+  for (let r = 0; r < nR; r++) {
+    for (let c = 0; c < nC; c++) {
+      const txt = rows[r]?.[c] ?? '';
+      const isHead = r === 0 || c === 0;
+      out += `<text x="${x0 + c * cellW + cellW / 2}" y="${y0 + r * cellH + cellH / 2 + 5}" text-anchor="middle" font-size="${isHead ? 13 : 16}" font-weight="${isHead ? 800 : 700}" fill="${isHead ? '#1d4ed8' : '#0f172a'}" font-family="Arial,sans-serif">${escHtml(txt)}</text>`;
+    }
+  }
+  return out + '</g>';
+}
 
 const imgSrc = v => v && (v.startsWith('assets/') || v.startsWith('data:') || v.startsWith('http')) ? v : 'data:image/png;base64,' + v;
 
@@ -3244,7 +3469,7 @@ function circuit(q, prefix = '') {
   const pixels = (prefix && asset?.w) || q.native?.[0] || 0;
   return `<svg viewBox="0 0 ${width} ${h}" style="--nativeW:${Math.round(pixels * width / w)}px;--aspect:${width / h};--limit:${q.img ? Math.min(h, 425) : tall ? 430 : 200}px" class="circuit ${tall ? 'tall ' : ''}${q.img ? 'illustrated' : 'blank'}" role="img" aria-label="${escHtml(q.ref || q.id)}"><defs><pattern id="${pid}" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d7e1ef"/></pattern></defs>
 <rect width="100%" height="100%" fill="url(#${pid})"/>
-${q.img ? `<rect x="${(width - w) / 2 - 7}" y="8" width="${w + 14}" height="${h - 16}" rx="9" fill="white"/><image x="${(width - w) / 2}" y="17" width="${w}" height="${height}" href="${asset.url}" data-diagram-fallback="${original}"/>` : ''}<g class="ink">${strokes(q)}</g></svg>`;
+${q.img ? `<rect x="${(width - w) / 2 - 7}" y="8" width="${w + 14}" height="${h - 16}" rx="9" fill="white"/><image x="${(width - w) / 2}" y="17" width="${w}" height="${height}" href="${asset.url}" data-diagram-fallback="${original}"/>` : ((prefix || s.ink[inkKey(q)]?.length) ? boardTableBackdrop(q, width, h) : '')}<g class="ink">${strokes(q)}</g></svg>`;
 }
 
 const SUB_RM = /^(?:[0-9]+|TH|Th|IN|OUT|eq|AB|BC|CD|AC|BD|Δ|φ|RC|RL|max|oc|sc|loop|in|out|node|series|parallel|Y|T|S|L|N|C|R|A|B|D|E|V)$/;
@@ -3307,10 +3532,33 @@ function replacePowers(str, renderInner, hold) {
   return out;
 }
 
+function replaceOverbars(str, renderInner, hold) {
+  let out = '', i = 0;
+  while (i < str.length) {
+    if (!str.startsWith('[[bar:', i)) { out += str[i++]; continue; }
+    let depth = 1, j = i + 6;
+    while (j < str.length && depth > 0) {
+      if (str[j] === '[' && str[j + 1] === '[') { depth++; j += 2; }
+      else if (str[j] === ']' && str[j + 1] === ']') { depth--; if (depth === 0) break; j += 2; }
+      else j++;
+    }
+    if (depth === 0) {
+      const inner = str.slice(i + 6, j);
+      out += hold('<span class="mbar" dir="ltr">' + renderInner(inner) + '</span>');
+      i = j + 2;
+      continue;
+    }
+    out += str[i++];
+  }
+  return out;
+}
+
 function styleInlineMath(raw) {
   raw = String(raw || '').replaceAll('cents/kWh', 'cents per kWh').replace(/([iIvV])_o\b/g, '$1₀').replace(/mesh \/ loop/gi, 'mesh or loop');
   let s = raw.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const stash = [], hold = h => (stash.push(h), '\uE000' + (stash.length - 1) + '\uE001');
+  s = s.replace(/`([^`\n]+)`/g, (_, code) => hold('<code class="mcodeInline" dir="ltr">' + code + '</code>\u200F'));
+  s = replaceOverbars(s, styleMathAtom, hold);
   s = s.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g, (_, num, den) => hold('<span class="mfrac"><span class="mnum">' + styleMathAtom(num) + '</span><span class="mden">' + styleMathAtom(den) + '</span></span>'));
   s = s.replace(/\[\[pfrac:([^|\]]+)\|([^\]]+)\]\]/g, (_, num, den) => hold('<span class="mpfrac"><span class="mparen">(</span><span class="mfrac"><span class="mnum">' + styleMathAtom(num) + '</span><span class="mden">' + styleMathAtom(den) + '</span></span><span class="mparen">)</span></span>'));
   s = s.replace(/\[\[int:([^|\]]+)\|([^|\]]+)\|([^\]]*)\]\]/g, (_, lo, hi, body) => hold('<span class="mint"><span class="mint-op"><span class="mint-hi">' + styleMathAtom(hi) + '</span><span class="mint-sym">∫</span><span class="mint-lo">' + styleMathAtom(lo) + '</span></span>' + (body.trim() ? '<span class="mint-body">' + styleMathAtom(body) + '</span>' : '') + '</span>'));
@@ -3335,13 +3583,14 @@ function styleInlineMath(raw) {
   s = s.replace(/\b(current|voltage|resistor|find|for)\s+([iIvVR])\b(?![_₀₁₂₃₄₅₆₇₈₉(])/g, (_, w, v) => w + ' ' + hold('<span class="mvar"><i>' + v + '</i></span>'));
   s = s.replace(/\b([VRI])out\b/g, (_, v) => hold('<span class="mvar"><i>' + v + '</i><sub class="mrm">out</sub></span>'));
   s = s.replace(/ {3,}/g, () => hold('<span class="part-sep"></span>'));
-  s = s.replace(/(^|\s|\uE001)(\((?:[a-zA-Z]|i{1,3}|iv|v)\))(?=\s)/g, (_, pre, lbl) => pre + hold('<b class="subpart">' + lbl + '</b>'));
+  s = s.replace(/(^|\s|\uE001)(\((?:[a-zA-Z]|i{1,3}|iv|v|[أبجدهـ])\))(?=\s)/g, (_, pre, lbl) => pre + hold('<b class="subpart">' + lbl + '</b>'));
   return s.replace(/\uE000(\d+)\uE001/g, (_, idx) => stash[+idx]);
 }
 
 function styleMathAtom(raw) {
   let s = String(raw || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const stash = [], hold = h => (stash.push(h), '\uE000' + (stash.length - 1) + '\uE001');
+  s = replaceOverbars(s, styleMathAtom, hold);
   s = s.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g, (_, num, den) => hold('<span class="mfrac"><span class="mnum">' + styleMathAtom(num) + '</span><span class="mden">' + styleMathAtom(den) + '</span></span>'));
   s = replaceRadicals(s, styleMathAtom, hold);
   s = s.replace(/([A-Za-z])\u20D7/g, (_, v) => hold('<span class="mvec"><i>' + v + '</i></span>'));
@@ -3366,11 +3615,290 @@ function renderCasesBlock(spec) {
   return `<div class="mblock" dir="ltr"><span class="mlhs">${lhs} =</span><svg class="mbrace" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 2 C7 2 7 12 7 24 L7 42 C7 47 4 50 1 50 C4 50 7 53 7 58 L7 76 C7 88 7 98 14 98" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><table class="mcases"><tbody>${rows}</tbody></table>${rhsUnit ? `<span class="munit-end">${rhsUnit}</span>` : ''}</div>`;
 }
 
+function findCodeBlockEnd(str, bodyStart) {
+  let innerDepth = 0;
+  let quote = '';
+  for (let i = bodyStart; i < str.length; i++) {
+    const ch = str[i];
+    if (quote) {
+      if (ch === '\\') { i++; continue; }
+      if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      const nl = str.indexOf('\n', i + 1);
+      const closeQ = str.indexOf(ch, i + 1);
+      if (closeQ !== -1 && (nl === -1 || closeQ < nl)) {
+        quote = ch;
+        continue;
+      }
+    }
+    if (ch === '[') innerDepth++;
+    else if (ch === ']') {
+      if (innerDepth > 0) innerDepth--;
+      else if (str[i + 1] === ']') return i;
+    }
+  }
+  return -1;
+}
+
+function renderCodeBlock(spec) {
+  const bar = spec.indexOf('|');
+  const lang = bar > 0 ? spec.slice(0, bar).trim() : 'code';
+  const code = (bar > 0 ? spec.slice(bar + 1) : spec).replace(/\\n/g, '\n');
+  return `<div class="mcodeBlock" dir="ltr"><div class="mcodeHead"><span>${escHtml(lang)}</span><button type="button" class="mcodeCopy" data-a="copycode" title="نسخ الكود" aria-label="نسخ الكود">نسخ</button></div><pre><code>${escHtml(code)}</code></pre></div>`;
+}
+
+function buildWavePath(bits, x0, yHi, yLo, stepW) {
+  const s = String(bits || '').replace(/\s+/g, '');
+  const yMid = (yHi + yLo) / 2;
+  let solid = '', dashed = '', prevY = null;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i].toLowerCase();
+    const x1 = x0 + i * stepW, x2 = x1 + stepW;
+    if (ch === '1' || ch === '0') {
+      const y = ch === '1' ? yHi : yLo;
+      if (prevY === null) solid += `M${x1} ${y}H${x2}`;
+      else if (prevY !== y) solid += `V${y}H${x2}`;
+      else solid += `H${x2}`;
+      prevY = y;
+    } else {
+      dashed += `M${x1 + 2} ${yMid}H${x2 - 2}`;
+      prevY = null;
+    }
+  }
+  return { solid, dashed };
+}
+
+function renderWaveBlock(spec) {
+  // Syntax: labels=1,2,3,4 | CLK=1010:rise | A=0110 | Q=0100:accent
+  const parts = String(spec || '').split('|').map(x => x.trim()).filter(Boolean);
+  let labels = [];
+  const tracks = [];
+  for (const part of parts) {
+    const eq = part.indexOf('=');
+    if (eq <= 0) continue;
+    const k = part.slice(0, eq).trim();
+    const v = part.slice(eq + 1).trim();
+    if (k.toLowerCase() === 'labels') {
+      labels = v.split(',').map(x => x.trim());
+    } else {
+      const segs = v.split(':');
+      const bits = segs[0].replace(/\s+/g, '');
+      const flags = segs.slice(1).map(x => x.trim().toLowerCase());
+      tracks.push({ name: k, bits, flags });
+    }
+  }
+  if (!tracks.length) return '';
+  const n = Math.max(labels.length, ...tracks.map(t => t.bits.length), 1);
+  if (labels.length < n) labels = Array.from({ length: n }, (_, i) => labels[i] ?? String(i + 1));
+  const padL = 64, padR = 16, topH = 24, rowH = 40;
+  const stepW = Math.max(28, Math.min(54, Math.floor(620 / n)));
+  const W = padL + n * stepW + padR;
+  const H = topH + tracks.length * rowH + 10;
+  let svg = `<svg class="waveSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timing Waveform Diagram">`;
+  // Vertical dashed gridlines + top labels
+  for (let i = 0; i <= n; i++) {
+    const x = padL + i * stepW;
+    svg += `<line x1="${x}" y1="${topH - 2}" x2="${x}" y2="${H - 6}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>`;
+    if (i < n) {
+      svg += `<text x="${x + stepW / 2}" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sub)">${escHtml(labels[i])}</text>`;
+    }
+  }
+  tracks.forEach((tr, ti) => {
+    const yTop = topH + ti * rowH;
+    const yHi = yTop + 8, yLo = yTop + rowH - 8;
+    const isAccent = tr.flags.includes('accent') || tr.flags.includes('good') || tr.flags.includes('out');
+    const isBlue = tr.flags.includes('blue');
+    const stroke = isAccent ? 'var(--good)' : isBlue ? 'var(--blue)' : 'var(--ink)';
+    const { solid, dashed } = buildWavePath(tr.bits, padL, yHi, yLo, stepW);
+    svg += `<text x="${padL - 10}" y="${yTop + rowH / 2 + 4}" text-anchor="end" font-size="12.5" font-weight="800" fill="${isAccent ? 'var(--good)' : 'var(--blue)'}">${escHtml(tr.name)}</text>`;
+    if (isAccent) {
+      svg += `<rect x="${padL}" y="${yTop + 2}" width="${n * stepW}" height="${rowH - 4}" rx="5" fill="var(--mint)" fill-opacity="0.55"/>`;
+    }
+    if (dashed) svg += `<path d="${dashed}" fill="none" stroke="var(--sub)" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+    if (solid) svg += `<path d="${solid}" fill="none" stroke="${stroke}" stroke-width="${isAccent ? 2.6 : 2.1}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    // Optional rising/falling edge markers on clock tracks
+    const wantRise = tr.flags.includes('rise');
+    const wantFall = tr.flags.includes('fall');
+    if (wantRise || wantFall) {
+      for (let i = 0; i < tr.bits.length; i++) {
+        const cur = tr.bits[i], prev = i > 0 ? tr.bits[i - 1] : (cur === '1' ? '0' : '1');
+        const x = padL + i * stepW;
+        if (wantRise && prev === '0' && cur === '1') {
+          svg += `<path d="M${x - 4} ${yTop + 21}L${x} ${yTop + 14}L${x + 4} ${yTop + 21}" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (wantFall && prev === '1' && cur === '0') {
+          svg += `<path d="M${x - 4} ${yTop + 17}L${x} ${yTop + 24}L${x + 4} ${yTop + 17}" fill="none" stroke="var(--bad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+        }
+      }
+    }
+  });
+  svg += '</svg>';
+  return `<div class="waveBlock" dir="ltr">${svg}</div>`;
+}
+
+function renderKmapBlock(spec) {
+  // Syntax: vars=WX,YZ | cells=1011,0111,0110,1001 | groups=0,2,8,10:X'Z';5,7,13,15:XZ;2,3,6,7:W'Y
+  const parts = String(spec || '').split('|').map(x => x.trim()).filter(Boolean);
+  let rowVar = 'AB', colVar = 'CD', cellRows = [], groups = [];
+  for (const part of parts) {
+    const eq = part.indexOf('=');
+    if (eq <= 0) continue;
+    const k = part.slice(0, eq).trim().toLowerCase();
+    const v = part.slice(eq + 1).trim();
+    if (k === 'vars') {
+      const vs = v.split(',').map(x => x.trim());
+      rowVar = vs[0] || 'AB';
+      colVar = vs[1] || 'CD';
+    } else if (k === 'cells') {
+      cellRows = v.split(',').map(r => r.replace(/\s+/g, '').split(''));
+    } else if (k === 'groups') {
+      groups = v.split(';').map(g => {
+        const [idxsStr, label = ''] = g.split(':');
+        const idxs = (idxsStr || '').split(',').map(n => Number(n.trim())).filter(n => Number.isInteger(n) && n >= 0);
+        return { idxs, label: label.trim() };
+      }).filter(g => g.idxs.length);
+    }
+  }
+  const nRows = cellRows.length === 2 ? 2 : 4;
+  const nCols = 4;
+  if (!cellRows.length) return '';
+  const rowHeaders = nRows === 2 ? ['0', '1'] : ['00', '01', '11', '10'];
+  const colHeaders = ['00', '01', '11', '10'];
+  const grayToVis = [0, 1, 3, 2]; // standard minterm bit-pair -> visual row/col index
+  const cellW = 52, cellH = 42, padL = 56, padT = 38;
+  const gridW = nCols * cellW, gridH = nRows * cellH;
+  const W = padL + gridW + 18, H = padT + gridH + 14;
+  const palette = [
+    { stroke: 'var(--blue)', fill: 'var(--tint)' },
+    { stroke: 'var(--good)', fill: 'var(--mint)' },
+    { stroke: 'var(--iris)', fill: 'var(--lilac)' },
+    { stroke: 'var(--bad)', fill: 'var(--rose)' }
+  ];
+
+  // Helper: split a set of indices (in 0..max-1) into visual contiguous spans (handling wrap-around {0, max-1})
+  const splitSpans = (idxSet, max) => {
+    const arr = [...idxSet].sort((a, b) => a - b);
+    if (!arr.length) return [];
+    if (arr.length === max) return [[0, max - 1, false, false]];
+    const spans = [];
+    let s = arr[0], prev = arr[0];
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] === prev + 1) prev = arr[i];
+      else { spans.push([s, prev, false, false]); s = prev = arr[i]; }
+    }
+    spans.push([s, prev, false, false]);
+    if (spans.length === 2 && spans[0][0] === 0 && spans[1][1] === max - 1) {
+      spans[0][2] = true; // wraps on start edge
+      spans[1][3] = true; // wraps on end edge
+    }
+    return spans;
+  };
+
+  let svg = `<svg class="kmapSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Karnaugh Map">`;
+  // Diagonal header corner
+  svg += `<line x1="12" y1="10" x2="${padL - 4}" y2="${padT - 4}" stroke="var(--line)" stroke-width="1.4"/>`;
+  svg += `<text x="${padL - 8}" y="20" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--blue)">${escHtml(colVar)}</text>`;
+  svg += `<text x="14" y="${padT - 6}" text-anchor="start" font-size="11.5" font-weight="800" fill="var(--blue)">${escHtml(rowVar)}</text>`;
+  // Column & Row headers
+  colHeaders.forEach((h, c) => {
+    svg += `<text x="${padL + c * cellW + cellW / 2}" y="${padT - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sub)">${h}</text>`;
+  });
+  rowHeaders.forEach((h, r) => {
+    svg += `<text x="${padL - 10}" y="${padT + r * cellH + cellH / 2 + 4}" text-anchor="end" font-size="12" font-weight="800" fill="var(--sub)">${h}</text>`;
+  });
+  // Grid background & cells
+  svg += `<rect x="${padL}" y="${padT}" width="${gridW}" height="${gridH}" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>`;
+  for (let c = 1; c < nCols; c++) {
+    svg += `<line x1="${padL + c * cellW}" y1="${padT}" x2="${padL + c * cellW}" y2="${padT + gridH}" stroke="var(--line)" stroke-width="1"/>`;
+  }
+  for (let r = 1; r < nRows; r++) {
+    svg += `<line x1="${padL}" y1="${padT + r * cellH}" x2="${padL + gridW}" y2="${padT + r * cellH}" stroke="var(--line)" stroke-width="1"/>`;
+  }
+  // Draw colored group loops (including wrap-around!)
+  groups.forEach((g, gi) => {
+    const col = palette[gi % palette.length];
+    const inset = 4 + (gi % 3) * 3;
+    const rSet = new Set(), cSet = new Set();
+    for (const m of g.idxs) {
+      const rBits = m >> 2, cBits = m & 3;
+      const vr = nRows === 2 ? (rBits & 1) : grayToVis[rBits & 3];
+      const vc = grayToVis[cBits];
+      rSet.add(vr); cSet.add(vc);
+    }
+    const rSpans = splitSpans(rSet, nRows);
+    const cSpans = splitSpans(cSet, nCols);
+    for (const [r0, r1] of rSpans) {
+      for (const [c0, c1] of cSpans) {
+        const x = padL + c0 * cellW + inset;
+        const y = padT + r0 * cellH + inset;
+        const w = (c1 - c0 + 1) * cellW - inset * 2;
+        const h = (r1 - r0 + 1) * cellH - inset * 2;
+        svg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${col.fill}" fill-opacity="0.42" stroke="${col.stroke}" stroke-width="2.2"/>`;
+      }
+    }
+  });
+  // Cell values + tiny minterm index in corner
+  for (let r = 0; r < nRows; r++) {
+    const rBits = nRows === 2 ? r : [0, 1, 3, 2][r];
+    for (let c = 0; c < nCols; c++) {
+      const cBits = [0, 1, 3, 2][c];
+      const mIdx = (rBits << 2) | cBits;
+      const val = String(cellRows[r]?.[c] ?? '0').toUpperCase();
+      const cx = padL + c * cellW + cellW / 2;
+      const cy = padT + r * cellH + cellH / 2 + 5;
+      svg += `<text x="${padL + c * cellW + 8}" y="${padT + r * cellH + 13}" font-size="8.5" fill="var(--sub)" opacity="0.65">${mIdx}</text>`;
+      svg += `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="16" font-weight="800" fill="${val === '1' ? 'var(--ink)' : val === 'X' || val === 'D' ? 'var(--iris)' : 'var(--sub)'}">${escHtml(val)}</text>`;
+    }
+  }
+  svg += '</svg>';
+  const legendHtml = groups.some(g => g.label)
+    ? `<div class="kmapLegend" dir="ltr">${groups.map((g, gi) => {
+      const col = palette[gi % palette.length];
+      return g.label ? `<span class="kmapTag" style="border-color:${col.stroke};background:${col.fill};color:${col.stroke}">${escHtml(g.label.replace(/'/g, '′'))}</span>` : '';
+    }).join('')}</div>`
+    : '';
+  return `<div class="kmapBlock" dir="ltr">${svg}${legendHtml}</div>`;
+}
+
+function renderTableBlock(spec) {
+  const rows = spec.split(';;').map(r => r.split('|').map(c => styleInlineMath(c.trim())));
+  if (!rows.length) return '';
+  const tblDir = resolveDir(spec, qDir);
+  const head = rows[0].map(c => `<th>${c}</th>`).join('');
+  const body = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+  return `<div class="mtableWrap" dir="${tblDir}"><table class="mtable"><thead><tr>${head}</tr></thead>${body ? `<tbody>${body}</tbody>` : ''}</table></div>`;
+}
+
 function formatMath(t) {
   if (!t) return '';
-  return String(t).split('\n').map((line, i) => {
+  const rawStr = String(t);
+  // Support multi-line [[code:lang|...]] blocks anywhere in question text (bracket-depth safe for 2D arrays & nested indexing)
+  if (rawStr.includes('[[code:')) {
+    const segs = [];
+    let pos = 0;
+    while (pos < rawStr.length) {
+      const idx = rawStr.indexOf('[[code:', pos);
+      if (idx === -1) {
+        const tail = rawStr.slice(pos).trim();
+        if (tail) segs.push(formatMath(tail));
+        break;
+      }
+      const before = rawStr.slice(pos, idx).trim();
+      if (before) segs.push(formatMath(before));
+      const end = findCodeBlockEnd(rawStr, idx + 7);
+      if (end === -1) { segs.push(formatMath(rawStr.slice(idx))); break; }
+      segs.push(renderCodeBlock(rawStr.slice(idx + 7, end)));
+      pos = end + 2;
+    }
+    return segs.join('');
+  }
+  return rawStr.split('\n').map((line, i) => {
     const tr = line.trim();
     if (tr.startsWith('[[cases:') && tr.endsWith(']]')) return renderCasesBlock(tr.slice(8, -2));
+    if (tr.startsWith('[[table:') && tr.endsWith(']]')) return renderTableBlock(tr.slice(8, -2));
+    if (tr.startsWith('[[wave:') && tr.endsWith(']]')) return renderWaveBlock(tr.slice(7, -2));
+    if (tr.startsWith('[[kmap:') && tr.endsWith(']]')) return renderKmapBlock(tr.slice(7, -2));
     if (tr.startsWith('[[display:') && tr.endsWith(']]')) return '<div class="mblock" dir="ltr"><span class="mdisp">' + styleInlineMath(tr.slice(10, -2)) + '</span></div>';
     const prefDisp = /^(\((?:[a-zA-Z]|i{1,3}|iv|v)\)|[a-zA-Z]\))\s+\[\[display:([\s\S]+)\]\]$/.exec(tr);
     if (prefDisp) {
@@ -3611,10 +4139,316 @@ function roundedQuantity(num, f, sign = 1) {
 }
 
 function normTextAnswer(v) {
-  return String(v ?? '').trim().toLowerCase()
-    .replace(/[\u064B-\u065F\u0670]/g, '')
+  return String(v ?? '')
+    .replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .trim().toLowerCase()
+    .replace(/[٠-٩۰-۹]/g, d => String(d.charCodeAt(0) % 16))
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[−–—﹣]/g, '-')
     .replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
     .replace(/\s+/g, ' ');
+}
+
+function inferBoolVars(expr) {
+  const cleaned = String(expr || '').replace(/\b(?:XNOR|NXOR|NAND|XOR|NOR|AND|NOT|OR|BAR)\b/gi, ' ');
+  const found = [];
+  const seen = new Set();
+  for (const m of cleaned.matchAll(/[A-Za-z](?:_[A-Za-z0-9]+|[₀-₉]+)?/g)) {
+    const v = m[0].toUpperCase();
+    if (!seen.has(v)) { seen.add(v); found.push(v); }
+  }
+  return found.slice(0, 8);
+}
+
+function parseBoolAst(rawInput, vars) {
+  let s = String(rawInput || '')
+    .replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .replace(/^\s*[A-Za-z][A-Za-z0-9_′']*(?:\s*\([^)]*\))?\s*=\s*/, '')
+    .replace(/([A-Za-z0-9_])[\u0304\u0305]/g, "$1'")
+    .replace(/[′’`]/g, "'")
+    .replace(/[−–—]/g, '-')
+    .replace(/[\[{]/g, '(').replace(/[\]}]/g, ')')
+    .replace(/&&/g, '&').replace(/\|\|/g, '|')
+    .trim();
+  if (!s) return { error: 'اكتب التعبير المنطقي الأول.' };
+
+  const normVar = v => String(v).replace(/[₀-₉]/g, c => String(c.charCodeAt(0) - 0x2080)).toUpperCase();
+  const varEntries = vars.map((v, idx) => ({ name: normVar(v), orig: String(v), idx }))
+    .sort((a, b) => b.name.length - a.name.length);
+  const singleVarChars = new Set(varEntries.filter(v => v.name.length === 1).map(v => v.name));
+  const KW_OPS = ['XNOR', 'NXOR', 'NAND', 'XOR', 'NOR', 'AND', 'NOT', 'BAR', 'OR'];
+
+  const toks = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === '(' || ch === ')') { toks.push({ t: ch }); i++; continue; }
+    if (ch === "'") { toks.push({ t: 'POST_NOT' }); i++; continue; }
+    if (ch === '!' || ch === '~' || ch === '¬') { toks.push({ t: 'PRE_NOT' }); i++; continue; }
+    if (ch === '+' || ch === '|' || ch === '∨') { toks.push({ t: 'OR' }); i++; continue; }
+    if (ch === '*' || ch === '·' || ch === '•' || ch === '.' || ch === '&' || ch === '∧') { toks.push({ t: 'AND' }); i++; continue; }
+    if (ch === '^' || ch === '⊕') { toks.push({ t: 'XOR' }); i++; continue; }
+    if (ch === '⊙') { toks.push({ t: 'XNOR' }); i++; continue; }
+    if (ch === '0' || ch === '1') { toks.push({ t: 'CONST', v: ch === '1' ? 1 : 0 }); i++; continue; }
+
+    // Check alphabetic word / variable sequence
+    if (/[A-Za-z]/.test(ch)) {
+      const rest = s.slice(i);
+      // 1. Check standalone keyword operator (only if not purely composed of declared single-letter vars without word break)
+      let matchedKw = '';
+      for (const kw of KW_OPS) {
+        const re = new RegExp('^' + kw + '(?![A-Za-z0-9_])', 'i');
+        if (re.test(rest)) {
+          const allAreVars = [...kw].every(c => singleVarChars.has(c));
+          const surroundedByNonAlpha = (i === 0 || !/[A-Za-z0-9_]/.test(s[i - 1]));
+          if (!allAreVars || (surroundedByNonAlpha && kw.length >= 2 && /\s/.test(s[i - 1] || ' ') && /\s|\(/.test(s[i + kw.length] || ' '))) {
+            matchedKw = kw;
+            break;
+          }
+        }
+      }
+      if (matchedKw) {
+        const opType = matchedKw === 'NOT' || matchedKw === 'BAR' ? 'PRE_NOT' : matchedKw === 'NXOR' ? 'XNOR' : matchedKw;
+        toks.push({ t: opType });
+        i += matchedKw.length;
+        continue;
+      }
+      // 2. Match declared variables (longest first, case-insensitive)
+      let matchedVar = null;
+      const restNorm = normVar(rest);
+      for (const ve of varEntries) {
+        if (restNorm.startsWith(ve.name)) {
+          // If multi-char var, ensure next char isn't continuing an identifier
+          if (ve.name.length > 1 && /[A-Za-z0-9_]/.test(restNorm[ve.name.length] || '')) continue;
+          matchedVar = ve;
+          break;
+        }
+      }
+      if (matchedVar) {
+        toks.push({ t: 'VAR', idx: matchedVar.idx, name: matchedVar.orig });
+        i += matchedVar.name.length;
+        continue;
+      }
+      const badWord = (/^[A-Za-z][A-Za-z0-9_]*/.exec(rest) || [ch])[0];
+      return { error: `المتغير "${badWord}" مش من متغيرات المسألة (المتغيرات المتاحة: ${vars.join(', ')}).` };
+    }
+    return { error: `الرمز "${ch}" غير مدعوم في التعبير البوليني. استخدم الحروف و ' و + و · و ⊕ والأقواس.` };
+  }
+
+  // Insert implicit AND between adjacent atoms/closing-parens/postfix-not and atoms/open-parens/prefix-not
+  const normToks = [];
+  const endsAtom = t => t === 'VAR' || t === 'CONST' || t === ')' || t === 'POST_NOT';
+  const startsAtom = t => t === 'VAR' || t === 'CONST' || t === '(' || t === 'PRE_NOT';
+  for (let k = 0; k < toks.length; k++) {
+    if (k > 0 && endsAtom(toks[k - 1].t) && startsAtom(toks[k].t)) normToks.push({ t: 'AND' });
+    normToks.push(toks[k]);
+  }
+
+  let p = 0;
+  const peek = () => normToks[p];
+  function parseOr() {
+    let node = parseXor();
+    while (peek() && (peek().t === 'OR' || peek().t === 'NOR')) {
+      const op = normToks[p++].t;
+      node = { op, l: node, r: parseXor() };
+    }
+    return node;
+  }
+  function parseXor() {
+    let node = parseAnd();
+    while (peek() && (peek().t === 'XOR' || peek().t === 'XNOR')) {
+      const op = normToks[p++].t;
+      node = { op, l: node, r: parseAnd() };
+    }
+    return node;
+  }
+  function parseAnd() {
+    let node = parseUnary();
+    while (peek() && (peek().t === 'AND' || peek().t === 'NAND')) {
+      const op = normToks[p++].t;
+      node = { op, l: node, r: parseUnary() };
+    }
+    return node;
+  }
+  function parseUnary() {
+    if (peek()?.t === 'PRE_NOT') { p++; return { op: 'NOT', a: parseUnary() }; }
+    let node = parsePrimary();
+    while (peek()?.t === 'POST_NOT') { p++; node = { op: 'NOT', a: node }; }
+    return node;
+  }
+  function parsePrimary() {
+    const tok = peek();
+    if (!tok) throw new Error('UNEXPECTED_END');
+    if (tok.t === 'VAR') { p++; return { op: 'VAR', idx: tok.idx }; }
+    if (tok.t === 'CONST') { p++; return { op: 'CONST', v: tok.v }; }
+    if (tok.t === '(') {
+      p++;
+      const inner = parseOr();
+      if (peek()?.t !== ')') throw new Error('UNCLOSED_PAREN');
+      p++;
+      return inner;
+    }
+    throw new Error('BAD_TOKEN');
+  }
+
+  try {
+    const ast = parseOr();
+    if (p !== normToks.length) return { error: 'راجع صيغة المعادلة البولينية والأقواس (مثال: A\'B + CD).' };
+    return { ast };
+  } catch {
+    return { error: 'راجع صيغة المعادلة البولينية والأقواس (مثال: A\'B + CD).' };
+  }
+}
+
+function evalBoolAst(node, mask, nVars) {
+  switch (node.op) {
+    case 'CONST': return node.v;
+    case 'VAR': return (mask >> (nVars - 1 - node.idx)) & 1;
+    case 'NOT': return evalBoolAst(node.a, mask, nVars) ^ 1;
+    case 'AND': return evalBoolAst(node.l, mask, nVars) & evalBoolAst(node.r, mask, nVars);
+    case 'NAND': return (evalBoolAst(node.l, mask, nVars) & evalBoolAst(node.r, mask, nVars)) ^ 1;
+    case 'OR': return evalBoolAst(node.l, mask, nVars) | evalBoolAst(node.r, mask, nVars);
+    case 'NOR': return (evalBoolAst(node.l, mask, nVars) | evalBoolAst(node.r, mask, nVars)) ^ 1;
+    case 'XOR': return evalBoolAst(node.l, mask, nVars) ^ evalBoolAst(node.r, mask, nVars);
+    case 'XNOR': return (evalBoolAst(node.l, mask, nVars) ^ evalBoolAst(node.r, mask, nVars)) ^ 1;
+    default: return 0;
+  }
+}
+
+function countBoolLiterals(node) {
+  if (!node) return 0;
+  if (node.op === 'VAR') return 1;
+  if (node.op === 'NOT') return countBoolLiterals(node.a);
+  if (node.l || node.r) return countBoolLiterals(node.l) + countBoolLiterals(node.r);
+  return 0;
+}
+
+function evaluateBoolean(item, f, raw) {
+  const vars = Array.isArray(f.vars) && f.vars.length ? f.vars.map(String) : inferBoolVars(f.boolExpr);
+  if (!vars.length || vars.length > 8) return { error: 'تعذر تحليل متغيرات الدالة البولينية.' };
+  const targetRes = parseBoolAst(f.boolExpr, vars);
+  if (targetRes.error) return { error: 'خطأ في تعريف الدالة المرجعية.' };
+  const userRes = parseBoolAst(raw, vars);
+  if (userRes.error) return { error: userRes.error };
+
+  const dcSet = new Set(Array.isArray(f.dontCares) ? f.dontCares.map(Number) : []);
+  const n = vars.length, totalRows = 1 << n;
+  for (let mask = 0; mask < totalRows; mask++) {
+    if (dcSet.has(mask)) continue;
+    const expected = evalBoolAst(targetRes.ast, mask, n);
+    const actual = evalBoolAst(userRes.ast, mask, n);
+    if (actual !== expected) {
+      const assign = vars.map((v, idx) => `${v}=${(mask >> (n - 1 - idx)) & 1}`).join(', ');
+      const diag = `عند (${assign}): دالتك تعطي ${actual} بينما الصحيح ${expected}.`;
+      return { ok: false, reason: [diag, f.hint || item.trap].filter(Boolean).join(' ') };
+    }
+  }
+  const litCount = countBoolLiterals(userRes.ast);
+  if (typeof f.maxLiterals === 'number' && litCount > f.maxLiterals) {
+    return {
+      ok: false,
+      reason: `دالتك مكافئة منطقياً 100% ✓ لكنها غير مبسّطة لأبسط صورة (${litCount} حرف بدل ${f.maxLiterals}) — حاول تختصرها أكتر!` + (f.hint ? ' ' + f.hint : '')
+    };
+  }
+  return { ok: true, note: 'تطابق 100% مع جدول الحقيقة في جميع الاحتمالات ✓' };
+}
+
+function evaluateWaveform(item, f, raw) {
+  const wf = f.waveform || {};
+  const target = String(wf.target || '').replace(/\s+/g, '');
+  const labels = Array.isArray(wf.labels) && wf.labels.length === target.length
+    ? wf.labels
+    : Array.from({ length: target.length }, (_, i) => String(i + 1));
+  const student = String(raw || '').replace(/\s+/g, '');
+  if (!student || !/[01]/.test(student)) return { error: 'اضغط على فترات الموجة لرسم الخرج (0 / 1) الأول.' };
+  if (student.length !== target.length || student.includes('?')) {
+    return { error: 'لسه في فترات ما اتحدّدتش في الموجة — اضغط على باقي الفترات الأول.' };
+  }
+  const cellStatus = [];
+  const badLabels = [];
+  for (let i = 0; i < target.length; i++) {
+    const exp = target[i].toLowerCase();
+    const got = student[i].toLowerCase();
+    const pass = exp === 'x' || exp === '*' || got === exp;
+    cellStatus.push(pass ? 'pass' : 'fail');
+    if (!pass) badLabels.push(labels[i]);
+  }
+  if (!badLabels.length) return { ok: true, cellStatus };
+  const reason = `راجع الفترات دي في الموجة: ${badLabels.slice(0, 6).join('، ')}${badLabels.length > 6 ? '…' : ''}.` + (f.hint ? ' ' + f.hint : '');
+  return { ok: false, cellStatus, reason };
+}
+
+function evaluateGrid(item, f, raw) {
+  const g = f.grid || {};
+  const ans = Array.isArray(g.answer) ? g.answer : [];
+  const pre = Array.isArray(g.prefill) ? g.prefill : [];
+  const rows = String(raw || '').split(';;').map(r => r.split('|'));
+  let total = 0, filled = 0, right = 0;
+  const cellStatus = ans.map((ansRow, r) => (ansRow || []).map((expVal, c) => {
+    if (pre[r]?.[c] != null) return 'locked';
+    total++;
+    const gotRaw = String(rows[r]?.[c] ?? '').trim();
+    if (!gotRaw) return 'empty';
+    filled++;
+    const expNorm = normTextAnswer(expVal);
+    const gotNorm = normTextAnswer(gotRaw);
+    const ok = expNorm === '*' || gotNorm === expNorm || (expNorm === 'x' && (gotNorm === 'd' || gotNorm === 'x'));
+    if (ok) right++;
+    return ok ? 'pass' : 'fail';
+  }));
+  if (filled === 0) return { error: 'املأ خلايا الجدول الأول قبل التصحيح.' };
+  if (filled < total) return { error: `لسه في ${total - filled} خانة فاضية في الجدول — كمّلها واضغط تصحيح.` };
+  if (right === total) return { ok: true, cellStatus };
+  const reason = `صح في ${right} من ${total} خانة — راجع الخانات المتعلّمة بالأحمر.` + (f.hint ? ' ' + f.hint : '');
+  return { ok: false, cellStatus, reason };
+}
+
+function evaluateBitstring(item, f, raw) {
+  const clean = v => String(v ?? '')
+    .replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .replace(/[٠-٩۰-۹]/g, d => String(d.charCodeAt(0) % 16))
+    .replace(/[\s,_.\-]+/g, '')
+    .toUpperCase();
+  const targets = Array.isArray(f.acceptText) && f.acceptText.length
+    ? f.acceptText.map(clean).filter(Boolean)
+    : (typeof f.bits === 'string' && f.bits.trim() ? [clean(f.bits)] : []);
+  if (!targets.length) return { error: 'تعريف سلسلة البتات غير مكتمل.' };
+  const got = clean(raw);
+  if (!got) return { error: 'اكتب سلسلة البتات الأول.' };
+  const primary = targets[0];
+  if (targets.some(t => t === got)) return { ok: true };
+  if (got.length !== primary.length) {
+    return {
+      ok: false,
+      reason: `كتبت ${got.length} خانة بينما المطلوب ${primary.length} خانات.` + (f.hint ? ' ' + f.hint : '')
+    };
+  }
+  const wrongPos = [];
+  for (let i = 0; i < primary.length; i++) {
+    if (primary[i] !== 'X' && primary[i] !== '*' && got[i] !== primary[i]) wrongPos.push(i + 1);
+  }
+  if (!wrongPos.length) return { ok: true };
+  const posList = wrongPos.slice(0, 4).join('، ') + (wrongPos.length > 4 ? '…' : '');
+  const reason = `راجع البت في الموضع ${posList} من اليسار (${primary.length - wrongPos.length} من ${primary.length} صح).` + (f.hint ? ' ' + f.hint : '');
+  return { ok: false, reason };
+}
+
+function evaluateRubric(item, f, raw) {
+  const items = Array.isArray(f.rubric) ? f.rubric : [];
+  const bits = String(raw || '').replace(/\s+/g, '');
+  if (!bits || !bits.includes('1')) {
+    return { error: 'ارسم الحل في السبورة وقارنه بالشرح، ثم علّم على المعايير اللي حقّقتها.' };
+  }
+  const missed = [];
+  let checked = 0;
+  for (let i = 0; i < items.length; i++) {
+    if (bits[i] === '1') checked++;
+    else missed.push(items[i]);
+  }
+  if (!missed.length) return { ok: true, note: 'ممتاز! كل معايير التصميم الهندسي متحققة في حلك ✓' };
+  const reason = `حقّقت ${checked} من ${items.length} معايير — راجع في رسمتك: ${missed.slice(0, 2).join(' · ')}${missed.length > 2 ? '…' : ''}`;
+  return { ok: false, reason };
 }
 
 function evaluatePart(item, f, raw, attempt) {
@@ -3628,6 +4462,31 @@ function evaluatePart(item, f, raw, attempt) {
       : null;
     if (hookRes) return hookRes;
     return { ok: raw === f.correct, reason: optReason || f.hint || item.trap };
+  }
+
+  // 1b. Boolean expression equivalence grader (2^n truth-table equivalence + optional literal minimality)
+  if (f.type === 'boolean' || typeof f.boolExpr === 'string') {
+    return evaluateBoolean(item, f, raw);
+  }
+
+  // 1c. Interactive timing waveform grader (click-to-toggle 0/1 intervals)
+  if (f.type === 'waveform' || f.waveform) {
+    return evaluateWaveform(item, f, raw);
+  }
+
+  // 1d. Interactive grid grader (Truth Table / K-Map / State Table / Matrix)
+  if (f.type === 'grid' || f.grid) {
+    return evaluateGrid(item, f, raw);
+  }
+
+  // 1e. Structured engineering self-check rubric (for open-ended drawing & circuit design)
+  if (f.type === 'rubric' || Array.isArray(f.rubric)) {
+    return evaluateRubric(item, f, raw);
+  }
+
+  // 1f. Bitstring / digital sequence field (normalizes spaces/separators + pinpoints wrong bit positions)
+  if (f.type === 'bitstring' || typeof f.bits === 'string') {
+    return evaluateBitstring(item, f, raw);
   }
 
   // 2. Short text / keyword / code field (for Theory, Humanities & Programming courses)
@@ -3734,7 +4593,22 @@ function paperMath(source, inline = false) {
   const frac = (a, b) => token('mfrac', row(a) + row(b));
   const low = '₀₁₂₃₄₅₆₇₈₉ₛₒₐᵦₜₙₚₖₓᵧᵥᵢ₊₋ʟ', high = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵗˣ';
   function decode(s, chars, out) { return [...s].map(c => out[chars.indexOf(c)] || c).join(''); }
-  const text = String(source || '')
+  const expandBarTokens = str => {
+    let out = '', i = 0;
+    while (i < str.length) {
+      if (!str.startsWith('[[bar:', i)) { out += str[i++]; continue; }
+      let depth = 1, j = i + 6;
+      while (j < str.length && depth > 0) {
+        if (str[j] === '[' && str[j + 1] === '[') { depth++; j += 2; }
+        else if (str[j] === ']' && str[j + 1] === ']') { depth--; if (depth === 0) break; j += 2; }
+        else j++;
+      }
+      if (depth === 0) { out += 'bar(' + expandBarTokens(str.slice(i + 6, j)) + ')'; i = j + 2; continue; }
+      out += str[i++];
+    }
+    return out;
+  };
+  const text = expandBarTokens(String(source || ''))
     .replaceAll('∫₁ˣ', '∫_{1}^{x}')
     .replaceAll('(q in C, non-periodic alternating current)', ', q in C, alternating, non-periodic')
     .replaceAll('VₛRbottom', 'VₛR_{bottom}').replaceAll('V_mid-right', 'V_{mid,right}')
@@ -3746,7 +4620,7 @@ function paperMath(source, inline = false) {
     .replace(/V_([BC])G/g, 'V_{$1}G').replace(/\bVR\b/g, 'V_R').replace(/\bRs\b/g, 'R_s')
     .replace(/∫([₀₁])(?:\^∞|([¹ᵗ]))/g, (_, l, h) => '∫_{' + (l === '₀' ? '0' : '1') + '}^{' + (!h ? '∞' : h === '¹' ? '1' : 't') + '}')
     .replace(/\[([^\]]+)\]₀¹/g, '[$1]_{0}^{1}').replace(/\[([^\]]+)\]₁\^∞/g, '[$1]_{1}^{∞}');
-  const lex = text.match(/[A-Za-z]\u20D7|_\{[^}]+\}|_[A-Za-z0-9Δφ]+|[₀-₉ₛₒₐᵦₜₙₚₖₓᵧᵥᵢ₊₋ʟ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵗˣ]+|[′″‴]|\d+(?:\.\d+)?|[a-zA-ZéμΩ]+|\s+|./gu) || [];
+  const lex = text.match(/[A-Za-z]\u20D7|_\{[^}]+\}|_[A-Za-z0-9Δφ]+|[₀-₉ₛₒₐᵦₜₙₚₖₓᵧᵥᵢ₊₋ʟ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵗˣ]+|[′″‴]|\b(?:\d+-(?:bits?|inputs?|in|out|to-\d+|way|level|segments?|Segments?|variables?|var|state|phase|wire|port|pin|line|stage|step|cycle|digit|byte|word|core|pole|terminal)|(?:[A-Za-z]{3,}-[A-Za-z]{2,}|[A-Za-z]{2,}-[A-Za-z]{3,})(?:-[A-Za-z]{2,})*|[A-Z]-(?:maps?|Maps?|FFs?|latch|Latch|inputs?|out|output|types?|Type|channel|gate|bus|bit|flag|code|tree|heap|sort|node|star))\b|\d+(?:\.\d+)?|[a-zA-ZéμΩ]+|\s+|./gu) || [];
   let pos = 0;
   const fences = { '(': ')', '[': ']', '{': '}' };
   const lop = /^[+=−±⇒≈→←∥×:,.<>≤≥·…–&%↑↓]$/;
@@ -3767,6 +4641,10 @@ function paperMath(source, inline = false) {
         value = row(op(t) + inner + op(group.end || fences[t]));
       } else if (t.length === 2 && t[1] === '\u20D7') {
         value = token('mover', variable(t[0]) + op('→'));
+      } else if (t === 'bar' && lex[pos] === '(') {
+        pos++;
+        const grp = parse(')');
+        value = token('mover', row(grp.body) + '<mo stretchy="true">‾</mo>');
       } else if (t === '√' || t === '∛') {
         const isCube = t === '∛';
         let rad;
@@ -3822,6 +4700,7 @@ function paperMath(source, inline = false) {
     }
     fold(list); return { body: list.map(x => x.value).join(''), list };
   }
+  const MATH_SLASH_WORD = /^(?:sin|cos|tan|cot|sec|csc|log|ln|exp|lim|max|min|det|deg|rad|mod|dx|dy|dz|dt|du|dv|dr|ds|dq|dV|dI|di|dP|dE|km|cm|mm|ms|ns|us|μs|kW|MW|mW|kV|mV|kA|mA|kΩ|MΩ|Hz|kHz|MHz|GHz|Wh|kWh|Ah|mAh|kg|mol|rad|rev|rpm|bit|bits|bps|kbps|Mbps|dB|ft|lb)$/i;
   function fold(list) {
     for (let j = 0; j < list.length; j++) {
       if (list[j].kind !== 'divide') continue;
@@ -3829,6 +4708,12 @@ function paperMath(source, inline = false) {
       while (list[a]?.kind === 'space') a--;
       while (list[b]?.kind === 'space') b++;
       if (list[a]?.kind !== 'atom' || list[b]?.kind !== 'atom') { list[j].value = op('÷'); continue; }
+      const rawA = String(list[a].raw || ''), rawB = String(list[b].raw || '');
+      // Keep English slash-paired terms (e.g. Adder/Subtractor, AND/NAND, OR/NOR, Read/Write, Input/Output) inline instead of vertical math fractions!
+      if (/^[A-Za-z][A-Za-z-]{1,}$/.test(rawA) && /^[A-Za-z][A-Za-z-]{1,}$/.test(rawB) && !MATH_SLASH_WORD.test(rawA) && !MATH_SLASH_WORD.test(rawB)) {
+        list[j] = { kind: 'op', value: op('/'), raw: '/' };
+        continue;
+      }
       while (list[a - 1]?.kind === 'atom') a--;
       const num = list.slice(a, j).filter(z => z.kind === 'atom');
       let bEnd = b;
@@ -3908,10 +4793,23 @@ if (F.mathml) {
    07 · Worked Solutions, Partial Grading UI & Step Diagram Lightbox
    ========================================================================== */
 function workText(text) {
-  const raw = String(text || '');
+  const rawSrc = String(text || '');
+  // Extract inline `code` spans and [[bar:...]] overbars first using digit-free PUA markers so LTR_RUN never splits placeholders
+  const codeStash = [];
+  const stashHtml = html => {
+    const idx = codeStash.push(html) - 1;
+    return idx < 256 ? String.fromCharCode(0xE100 + idx) : html;
+  };
+  const withCode = rawSrc.replace(/`([^`\n]+)`/g, (_, code) =>
+    stashHtml('<code class="wCode" dir="ltr">' + escHtml(code) + '</code>\u200F')
+  );
+  const raw = typeof replaceOverbars === 'function'
+    ? replaceOverbars(withCode, inner => (typeof styleMathAtom === 'function' ? styleMathAtom(inner) : escHtml(inner)), h => stashHtml(h + '\u200F'))
+    : withCode;
   // Match complete contiguous LTR math / English / formula runs inside Arabic RTL prose
   // so operators, parentheses, brackets, inequalities & integrals never reverse!
-  const LTR_RUN = /(?:(?:\(|\[)?[−±√∛∂∇∫∬∭∮]|[A-Za-z0-9ΩμΣΔπθφρλαλ∥])[^\u0600-\u06FF،؛؟\n]*/g;
+  // Exclude Arabic-flow step arrow `←` so sequences like "OR لـ (C+D) ← AND" flow cleanly RTL!
+  const LTR_RUN = /(?:(?:\(|\[)?[−±√∛∂∇∫∬∭∮]|[A-Za-z0-9ΩμΣΔπθφρλαλ∥])[^\u0600-\u06FF،؛؟←\n\uE100-\uE1FF]*/g;
   let out = '', last = 0, m;
   while ((m = LTR_RUN.exec(raw))) {
     let start = m.index, seg = m[0];
@@ -3948,8 +4846,10 @@ function workText(text) {
     }
     out += escHtml(raw.slice(last, start)).replace(/([A-Za-z])\u20D7/g, '<span class="mvec"><i>$1</i></span>');
     if (!seg) { out += escHtml(endTrim); last = m.index + m[0].length; continue; }
-    // Render with inline paperMath only for compact formula tokens (no multi-word English sentences)
-    const isMathFormula = F.mathml
+    // Render with inline paperMath only for compact formula tokens (skip multi-word English, slash-words & code operators)
+    const isCodeOp = /(?:==|!=|<=|>=|&&|\|\||->|::|\/\/|\/\*)/.test(seg);
+    const isSlashWords = /\b[A-Za-z]{2,}\/[A-Za-z]{2,}\b/.test(seg) && !/[=^√∛∂∇∫∬∭∮]/.test(seg);
+    const isMathFormula = F.mathml && !isCodeOp && !isSlashWords
       && /[₀-₉ₛₜₓₐᵦʟ²³⁴⁵⁶⁷⁸⁹∥_/=^≤≥√∛∂∇∫∬∭∮]/.test(seg)
       && !/\b(?:[A-Za-z]{4,}\s+[A-Za-z]{4,})\b/.test(seg)
       && !/^[A-Za-z0-9 .,’-]+$/.test(seg);
@@ -3960,7 +4860,8 @@ function workText(text) {
     out += '<bdi dir="ltr"' + cls + '>' + rendered + '</bdi>' + rlm + escHtml(endTrim);
     last = m.index + m[0].length;
   }
-  return out + escHtml(raw.slice(last)).replace(/([A-Za-z])\u20D7/g, '<span class="mvec"><i>$1</i></span>');
+  const done = out + escHtml(raw.slice(last)).replace(/([A-Za-z])\u20D7/g, '<span class="mvec"><i>$1</i></span>');
+  return done.replace(/[\uE100-\uE1FF]/g, ch => codeStash[ch.charCodeAt(0) - 0xE100] ?? ch);
 }
 
 function stepDiagram(item, step) {
@@ -4041,34 +4942,229 @@ function zoomStep(button) {
   window.addEventListener('resize', fitScreen);
 }
 
+function renderStepEq(eq) {
+  const str = String(eq ?? '').trim();
+  if (str.startsWith('[[wave:') && str.endsWith(']]') && typeof renderWaveBlock === 'function') {
+    return { dir: 'ltr', lang: 'en', html: renderWaveBlock(str.slice(7, -2)) };
+  }
+  if (str.startsWith('[[kmap:') && str.endsWith(']]') && typeof renderKmapBlock === 'function') {
+    return { dir: 'ltr', lang: 'en', html: renderKmapBlock(str.slice(7, -2)) };
+  }
+  if (HAS_AR.test(str)) return { dir: 'rtl', lang: 'ar', html: workText(str) };
+  return { dir: 'ltr', lang: 'en', html: paperMath(str) };
+}
+
 function stepContent(item, mode) {
   if (!mode || !item.steps?.length) return '';
   const explain = mode === 'deep';
   const stepLabel = item.steps.length === 1 ? 'خطوة واحدة' : item.steps.length === 2 ? 'خطوتين' : item.steps.length + (item.steps.length > 10 ? ' خطوة' : ' خطوات');
-  return `<div class="solSteps ${mode}" tabindex="-1"><div class="solHeading">${explain ? 'شرح خطوة بخطوة' : '<bdi dir="ltr">Exam Solution</bdi>'}<small>${stepLabel}</small></div>
-<ol>${item.steps.map(([eq, ar], i) => `<li><span class="solNum">${i + 1}</span><div><div class="solEq" dir="${qDir}" lang="en">${paperMath(eq)}</div>${(explain && ar ? '<p>' + workText(ar) + '</p>' : '') + (explain || item.plots ? stepDiagram(item, i + 1) : '')}</div></li>`).join('')}</ol>
+  const examIsRtl = !explain && (item.steps.some(([eq]) => HAS_AR.test(String(eq || ''))) || (qDir === 'rtl' && !F.mathml));
+  const stepsDirAttr = explain ? '' : ` dir="${examIsRtl ? 'rtl' : 'ltr'}"`;
+  return `<div class="solSteps ${mode}"${stepsDirAttr} tabindex="-1"><div class="solHeading">${explain ? 'شرح خطوة بخطوة' : (examIsRtl ? 'ملخص الإجابة' : '<bdi dir="ltr">Exam Solution</bdi>')}<small>${stepLabel}</small></div>
+<ol>${item.steps.map(([eq, ar], i) => {
+    const rEq = renderStepEq(eq);
+    return `<li><span class="solNum">${i + 1}</span><div><div class="solEq" dir="${rEq.dir}" lang="${rEq.lang}">${rEq.html}</div>${(explain && ar ? '<p>' + workText(ar) + '</p>' : '') + (explain || item.plots ? stepDiagram(item, i + 1) : '')}</div></li>`;
+  }).join('')}</ol>
 ${explain && item.trap ? '<div class="solTrap"><strong>خد بالك</strong> ' + workText(item.trap) + '</div>' : ''}</div>`;
 }
 
 function renderFieldText(str, inline = false) {
   const sStr = String(str ?? '');
-  if (/[\u0600-\u06FF]/.test(sStr)) return workText(sStr);
-  return F.mathml ? paperMath(sStr, inline) : escHtml(sStr);
+  if (HAS_AR.test(sStr)) return workText(sStr);
+  if (!F.mathml) return escHtml(sStr);
+  // Keep multi-word English UI/CS labels (e.g. "Worst-case Big-O", "Return Value") as clean text rather than MathML minus-splitting
+  if (/\b[A-Za-z]{3,}[\s-]+[A-Za-z]{2,}\b/.test(sStr) && !/[=_^/()∂∫√²³₀-₉Ωπθ∇]/.test(sStr)) {
+    return escHtml(sStr);
+  }
+  return paperMath(sStr, inline);
 }
 
-function answerBox(id, f, j, value) {
+function fieldDir(str, fallback = qDir) {
+  const s = String(str ?? '');
+  if (HAS_AR.test(s)) return 'rtl';
+  return resolveDir(s, fallback);
+}
+
+const MCQ_ANCHOR_RE = /^(?:جميع ما سبق|كل ما سبق|لا شيء مما سبق|لا توجد إجابة صحيحة|كلاهما|all of the above|none of the above|both\b)/i;
+const MCQ_LABELED_RE = /^\s*(?:\(?[A-Ea-e]\)|[A-Ea-e][.):]|[\u0623\u0628\u062C\u062F\u0647][.):-])\s+/;
+
+function stableShuffleChoices(id, j, choices) {
+  if (!Array.isArray(choices) || choices.length < 2) return choices || [];
+  // Keep explicit A./B./C. lettered options in declared order
+  if (choices.every(c => MCQ_LABELED_RE.test(String(c || '')))) return choices;
+  // Separate anchor options ("All/None of the above") so they remain pinned at the end
+  const pool = [], anchors = [];
+  for (const ch of choices) {
+    if (MCQ_ANCHOR_RE.test(String(ch || '').trim())) anchors.push(ch);
+    else pool.push(ch);
+  }
+  if (pool.length < 2) return choices;
+  // Deterministic FNV-1a hash seeded by question id + field index + course key
+  const seedStr = `${cfg.slug || ''}:${id}:${j}`;
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  const nextRand = () => {
+    h = (h + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = pool.length - 1; i > 0; i--) {
+    const k = Math.floor(nextRand() * (i + 1));
+    [pool[i], pool[k]] = [pool[k], pool[i]];
+  }
+  return [...pool, ...anchors];
+}
+
+function answerBox(id, f, j, value, res = null) {
   const name = id + '-field-' + j;
-  const hasArLbl = /[\u0600-\u06FF]/.test(f.label || '');
-  const lab = renderFieldText(f.label, true);
+  const rawLbl = String(f.label || '');
+  const lblDir = fieldDir(rawLbl, qDir);
+  const lab = renderFieldText(rawLbl, true);
   if (f.choices) {
-    return `<fieldset class="solPick" data-part="${j}"><legend dir="${hasArLbl ? 'rtl' : qDir}">${lab}</legend><div>${f.choices.map(opt => {
-      const hasArOpt = /[\u0600-\u06FF]/.test(opt || '');
-      return `<label><input type="radio" name="${name}" data-response="${j}" value="${escHtml(opt)}" ${value === opt ? 'checked' : ''}><span dir="${hasArOpt ? 'rtl' : qDir}">${renderFieldText(opt, false)}</span></label>`;
+    const ordered = stableShuffleChoices(id, j, f.choices);
+    const pickDir = fieldDir([rawLbl, ...ordered].join(' '), qDir);
+    return `<fieldset class="solPick" data-part="${j}" data-count="${ordered.length}" dir="${pickDir}"><legend dir="${lblDir}">${lab}</legend><div>${ordered.map(opt => {
+      const optDir = fieldDir(opt || '', 'ltr');
+      return `<label dir="${optDir}"><input type="radio" name="${name}" data-response="${j}" value="${escHtml(opt)}" ${value === opt ? 'checked' : ''}><span dir="${optDir}">${renderFieldText(opt, false)}</span></label>`;
     }).join('')}</div></fieldset>`;
   }
-  const inputDir = Array.isArray(f.acceptText) ? 'auto' : 'ltr';
-  const unitSpan = f.unit ? `<span>${escHtml(f.unit)}</span>` : '<span></span>';
-  return `<label class="solEntry" data-part="${j}"><b dir="${hasArLbl ? 'rtl' : qDir}">${lab}</b><input type="text" dir="${inputDir}" autocomplete="off" spellcheck="false" aria-label="${escHtml(f.label)} ${escHtml(f.unit || '')}" maxlength="64" data-response="${j}" value="${escHtml(value)}" placeholder="…">${unitSpan}</label>`;
+
+  // Interactive Boolean Expression Equivalence Widget
+  if (f.type === 'boolean' || typeof f.boolExpr === 'string') {
+    const vars = Array.isArray(f.vars) && f.vars.length ? f.vars : (typeof inferBoolVars === 'function' ? inferBoolVars(f.boolExpr) : ['A', 'B', 'C']);
+    const ph = escHtml(f.placeholder || 'اكتب الدالة مثل A\'B + CD…');
+    const ops = ["'", '+', '·', '⊕', '(', ')'];
+    const keysHtml = [
+      ...vars.map(v => `<button type="button" class="boolKey is-var" data-bkey="${escHtml(v)}">${escHtml(v)}</button>`),
+      ...ops.map(op => `<button type="button" class="boolKey is-op" data-bkey="${escHtml(op)}">${escHtml(op === "'" ? '′' : op)}</button>`)
+    ].join('');
+    return `<div class="solBool" data-part="${j}" dir="${lblDir}"><div class="solBoolHead"><b dir="${lblDir}">${lab}</b><span class="solTypeChip">تعبير بوليني مكافئ</span></div><input type="text" class="solBoolInp" dir="ltr" autocomplete="off" spellcheck="false" aria-label="${escHtml(rawLbl)}" maxlength="160" data-response="${j}" value="${escHtml(value)}" placeholder="${ph}"><div class="boolKeys" dir="ltr" role="group" aria-label="رموز الجبر البوليني">${keysHtml}</div></div>`;
+  }
+
+  // Interactive Click-to-Toggle Timing Waveform Widget
+  if (f.type === 'waveform' || f.waveform) {
+    const wf = f.waveform || {};
+    const target = String(wf.target || '').replace(/\s+/g, '');
+    const n = target.length;
+    const labels = Array.isArray(wf.labels) && wf.labels.length === n
+      ? wf.labels
+      : Array.from({ length: n }, (_, k) => String(k + 1));
+    const curBits = (String(value || '').replace(/\s+/g, '') + '?'.repeat(n)).slice(0, n);
+    const outName = wf.outName || 'Q';
+    const refTracks = Array.isArray(wf.refTracks) ? wf.refTracks : [];
+    const padL = 56, padR = 12, topH = 22, rowH = 36;
+    const stepW = Math.max(30, Math.min(54, Math.floor(600 / Math.max(1, n))));
+    const W = padL + n * stepW + padR;
+    const H = topH + (refTracks.length + 1) * rowH + 8;
+    let svg = `<svg class="waveSvg waveLiveSvg" viewBox="0 0 ${W} ${H}" data-wstep="${stepW}" data-wpad="${padL}" data-wyhi="${topH + refTracks.length * rowH + 7}" data-wylo="${topH + (refTracks.length + 1) * rowH - 7}">`;
+    for (let i = 0; i <= n; i++) {
+      const x = padL + i * stepW;
+      svg += `<line x1="${x}" y1="${topH - 2}" x2="${x}" y2="${H - 4}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>`;
+      if (i < n) svg += `<text x="${x + stepW / 2}" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sub)">${escHtml(labels[i])}</text>`;
+    }
+    refTracks.forEach((rt, ti) => {
+      const yTop = topH + ti * rowH, yHi = yTop + 7, yLo = yTop + rowH - 7;
+      const { solid, dashed } = buildWavePath(rt.bits, padL, yHi, yLo, stepW);
+      svg += `<text x="${padL - 8}" y="${yTop + rowH / 2 + 4}" text-anchor="end" font-size="12" font-weight="800" fill="var(--sub)">${escHtml(rt.name || '')}</text>`;
+      if (dashed) svg += `<path d="${dashed}" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+      if (solid) svg += `<path d="${solid}" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linejoin="round"/>`;
+      if (rt.edge === 'rise' || rt.edge === 'fall') {
+        for (let i = 0; i < (rt.bits || '').length; i++) {
+          const c = rt.bits[i], prev = i > 0 ? rt.bits[i - 1] : (c === '1' ? '0' : '1');
+          const x = padL + i * stepW;
+          if (rt.edge === 'rise' && prev === '0' && c === '1') svg += `<path d="M${x - 4} ${yTop + 20}L${x} ${yTop + 13}L${x + 4} ${yTop + 20}" fill="none" stroke="var(--blue)" stroke-width="1.7"/>`;
+          if (rt.edge === 'fall' && prev === '1' && c === '0') svg += `<path d="M${x - 4} ${yTop + 15}L${x} ${yTop + 22}L${x + 4} ${yTop + 15}" fill="none" stroke="var(--bad)" stroke-width="1.7"/>`;
+        }
+      }
+    });
+    const outYTop = topH + refTracks.length * rowH;
+    const outYHi = outYTop + 7, outYLo = outYTop + rowH - 7;
+    const userPath = buildWavePath(curBits, padL, outYHi, outYLo, stepW);
+    svg += `<rect x="${padL}" y="${outYTop + 2}" width="${n * stepW}" height="${rowH - 4}" rx="5" fill="var(--tint)" fill-opacity="0.65"/>`;
+    svg += `<text x="${padL - 8}" y="${outYTop + rowH / 2 + 4}" text-anchor="end" font-size="12.5" font-weight="900" fill="var(--blue)">${escHtml(outName)}</text>`;
+    svg += `<path class="waveUserDash" d="${userPath.dashed}" fill="none" stroke="var(--sub)" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+    svg += `<path class="waveUserSolid" d="${userPath.solid}" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    svg += '</svg>';
+    const cStatus = Array.isArray(res?.cellStatus) ? res.cellStatus : [];
+    const cellsHtml = labels.map((lb, idx) => {
+      const bit = curBits[idx];
+      const st = cStatus[idx] ? ` data-cst="${cStatus[idx]}"` : '';
+      return `<button type="button" class="waveCell${bit === '1' ? ' is-hi' : bit === '0' ? ' is-lo' : ''}" data-widx="${idx}"${st} title="الفترة ${escHtml(lb)} — اضغط لتبديل 0 ⇄ 1"><small>${escHtml(lb)}</small><b>${bit === '?' ? '—' : bit}</b></button>`;
+    }).join('');
+    return `<div class="solWaveInput" data-part="${j}" data-wlen="${n}" dir="${lblDir}"><div class="solWidgetHead"><b dir="${lblDir}">${lab}</b><button type="button" class="solMiniReset waveClear" title="تصفير الموجة">تصفير</button></div><input type="hidden" data-response="${j}" value="${escHtml(/[01]/.test(curBits) ? curBits : '')}"><div class="waveCanvasWrap" dir="ltr">${svg}</div><div class="waveCells" dir="ltr" style="--wn:${n}">${cellsHtml}</div></div>`;
+  }
+
+  // Interactive Truth Table / K-Map / Matrix Grid Widget
+  if (f.type === 'grid' || f.grid) {
+    const g = f.grid || {};
+    const cols = Array.isArray(g.cols) ? g.cols : [];
+    const rows = Array.isArray(g.rows) ? g.rows : [];
+    const pre = Array.isArray(g.prefill) ? g.prefill : [];
+    const ans = Array.isArray(g.answer) ? g.answer : [];
+    const mode = g.mode === 'text' ? 'text' : 'toggle';
+    const vals = Array.isArray(g.values) && g.values.length ? g.values : ['0', '1'];
+    const savedRows = String(value || '').split(';;').map(r => r.split('|'));
+    const cStatus = Array.isArray(res?.cellStatus) ? res.cellStatus : [];
+    const nRows = Math.max(rows.length, ans.length);
+    const nCols = Math.max(cols.length, ans[0]?.length || 0);
+    const headHtml = `<tr><th>${escHtml(g.corner || '')}</th>${cols.map(c => `<th>${escHtml(c)}</th>`).join('')}</tr>`;
+    const bodyHtml = Array.from({ length: nRows }, (_, r) => {
+      const tds = Array.from({ length: nCols }, (_, c) => {
+        const locked = pre[r]?.[c] != null;
+        const val = locked ? String(pre[r][c]) : String(savedRows[r]?.[c] ?? '').trim();
+        const st = cStatus[r]?.[c] ? ` data-cst="${cStatus[r][c]}"` : '';
+        if (locked) return `<td class="gCell is-locked"><span>${escHtml(val)}</span></td>`;
+        if (mode === 'text') {
+          return `<td class="gCell"${st}><input type="text" class="gridCellInput" dir="ltr" data-gr="${r}" data-gc="${c}" maxlength="16" value="${escHtml(val)}" placeholder="·"></td>`;
+        }
+        return `<td class="gCell"${st}><button type="button" class="gridToggle${val ? ' is-set' : ''}" data-gr="${r}" data-gc="${c}" data-gval="${escHtml(val)}">${escHtml(val || '?')}</button></td>`;
+      }).join('');
+      return `<tr><th>${escHtml(rows[r] ?? '')}</th>${tds}</tr>`;
+    }).join('');
+    return `<div class="solGridInput" data-part="${j}" data-gmode="${mode}" data-gvals="${escHtml(vals.join('|'))}" data-grows="${nRows}" data-gcols="${nCols}" dir="${lblDir}"><div class="solWidgetHead"><b dir="${lblDir}">${lab}</b><button type="button" class="solMiniReset gridClear" title="تصفير الجدول">تصفير</button></div><input type="hidden" data-response="${j}" value="${escHtml(value)}"><div class="gridTableWrap" dir="ltr"><table class="solMatrix"><thead>${headHtml}</thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+  }
+
+  // Structured Engineering Self-Check Rubric (for open-ended drawing / circuit design)
+  if (f.type === 'rubric' || Array.isArray(f.rubric)) {
+    const items = Array.isArray(f.rubric) ? f.rubric : [];
+    const bits = (String(value || '').replace(/\s+/g, '') + '0'.repeat(items.length)).slice(0, items.length);
+    const doneCnt = [...bits].filter(b => b === '1').length;
+    const rowsHtml = items.map((txt, idx) => `<label class="rubricRow"><input type="checkbox" class="rubricChk" data-ridx="${idx}" ${bits[idx] === '1' ? 'checked' : ''}><span>${workText(txt)}</span></label>`).join('');
+    return `<div class="solRubric" data-part="${j}" data-rlen="${items.length}" dir="rtl"><div class="solWidgetHead"><b dir="${lblDir}">${lab}</b><div class="rubricTools"><span class="rubricCount">${doneCnt} / ${items.length}</span>${F.drawingStudio ? '<button type="button" class="solMiniReset" data-a="draw">✏️ افتح السبورة</button>' : ''}</div></div><input type="hidden" data-response="${j}" value="${escHtml(doneCnt ? bits : '')}"><div class="rubricList">${rowsHtml}</div></div>`;
+  }
+
+  // Bitstring / digital sequence field with safe non-leaking length hint
+  if (f.type === 'bitstring' || typeof f.bits === 'string') {
+    const sample = String(f.bits || (Array.isArray(f.acceptText) ? f.acceptText[0] : '') || '').replace(/[\s,_.\-]+/g, '');
+    const bitLen = Number(f.bitLength) || sample.length || 4;
+    const safePh = escHtml(f.placeholder || `${bitLen} خانات (0 أو 1): ` + '_ '.repeat(Math.min(bitLen, 8)).trim());
+    return `<label class="solEntry is-wide is-bits" data-part="${j}" dir="${lblDir}"><b dir="${lblDir}">${lab}</b><input type="text" class="solBitsInp" dir="ltr" autocomplete="off" spellcheck="false" inputmode="numeric" aria-label="${escHtml(rawLbl)}" maxlength="${Math.max(32, bitLen * 2)}" data-response="${j}" value="${escHtml(value)}" placeholder="${safePh}"><span class="solTypeChip" dir="rtl">${bitLen} بت</span></label>`;
+  }
+
+  const isText = Array.isArray(f.acceptText);
+  const isWide = !isText && (HAS_AR.test(rawLbl) || rawLbl.replace(/\s+/g, ' ').trim().length > 14);
+  const inputDir = isText ? 'auto' : 'ltr';
+  const entryDir = isText ? lblDir : (HAS_AR.test(rawLbl) ? 'rtl' : 'ltr');
+  const maxLen = isText ? 240 : 64;
+  const ph = escHtml(f.placeholder || (isText ? 'اكتب الإجابة…' : (isWide ? 'اكتب الرقم…' : '…')));
+  const unitSpan = f.unit ? `<span dir="ltr">${escHtml(f.unit)}</span>` : '<span></span>';
+  return `<label class="solEntry${isText ? ' is-text' : ''}${isWide ? ' is-wide' : ''}" data-part="${j}" dir="${entryDir}"><b dir="${lblDir}">${lab}</b><input type="text" dir="${inputDir}" autocomplete="off" spellcheck="false" aria-label="${escHtml(rawLbl)} ${escHtml(f.unit || '')}" maxlength="${maxLen}" data-response="${j}" value="${escHtml(value)}" placeholder="${ph}">${unitSpan}</label>`;
+}
+
+function syncWaveWidgetSvg(boxEl, bits) {
+  const svg = boxEl?.querySelector('.waveLiveSvg');
+  if (!svg) return;
+  const stepW = Number(svg.dataset.wstep || 40);
+  const padL = Number(svg.dataset.wpad || 56);
+  const yHi = Number(svg.dataset.wyhi || 30);
+  const yLo = Number(svg.dataset.wylo || 50);
+  const { solid, dashed } = buildWavePath(bits, padL, yHi, yLo, stepW);
+  svg.querySelector('.waveUserSolid')?.setAttribute('d', solid);
+  svg.querySelector('.waveUserDash')?.setAttribute('d', dashed);
 }
 
 function gradeParts(item, values) {
@@ -4091,15 +5187,31 @@ function practice(q) {
   const results = checked ? gradeParts(item, saved) : null;
   const leadHint = !hasFields ? '' : item.fields.every(f => f.choices)
     ? (item.fields.length === 1 ? 'اختار إجابة واحدة' : 'اختار إجابات الأجزاء اللي حلّيتها')
-    : item.fields.every(f => Array.isArray(f.acceptText))
-      ? 'اكتب الإجابة المختصرة واضغط تصحيح.'
-      : 'اكتب الرقم بوحدة الخانة أو اكتب وحدتك معاه. ينفع كسر أو صيغة علمية. قرّب في الآخر.';
+    : item.fields.every(f => f.type === 'boolean' || typeof f.boolExpr === 'string')
+      ? 'اكتب الدالة المبسّطة بأي صيغة مكافئة (مثال: A\'B + CD) — التصحيح بجدول الحقيقة الكامل!'
+      : item.fields.every(f => f.type === 'waveform' || f.waveform)
+        ? 'اضغط على كل فترة لرسم موجة الخرج (0 ⇄ 1) ثم اضغط تصحيح.'
+        : item.fields.every(f => f.type === 'grid' || f.grid)
+          ? 'اضغط أو املأ خلايا الجدول المطلوبة ثم اضغط تصحيح.'
+          : item.fields.every(f => f.type === 'rubric' || Array.isArray(f.rubric))
+            ? 'ارسم حلك في السبورة ثم تحقّق من كل معيار هندسي بالأسفل.'
+            : item.fields.every(f => f.type === 'bitstring' || typeof f.bits === 'string')
+              ? 'اكتب تسلسل البتات من اليسار لليمين (المسافات اختيارية) واضغط تصحيح.'
+              : item.fields.every(f => Array.isArray(f.acceptText))
+                ? 'اكتب الإجابة المختصرة واضغط تصحيح.'
+                : item.fields.some(f => f.type === 'boolean' || f.boolExpr || f.type === 'waveform' || f.waveform || f.type === 'grid' || f.grid || f.type === 'rubric' || Array.isArray(f.rubric) || f.type === 'bitstring' || typeof f.bits === 'string')
+                  ? 'أكمل الأجزاء التفاعلية واضغط «صحّح إجابتي».'
+                  : 'اكتب الرقم بوحدة الخانة أو اكتب وحدتك معاه. ينفع كسر أو صيغة علمية. قرّب في الآخر.';
+  const gridSample = hasFields
+    ? item.fields.map(f => [f.label, ...(f.choices || []), ...(f.acceptText || [])].join(' ')).join(' ') + ' ' + (q.text || '')
+    : (q.text || '');
+  const gridDir = fieldDir(gridSample, qDir);
   return `<div class="solWrap" dir="rtl">
 ${hasFields ? `<div class="solTry">
 <div class="solLead"><strong>جرّب إجابتك</strong><small>${leadHint}</small></div>
 ${item.notice ? '<small>' + workText(item.notice) + '</small>' : ''}
 ${item.guide ? '<div class="solGuide">' + workText(item.guide) + '</div>' : ''}
-<div class="solGrid" dir="${qDir}">${item.fields.map((f, j) => answerBox(id, f, j, values[j] || '')).join('')}</div>
+<div class="solGrid" dir="${gridDir}">${item.fields.map((f, j) => answerBox(id, f, j, values[j] || '', !draft && results ? results[j] : null)).join('')}</div>
 ${item.fields.length > 1 && F.partialGrading ? '<small>صحّح اللي حلّيته بس. الفاضي مش هيتحسب غلط.</small>' : ''}
 </div>` : ''}
 <div class="solActions">${hasFields ? btn('grade', 'صحّح إجابتي', 'tick', 'primary') : '<span></span>'}<div>${hasSteps ? btn('solution-exam', 'حل الامتحان', 'file', '', `aria-pressed="${view === 'exam'}" aria-controls="steps-${id}"`) + btn('solution-deep', 'شرح بالخطوات', 'list', '', `aria-pressed="${view === 'deep'}" aria-controls="steps-${id}"`) : ''}</div></div>
@@ -4129,7 +5241,8 @@ function whyAnswer(item, results) {
     if (reason) lines.push(`<div><bdi dir="${lblDir}">${renderFieldText(f.label, true)}</bdi> · ${workText(reason)}</div>`);
   });
   if (success && item.steps?.length) {
-    lines.push('<div class="solCheckEq" dir="' + qDir + '">' + paperMath(item.steps.at(-1)[0]) + '</div><div>' + workText(item.steps.at(-1)[1] || '') + '</div>');
+    const lastEq = renderStepEq(item.steps.at(-1)[0]);
+    lines.push('<div class="solCheckEq" dir="' + lastEq.dir + '" lang="' + lastEq.lang + '">' + lastEq.html + '</div><div>' + workText(item.steps.at(-1)[1] || '') + '</div>');
   }
   return `<div class="${!graded ? 'solWarn' : partial ? 'solPartial' : success ? 'solYes' : 'solNo'}"><strong>${msg}</strong>${lines.join('')}</div>`;
 }
@@ -4215,8 +5328,9 @@ function pastExamMetaHtml(q) {
 }
 function mcqPreviewHtml(q) {
   if (!Array.isArray(q.choices) || !q.choices.length || !isQuestionsOnly(q)) return '';
-  return `<div class="mcqPreview" dir="${qDir}" lang="en">${q.choices.map(ch => {
-    const m = String(ch).match(/^\s*(\(?[A-Ea-e]\)?[.):]?)\s+([\s\S]+)$/);
+  const mcqDir = resolveDir(q.choices.join(' '), qDir);
+  return `<div class="mcqPreview" dir="${mcqDir}" lang="${mcqDir === 'rtl' ? 'ar' : 'en'}">${q.choices.map(ch => {
+    const m = String(ch).match(/^\s*(\(?(?:[A-Ea-e]|[أبجدهـ]|[1-5])\)?[.):\-]?)\s+([\s\S]+)$/);
     if (m) return `<div class="mcqOpt"><span class="mcqKey">${escHtml(m[1])}</span><span class="mcqVal">${formatMath(m[2])}</span></div>`;
     return `<div class="mcqOpt"><span class="mcqVal">${formatMath(ch)}</span></div>`;
   }).join('')}</div>`;
@@ -4236,9 +5350,10 @@ function card(q) {
     ? btn('sources', '<span>' + (exCount > 1 ? 'المصادر (' + exCount + ')' : 'المصدر') + '</span>', 'file', 'iconPill sourcesBtn' + (srcOpen ? ' active' : ''), 'aria-expanded="' + srcOpen + '" title="عرض أو إخفاء مصادر السؤال والامتحانات التي ورد بها"')
     : '';
   const boardKind = boardKindFor(q);
+  const hasInk = Boolean(s.ink[inkKey(q)]?.length);
   const showBoard = !!q.img || (!qOnly && F.drawingStudio);
   const boardHtml = showBoard
-    ? `<div class="board" data-board="${boardKind}"><div class="buttons">${q.img || F.drawingStudio ? btn('zoom', 'Zoom', 'zoom', '', 'title="تكبير" aria-label="تكبير"') : ''}${F.drawingStudio && (!qOnly || q.img) ? btn('draw', q.img ? 'Draw' : 'مساحة للحل', 'pen') : ''}</div>${circuit(q)}</div>`
+    ? `<div class="board" data-board="${boardKind}"><div class="buttons">${(q.img || hasInk) ? btn('zoom', 'Zoom', 'zoom', '', 'title="تكبير" aria-label="تكبير"') : ''}${F.drawingStudio && (!qOnly || q.img) ? btn('draw', q.img ? 'Draw' : (hasInk ? 'تعديل الرسم' : 'مساحة للحل'), 'pen') : ''}</div>${circuit(q)}</div>`
     : '';
   const starBadge = isExam && q.stars
     ? `<span class="starBadge s${q.stars}" title="${escHtml(q.starReason || ('أهمية ' + q.stars + ' من 3'))}"><span class="starGlyphs" aria-hidden="true">${'★'.repeat(q.stars)}${'☆'.repeat(3 - q.stars)}</span><span>${starTierLabel(q.stars)}</span></span>`
@@ -4249,15 +5364,19 @@ function card(q) {
       return `<span class="docBadge ${cls}">${escHtml(doctorDisplayName(d))}</span>`;
     }).join('')
     : '';
+  const topicDisplay = en(topicFor(q));
+  const topicDir = textDir(topicDisplay);
+  const qTextDir = resolveDir(q.text, qDir);
+  const refDir = textDir(mainRef || '');
   const sourceHtml = isExam
     ? ''
-    : `<span class="source" dir="ltr">${icon('file')} ${formatMath(mainRef)}</span>`;
+    : `<span class="source" dir="${refDir}">${icon('file')} ${formatMath(mainRef)}</span>`;
   return `<article id="${id}" style="${tone(q.lecture)}" class="is-${st}${isExam ? ' is-past-exam pe-s' + (q.stars || 1) : ''}">
-<div class="between caption"><div class="row"><span class="tag">سؤال ${pos}</span>${starBadge}${s.lecture === -1 ? '<span class="tag">' + describe(q.lecture, q._scope) + '</span>' : ''}<span class="tag topic" lang="en" dir="ltr" title="${escHtml(topicFor(q))}">${escHtml(en(topicFor(q)))}</span>${docBadges}${sourceHtml}</div>
+<div class="between caption"><div class="row"><span class="tag">سؤال ${pos}</span>${starBadge}${s.lecture === -1 ? '<span class="tag">' + describe(q.lecture, q._scope) + '</span>' : ''}<span class="tag topic" lang="${topicDir === 'rtl' ? 'ar' : 'en'}" dir="${topicDir}" title="${escHtml(topicFor(q))}">${escHtml(topicDisplay)}</span>${docBadges}${sourceHtml}</div>
 ${flag ? '<span class="printFlag">🚩 معلّم</span>' : ''}<div class="cardTools">${conceptBtn}${srcBtn}${F.questionLinks ? btn('copy', '', 'link', 'iconPill', 'title="نسخ رابط السؤال" aria-label="نسخ رابط السؤال"') : ''}${F.personalNotes ? btn('note', '<span>' + (noteVal ? 'ملاحظتي' : 'ملاحظة') + '</span>', 'note', 'iconPill' + (noteVal ? ' hasNote' : ''), 'aria-expanded="' + noteOpen + '" title="ملاحظتك الشخصية على السؤال (N)"') : ''}${btn('flag', flagText(flag), '', 'flag ' + (flag ? 'active' : ''), 'aria-pressed="' + !!flag + '" title="للمراجعة (F)"')}</div></div>
-${!isExam && others.length ? '<small class="also" dir="ltr">' + formatMath(others.join(' / ')) + '</small>' : ''}
+${!isExam && others.length ? '<small class="also" dir="' + textDir(others[0] || '') + '">' + formatMath(others.join(' / ')) + '</small>' : ''}
 ${srcOpen ? pastExamMetaHtml(q) : ''}
-<h2 class="q" dir="${qDir}">${formatMath(q.text)}</h2>
+<h2 class="q" dir="${qTextDir}" lang="${qTextDir === 'rtl' ? 'ar' : 'en'}">${formatMath(q.text)}</h2>
 ${mcqPreviewHtml(q)}
 ${!isExam && q.note ? '<div class="notice">' + (/\[\[/.test(q.note) ? formatMath(q.note) : workText(q.note)) + '</div>' : ''}
 ${methodPicker(q)}${boardHtml}${valuesFor(q)}
@@ -4510,7 +5629,7 @@ function sourceOptions(all) {
   const groups = srcGroups.length > 1 && srcGroups.every(g => all.some(q => q.source === g.value))
     ? srcGroups.map(g => [g.value, g.label])
     : [];
-  return [['', 'All sources'], ...current, ...groups, ...refs.map(t => [t, t])];
+  return [['', UI.allSourcesLabel || (qDir === 'rtl' ? 'كل المصادر' : 'All sources')], ...current, ...groups, ...refs.map(t => [t, t])];
 }
 function starOptions(all) {
   const s3 = all.filter(q => q.stars === 3).length;
@@ -4553,7 +5672,9 @@ function tone(n) {
   return '--tone:' + (colors[n] || '#08796a') + ';--lit:color-mix(in srgb,var(--tone) 9%,var(--card));--toneText:color-mix(in srgb,var(--tone) 88%,var(--ink))';
 }
 function titleBlock(n, ar) {
-  return '<b class="courseName" lang="en" dir="ltr">' + escHtml(titles[n]) + '</b>' + (ar && ar !== titles[n] ? '<small class="arName">' + escHtml(ar) + '</small>' : '');
+  const t = titles[n] || '';
+  const tDir = textDir(t);
+  return '<b class="courseName" lang="' + (tDir === 'rtl' ? 'ar' : 'en') + '" dir="' + tDir + '">' + escHtml(t) + '</b>' + (ar && ar !== t ? '<small class="arName">' + escHtml(ar) + '</small>' : '');
 }
 function valuesFor(q) {
   if (!q.values?.length) return '';
@@ -4774,13 +5895,13 @@ function landing() {
   const currRoutes = `<div class="routes">
 <a class="route homeTile" href="#lectures">
 <div class="badge">${icon('book')}</div>
-<h2 dir="ltr">${escHtml(UI.libraryTitle || 'Lecture Library')}</h2>
+<h2 dir="${textDir(UI.libraryTitle || 'Lecture Library')}">${escHtml(UI.libraryTitle || 'Lecture Library')}</h2>
 <p>${escHtml(UI.libraryCardDesc || 'اختار محاضرة وراجع أسئلتها من كل المصادر، أو حدّد موضوع أو مصدر معيّن.')}</p>
 <div class="pills"><span>${lectureCount}</span><span>${allTopics.length} موضوع</span></div>
 <strong>اختار المحاضرة ${icon('left')}</strong></a>
 <a class="route homeTile bankRoute" href="#bank">
 <div class="badge">${icon('stack')}</div>
-<h2 dir="ltr">${escHtml(UI.bankTitle || 'Question Bank')}</h2>
+<h2 dir="${textDir(UI.bankTitle || 'Question Bank')}">${escHtml(UI.bankTitle || 'Question Bank')}</h2>
 <p>${escHtml(UI.bankCardDesc || 'راجع أسئلة كل المحاضرات والشيتات مع بعض. تقدر تخلط ترتيب الأسئلة أو تختار موضوع أو مصدر معيّن.')}</p>
 <div class="pills"><span>${bank.length} سؤال</span>${groupPills}</div>
 <strong>افتح بنك الأسئلة ${icon('left')}</strong></a>
@@ -4799,8 +5920,9 @@ function landing() {
 ${currRoutes}
 </section>`
     : currRoutes;
+  const heroMainTitle = (qDir === 'rtl' && META.courseTitleAr) ? META.courseTitleAr : (META.courseTitleEn || cfg.code);
   return `<section class="welcome">${drawing}<div class="intro"><div class="code" dir="ltr">${UI.welcomeBadge || (escHtml(cfg.code) + ' <i></i> STUDY HUB')}</div>
-<h1 dir="ltr">${escHtml(META.courseTitleEn || cfg.code)}</h1>
+<h1 dir="${textDir(heroMainTitle)}">${escHtml(heroMainTitle)}</h1>
 <p>${escHtml(UI.welcomeDescription || 'راجع كل المحاضرات والأسئلة أو اختار موضوع من بنك الأسئلة.')}</p>
 <div class="totals"><span>${icon('book')}${lectureCount}</span><span>${icon('stack')}${bank.length} سؤال منهج</span>${hasPastExams ? `<span class="totExam">${icon('award')}${pastBank.length} امتحانات سابقة</span>` : ''}<span>${icon('tick')}${good} صح</span><span>${icon('x')}${wrong} غلط</span></div>
 </div></section>
@@ -4830,9 +5952,9 @@ function examLecturePage() {
     const isDone = !peQOnly && done === qs.length && qs.length > 0;
     const url = address(n, 'exams');
     return `<section class="route lesson examLesson${isDone ? ' is-complete' : ''}" style="${tone(n)}">
-<div class="between"><span class="tag" dir="ltr">${describe(n, 'exams')}</span>${isDone ? '<span class="completeBadge">' + icon('tick') + 'مكتملة</span>' : '<span class="questionCount">' + arCount(qs.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال') + '</span>'}</div>
+<div class="between"><span class="tag" dir="${textDir(describe(n, 'exams'))}">${describe(n, 'exams')}</span>${isDone ? '<span class="completeBadge">' + icon('tick') + 'مكتملة</span>' : '<span class="questionCount">' + arCount(qs.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال') + '</span>'}</div>
 <h2><a href="${url}">${titleBlock(n, name)}</a></h2>
-<div class="pills">${(topics || []).map((t, j) => qs.some(q => (q.tags || []).includes(t)) ? `<a dir="ltr" lang="en" title="${escHtml(t)}" href="${url}/topic/${j + 1}">${escHtml(en(t))}</a>` : '').join('')}</div>
+<div class="pills">${(topics || []).map((t, j) => { const lbl = en(t); const d = textDir(lbl); return qs.some(q => (q.tags || []).includes(t)) ? `<a dir="${d}" lang="${d === 'rtl' ? 'ar' : 'en'}" title="${escHtml(t)}" href="${url}/topic/${j + 1}">${escHtml(lbl)}</a>` : ''; }).join('')}</div>
 <div class="lprogress examLprogress">
   ${peQOnly
     ? `<div class="starBar"><i class="sb3" style="width:${100 * s3 / Math.max(1, qs.length)}%"></i><i class="sb2" style="width:${100 * s2 / Math.max(1, qs.length)}%"></i><i class="sb1" style="width:${100 * s1 / Math.max(1, qs.length)}%"></i></div>
@@ -4848,16 +5970,16 @@ function examLecturePage() {
 
 function lecturePage() {
   return `<div class="between pageLinks">${rootLink()}<div class="row">${hasPastExams ? `<a href="#exams-lectures">الامتحانات السابقة ${icon('award')}</a>` : ''}<a href="#bank">بنك الأسئلة الشامل ${icon('left')}</a></div></div>
-<section class="hero">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; ${escHtml(META.shortSub || '')}</small><h1 dir="ltr">${escHtml(UI.libraryTitle || 'Lecture Library')}</h1><span>${escHtml(UI.librarySubtitle || 'اختار المحاضرة اللي عايز تراجعها.')}</span></div></section>
+<section class="hero">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; ${escHtml(META.shortSub || '')}</small><h1 dir="${textDir(UI.libraryTitle || 'Lecture Library')}">${escHtml(UI.libraryTitle || 'Lecture Library')}</h1><span>${escHtml(UI.librarySubtitle || 'اختار المحاضرة اللي عايز تراجعها.')}</span></div></section>
 <div class="routes syllabus">${available.map(({ n, name, topics, qs }) => {
     if (lectures[n].review) return reviewCard(n);
     const good = countOf(qs, 'good'), wrong = countOf(qs, 'bad'), done = good + wrong;
     const url = address(n, 'course');
     const isDone = done === qs.length && qs.length > 0;
     return `<section class="route lesson${isDone ? ' is-complete' : ''}" style="${tone(n)}">
-<div class="between"><span class="tag" dir="ltr">${describe(n, 'course')}</span>${isDone ? '<span class="completeBadge">' + icon('tick') + 'مكتملة</span>' : '<span class="questionCount">' + arCount(qs.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال') + '</span>'}</div>
+<div class="between"><span class="tag" dir="${textDir(describe(n, 'course'))}">${describe(n, 'course')}</span>${isDone ? '<span class="completeBadge">' + icon('tick') + 'مكتملة</span>' : '<span class="questionCount">' + arCount(qs.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال') + '</span>'}</div>
 <h2><a href="${url}">${titleBlock(n, name)}</a></h2>
-<div class="pills">${(topics || []).map((t, j) => qs.some(q => (q.tags || []).includes(t)) ? `<a dir="ltr" lang="en" title="${escHtml(t)}" href="${url}/topic/${j + 1}">${escHtml(en(t))}</a>` : '').join('')}</div>
+<div class="pills">${(topics || []).map((t, j) => { const lbl = en(t); const d = textDir(lbl); return qs.some(q => (q.tags || []).includes(t)) ? `<a dir="${d}" lang="${d === 'rtl' ? 'ar' : 'en'}" title="${escHtml(t)}" href="${url}/topic/${j + 1}">${escHtml(lbl)}</a>` : ''; }).join('')}</div>
 <div class="lprogress"><div class="between"><b>حلّيت ${done} من ${qs.length}</b><b>${Math.round(done * 100 / Math.max(1, qs.length))}%</b></div><div class="track"><i style="width:${100 * good / Math.max(1, qs.length)}%"></i><em style="width:${100 * wrong / Math.max(1, qs.length)}%"></em></div>
 <div class="row"><span>${icon('tick')} ${good} صح</span><span>${icon('x')} ${wrong} غلط</span><span>${flagIcon} ${countOf(qs, 'flag')} معلّم</span></div></div>
 <a href="${url}" class="startLecture">${done ? 'متابعة المراجعة' : 'ابدأ الحل'} ${icon('left')}</a>
@@ -5046,10 +6168,10 @@ function render(anchor, control) {
 <div class="sep"></div><div class="tools actions">${btn('mix', s.order.length ? 'إلغاء الخلط' : 'خلط الأسئلة', 'shuffle', s.order.length ? 'active' : '')}${F.pdfPrint ? btn('print', 'طباعة / PDF', 'print') : ''}${btn('tools', 'بياناتي', 'save', '', 'title="نسخ احتياطي أو تصفير التقدّم"')}${btn('shortcuts', 'اختصارات', 'kbd', '', 'title="اختصارات الكيبورد (?)"')}${removeFlags(flg)}</div>${asideTimerHtml}</div></aside>
 <main><header><div class="row">${rootLink()}${btn('open', '<span>الأسئلة</span>', 'grid', 'mobile primary', 'aria-label="خريطة الأسئلة"')}${menu('lec', lecMenuItems, s.lecture, 'المحاضرات')}<a class="sectionLink" href="${isExams ? '#exams-lectures' : '#lectures'}">${isExams ? 'محاضرات الامتحانات' : 'فهرس المحاضرات'}</a>${hasPastExams ? `<a class="sectionLink scopeSwitch" href="${isExams ? '#lectures' : '#exams-lectures'}">${isExams ? 'منهج الترم' : 'امتحانات سابقة'}</a>` : ''}</div>
 ${settings()}</header>
-<section class="hero${isExams ? ' examHero' : ''}">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; ${escHtml(isExams ? 'PAST EXAMS ARCHIVE' : (META.shortSub || ''))}</small><h1 class="quizName" dir="ltr">${escHtml(heroTitle)}</h1><span>${heroSub}</span></div></section>
+<section class="hero${isExams ? ' examHero' : ''}">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; ${escHtml(isExams ? 'PAST EXAMS ARCHIVE' : (META.shortSub || ''))}</small><h1 class="quizName" dir="${textDir(heroTitle)}">${escHtml(heroTitle)}</h1><span>${heroSub}</span></div></section>
 ${mobileHud}
 ${printSummary(visible)}
-<div class="filters"><div class="filterTopRow"><div class="row switch">${btn('focus', 'سؤال بسؤال', 'focus', single ? 'primary' : '')}${btn('all', 'كل الأسئلة', 'list', single ? '' : 'primary')}</div><div class="searchWrap">${icon('search').replace('ico', 'sIco')}<input type="search" data-search="inline" value="${escHtml(query)}" placeholder="${escHtml(isExams ? 'ابحث بسؤال، دكتور (عبد الحكم / حسن)، سنة، أو موضوع...' : (UI.searchPlaceholder || 'ابحث برقم السؤال أو كلمة...'))}" aria-label="بحث في الأسئلة">${query ? btn('clearq', '', 'x', 'searchClear', 'aria-label="مسح البحث"') : ''}</div></div>${(starMenu || docMenu || etMenu || (lec.topics || []).length > 1 || sourceOptions(all).length > 2 || hasAnyFilter) ? `<div class="row filterMenus">${starMenu}${docMenu}${etMenu}${(lec.topics || []).length > 1 ? menu('topic', [['', 'All topics'], ...(lec.topics || []).map(x => [x, en(x)])], topic, 'الموضوع') : ''}${sourceOptions(all).length > 2 ? menu('source', sourceOptions(all), source, 'المصدر') : ''}${hasAnyFilter ? btn('clear', 'إلغاء الكل', 'x', 'clear') : ''}</div>` : ''}</div>
+<div class="filters"><div class="filterTopRow"><div class="row switch">${btn('focus', 'سؤال بسؤال', 'focus', single ? 'primary' : '')}${btn('all', 'كل الأسئلة', 'list', single ? '' : 'primary')}</div><div class="searchWrap">${icon('search').replace('ico', 'sIco')}<input type="search" data-search="inline" value="${escHtml(query)}" placeholder="${escHtml(isExams ? (PE_CFG.searchPlaceholder || 'ابحث بسؤال، دكتور، سنة، أو موضوع...') : (UI.searchPlaceholder || 'ابحث برقم السؤال أو كلمة...'))}" aria-label="بحث في الأسئلة">${query ? btn('clearq', '', 'x', 'searchClear', 'aria-label="مسح البحث"') : ''}</div></div>${(starMenu || docMenu || etMenu || (lec.topics || []).length > 1 || sourceOptions(all).length > 2 || hasAnyFilter) ? `<div class="row filterMenus">${starMenu}${docMenu}${etMenu}${(lec.topics || []).length > 1 ? menu('topic', [['', UI.allTopicsLabel || (qDir === 'rtl' ? 'كل المواضيع' : 'All topics')], ...(lec.topics || []).map(x => [x, en(x)])], topic, 'الموضوع') : ''}${sourceOptions(all).length > 2 ? menu('source', sourceOptions(all), source, 'المصدر') : ''}${hasAnyFilter ? btn('clear', 'إلغاء الكل', 'x', 'clear') : ''}</div>` : ''}</div>
 ${activeFilterChips(visible.length, N)}
 ${storageError ? '<div class="notice">تعذّر حفظ التقدّم في المتصفح.</div>' : ''}
 ${!visible.length ? '<div class="panel empty">مفيش أسئلة مطابقة حاليًا' + btn('clear', 'عرض كل الأسئلة') + '</div>' : single ? card(visible[cursor]) + nav : refresh ? card(visible[cursor]) : visible.map(card).join('')}
@@ -5143,9 +6265,143 @@ function go(id) {
 
 app.addEventListener('click', e => {
   const caption = e.target.closest('.solFig figcaption');
-  if (caption) caption.previousElementSibling.click();
+  if (caption) { caption.previousElementSibling.click(); return; }
+
+  // 1. Boolean expression quick-insert keypad
+  const bkey = e.target.closest('.boolKey');
+  if (bkey) {
+    const wrap = bkey.closest('.solBool');
+    const inp = wrap?.querySelector('.solBoolInp');
+    if (!inp) return;
+    const tok = bkey.dataset.bkey || '';
+    const start = inp.selectionStart ?? inp.value.length;
+    const end = inp.selectionEnd ?? inp.value.length;
+    const pad = (tok === '+' || tok === '·' || tok === '⊕') ? ` ${tok} ` : tok;
+    inp.value = inp.value.slice(0, start) + pad + inp.value.slice(end);
+    const pos = start + pad.length;
+    inp.focus();
+    inp.setSelectionRange(pos, pos);
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
+
+  // 2. Interactive Timing Waveform toggle cell & reset
+  const wcell = e.target.closest('.waveCell');
+  if (wcell) {
+    const box = wcell.closest('.solWaveInput');
+    const hidden = box?.querySelector('input[type="hidden"][data-response]');
+    if (!box || !hidden) return;
+    const n = Number(box.dataset.wlen || 0);
+    const idx = Number(wcell.dataset.widx);
+    const arr = (String(hidden.value || '') + '?'.repeat(n)).slice(0, n).split('');
+    const next = arr[idx] === '1' ? '0' : '1';
+    arr[idx] = next;
+    const bits = arr.join('');
+    hidden.value = bits;
+    wcell.classList.toggle('is-hi', next === '1');
+    wcell.classList.toggle('is-lo', next === '0');
+    wcell.removeAttribute('data-cst');
+    const bEl = wcell.querySelector('b');
+    if (bEl) bEl.textContent = next;
+    if (typeof syncWaveWidgetSvg === 'function') syncWaveWidgetSvg(box, bits);
+    hidden.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
+  const wclr = e.target.closest('.waveClear');
+  if (wclr) {
+    const box = wclr.closest('.solWaveInput');
+    const hidden = box?.querySelector('input[type="hidden"][data-response]');
+    if (!box || !hidden) return;
+    const n = Number(box.dataset.wlen || 0);
+    hidden.value = '';
+    box.querySelectorAll('.waveCell').forEach(c => {
+      c.classList.remove('is-hi', 'is-lo');
+      c.removeAttribute('data-cst');
+      const bEl = c.querySelector('b');
+      if (bEl) bEl.textContent = '—';
+    });
+    if (typeof syncWaveWidgetSvg === 'function') syncWaveWidgetSvg(box, '?'.repeat(n));
+    hidden.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
+
+  // 3. Interactive Grid toggle cell & reset
+  const gbtn = e.target.closest('.gridToggle');
+  if (gbtn) {
+    const box = gbtn.closest('.solGridInput');
+    const hidden = box?.querySelector('input[type="hidden"][data-response]');
+    if (!box || !hidden) return;
+    const vals = String(box.dataset.gvals || '0|1').split('|');
+    const cur = gbtn.dataset.gval || '';
+    const next = vals[(vals.indexOf(cur) + 1) % vals.length];
+    gbtn.dataset.gval = next;
+    gbtn.textContent = next;
+    gbtn.classList.add('is-set');
+    gbtn.closest('td')?.removeAttribute('data-cst');
+    syncGridWidgetValue(box, hidden);
+    return;
+  }
+  const gclr = e.target.closest('.gridClear');
+  if (gclr) {
+    const box = gclr.closest('.solGridInput');
+    const hidden = box?.querySelector('input[type="hidden"][data-response]');
+    if (!box || !hidden) return;
+    box.querySelectorAll('.gridToggle').forEach(b => {
+      b.dataset.gval = ''; b.textContent = '?'; b.classList.remove('is-set');
+      b.closest('td')?.removeAttribute('data-cst');
+    });
+    box.querySelectorAll('.gridCellInput').forEach(i => {
+      i.value = ''; i.closest('td')?.removeAttribute('data-cst');
+    });
+    hidden.value = '';
+    hidden.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
 });
+
+function syncGridWidgetValue(box, hidden) {
+  const nR = Number(box.dataset.grows || 0), nC = Number(box.dataset.gcols || 0);
+  const matrix = Array.from({ length: nR }, () => Array(nC).fill(''));
+  let anySet = false;
+  box.querySelectorAll('.gridToggle').forEach(b => {
+    const v = b.dataset.gval || '';
+    if (v) anySet = true;
+    matrix[Number(b.dataset.gr)][Number(b.dataset.gc)] = v;
+  });
+  box.querySelectorAll('.gridCellInput').forEach(i => {
+    const v = i.value.trim();
+    if (v) anySet = true;
+    matrix[Number(i.dataset.gr)][Number(i.dataset.gc)] = v;
+  });
+  hidden.value = anySet ? matrix.map(r => r.join('|')).join(';;') : '';
+  hidden.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+app.addEventListener('change', e => {
+  const rchk = e.target.closest('.rubricChk');
+  if (rchk) {
+    const box = rchk.closest('.solRubric');
+    const hidden = box?.querySelector('input[type="hidden"][data-response]');
+    if (!box || !hidden) return;
+    const chks = [...box.querySelectorAll('.rubricChk')];
+    const bits = chks.map(c => c.checked ? '1' : '0').join('');
+    const doneCnt = chks.filter(c => c.checked).length;
+    hidden.value = doneCnt ? bits : '';
+    const cntEl = box.querySelector('.rubricCount');
+    if (cntEl) cntEl.textContent = `${doneCnt} / ${chks.length}`;
+    hidden.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});
+
 app.addEventListener('input', e => {
+  const gInp = e.target.closest('.gridCellInput');
+  if (gInp) {
+    gInp.closest('td')?.removeAttribute('data-cst');
+    const box = gInp.closest('.solGridInput');
+    const hidden = box?.querySelector('input[type="hidden"][data-response]');
+    if (box && hidden) syncGridWidgetValue(box, hidden);
+    return;
+  }
   const box = e.target.closest('[data-response]');
   if (!box) return;
   const id = box.closest('article').id;
@@ -5227,6 +6483,19 @@ app.onclick = e => {
     else if (v === 'query') query = '';
     else if (v === 'order') s.order = [];
     sticky = null; s.id = ''; return changeList('filters');
+  }
+  if (a === 'copycode') {
+    const codeTxt = button.closest('.mcodeBlock')?.querySelector('pre code')?.textContent || '';
+    if (!codeTxt) return;
+    const done = () => {
+      const prev = button.textContent;
+      button.textContent = '✓ تم النسخ';
+      setTimeout(() => { button.textContent = prev; }, 1400);
+      showToast('تم نسخ الكود بنجاح ✓', 'good');
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(codeTxt).then(done, () => {});
+    else { const ta = document.createElement('textarea'); ta.value = codeTxt; document.body.append(ta); ta.select(); try { document.execCommand('copy'); done(); } catch {} ta.remove(); }
+    return;
   }
   if (a === 'copy' && q) {
     const url = location.href.split('#')[0] + address(q.lecture, q._scope) + '/q/' + q.id;
@@ -5310,7 +6579,7 @@ app.onclick = e => {
 };
 
 /* ==========================================================================
-   11 · Interactive SVG Drawing & Zoom Studio (#draw Dialog)
+   11 · Interactive Smart Engineering Drawing & Zoom Studio (#draw Dialog)
    ========================================================================== */
 const PEN_COLORS = [
   { c: '#e11d48', n: 'أحمر', hl: false },
@@ -5319,7 +6588,58 @@ const PEN_COLORS = [
   { c: '#0f172a', n: 'كحلي', hl: false },
   { c: '#facc15', n: 'هايلايتر', hl: true }
 ];
+const DRAW_TOOLS = [
+  { id: 'pen', lbl: 'قلم', hint: 'رسم حر' },
+  { id: 'line', lbl: 'خط', hint: 'سلك / خط مستقيم' },
+  { id: 'rect', lbl: 'مستطيل', hint: 'صندوق / مجموعة K-Map' },
+  { id: 'ellipse', lbl: 'تحويط', hint: 'دائرة / تحويط K-Map' },
+  { id: 'text', lbl: 'نص', hint: 'إضافة تسمية (A, B, Q)' },
+  { id: 'eraser', lbl: 'ممحاة عنصر', hint: 'اضغط على أي خط أو رمز لمسحه' }
+];
+const STENCIL_PACKS = {
+  'logic-gates': [
+    { id: 'AND', lbl: 'AND', d: (x, y) => `M${x - 28} ${y - 9}H${x - 16}M${x - 28} ${y + 9}H${x - 16}M${x - 16} ${y - 16}V${y + 16}H${x - 2}A16 16 0 0 0 ${x - 2} ${y - 16}ZM${x + 14} ${y}H${x + 28}` },
+    { id: 'OR', lbl: 'OR', d: (x, y) => `M${x - 28} ${y - 9}H${x - 14}M${x - 28} ${y + 9}H${x - 14}M${x - 18} ${y - 16}Q${x - 8} ${y} ${x - 18} ${y + 16}Q${x + 4} ${y + 16} ${x + 16} ${y}Q${x + 4} ${y - 16} ${x - 18} ${y - 16}ZM${x + 16} ${y}H${x + 28}` },
+    { id: 'NOT', lbl: 'NOT', d: (x, y) => `M${x - 24} ${y}H${x - 12}M${x - 12} ${y - 13}V${y + 13}L${x + 10} ${y}ZM${x + 10} ${y}A4 4 0 1 0 ${x + 18} ${y}A4 4 0 1 0 ${x + 10} ${y}M${x + 18} ${y}H${x + 28}` },
+    { id: 'NAND', lbl: 'NAND', d: (x, y) => `M${x - 28} ${y - 9}H${x - 16}M${x - 28} ${y + 9}H${x - 16}M${x - 16} ${y - 16}V${y + 16}H${x - 4}A16 16 0 0 0 ${x - 4} ${y - 16}ZM${x + 12} ${y}A4 4 0 1 0 ${x + 20} ${y}A4 4 0 1 0 ${x + 12} ${y}M${x + 20} ${y}H${x + 30}` },
+    { id: 'NOR', lbl: 'NOR', d: (x, y) => `M${x - 28} ${y - 9}H${x - 14}M${x - 28} ${y + 9}H${x - 14}M${x - 18} ${y - 16}Q${x - 8} ${y} ${x - 18} ${y + 16}Q${x + 2} ${y + 16} ${x + 13} ${y}Q${x + 2} ${y - 16} ${x - 18} ${y - 16}ZM${x + 13} ${y}A4 4 0 1 0 ${x + 21} ${y}A4 4 0 1 0 ${x + 13} ${y}M${x + 21} ${y}H${x + 30}` },
+    { id: 'XOR', lbl: 'XOR', d: (x, y) => `M${x - 28} ${y - 9}H${x - 16}M${x - 28} ${y + 9}H${x - 16}M${x - 21} ${y - 16}Q${x - 11} ${y} ${x - 21} ${y + 16}M${x - 15} ${y - 16}Q${x - 5} ${y} ${x - 15} ${y + 16}Q${x + 6} ${y + 16} ${x + 17} ${y}Q${x + 6} ${y - 16} ${x - 15} ${y - 16}ZM${x + 17} ${y}H${x + 29}` },
+    { id: 'MUX', lbl: 'MUX', d: (x, y) => `M${x - 24} ${y - 12}H${x - 14}M${x - 24} ${y}H${x - 14}M${x - 24} ${y + 12}H${x - 14}M${x - 14} ${y - 22}V${y + 22}L${x + 14} ${y + 13}V${y - 13}ZM${x} ${y + 17}V${y + 28}M${x + 14} ${y}H${x + 26}` },
+    { id: 'FF', lbl: 'FF', d: (x, y) => `M${x - 26} ${y - 12}H${x - 16}M${x - 26} ${y + 12}H${x - 16}M${x - 16} ${y - 22}H${x + 16}V${y + 22}H${x - 16}ZM${x - 16} ${y - 4}L${x - 8} ${y}L${x - 16} ${y + 4}M${x - 26} ${y}H${x - 16}M${x + 16} ${y - 12}H${x + 26}M${x + 16} ${y + 12}H${x + 26}` }
+  ],
+  circuits: [
+    { id: 'R', lbl: 'R', d: (x, y) => `M${x - 28} ${y}H${x - 18}L${x - 14} ${y - 8}L${x - 8} ${y + 8}L${x - 2} ${y - 8}L${x + 4} ${y + 8}L${x + 10} ${y - 8}L${x + 14} ${y + 8}L${x + 18} ${y}H${x + 28}` },
+    { id: 'C', lbl: 'C', d: (x, y) => `M${x - 24} ${y}H${x - 4}M${x - 4} ${y - 14}V${y + 14}M${x + 4} ${y - 14}V${y + 14}M${x + 4} ${y}H${x + 24}` },
+    { id: 'L', lbl: 'L', d: (x, y) => `M${x - 28} ${y}H${x - 18}A6 6 0 0 1 ${x - 6} ${y}A6 6 0 0 1 ${x + 6} ${y}A6 6 0 0 1 ${x + 18} ${y}H${x + 28}` },
+    { id: 'V', lbl: 'V±', d: (x, y) => `M${x} ${y - 26}V${y - 14}M${x} ${y + 14}V${y + 26}M${x - 14} ${y}A14 14 0 1 0 ${x + 14} ${y}A14 14 0 1 0 ${x - 14} ${y}M${x - 4} ${y - 6}H${x + 4}M${x} ${y - 10}V${y - 2}M${x - 4} ${y + 6}H${x + 4}` },
+    { id: 'GND', lbl: 'GND', d: (x, y) => `M${x} ${y - 14}V${y}M${x - 14} ${y}H${x + 14}M${x - 9} ${y + 6}H${x + 9}M${x - 4} ${y + 12}H${x + 4}` }
+  ],
+  graphs: [
+    { id: 'NODE', lbl: 'Node', d: (x, y) => `M${x - 16} ${y}A16 16 0 1 0 ${x + 16} ${y}A16 16 0 1 0 ${x - 16} ${y}` },
+    { id: 'ARROW', lbl: '→', d: (x, y) => `M${x - 22} ${y}H${x + 20}M${x + 11} ${y - 8}L${x + 20} ${y}L${x + 11} ${y + 8}` },
+    { id: 'AXES', lbl: 'Axes', d: (x, y) => `M${x - 24} ${y + 18}H${x + 28}M${x + 21} ${y + 13}L${x + 28} ${y + 18}L${x + 21} ${y + 23}M${x - 18} ${y + 24}V${y - 26}M${x - 23} ${y - 19}L${x - 18} ${y - 26}L${x - 13} ${y - 19}` },
+    { id: 'BOX', lbl: 'Box', d: (x, y) => `M${x - 24} ${y - 14}H${x + 24}V${y + 14}H${x - 24}Z` }
+  ]
+};
+
 let drawColor = PEN_COLORS[0].c, drawWidth = 3, drawHl = false;
+let drawTool = 'pen', drawSnap = false, activeStencil = '';
+
+function shapePath(tool, x1, y1, x2, y2) {
+  const f = n => n.toFixed(1);
+  if (tool === 'line') return `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`;
+  if (tool === 'rect') {
+    const rx = Math.min(x1, x2), ry = Math.min(y1, y2);
+    const rw = Math.max(4, Math.abs(x2 - x1)), rh = Math.max(4, Math.abs(y2 - y1));
+    return `M${f(rx)} ${f(ry)}H${f(rx + rw)}V${f(ry + rh)}H${f(rx)}Z`;
+  }
+  if (tool === 'ellipse') {
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+    const rx = Math.max(4, Math.abs(x2 - x1) / 2), ry = Math.max(4, Math.abs(y2 - y1) / 2);
+    return `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`;
+  }
+  return '';
+}
 
 function editor(q, zoom) {
   if (!q) return;
@@ -5329,8 +6649,14 @@ function editor(q, zoom) {
   const boardKind = boardKindFor(q);
   dialog.dataset.blank = boardKind === 'blank' ? '1' : '0';
   let lines = s.ink[k] ? s.ink[k].slice() : [], redoStack = [], clearedSnap = lastClearedInk.get(k) || null;
-  let scale = 1, active = null, pan = zoom || !canDraw, drag = null, lastPt = null;
+  let scale = 1, active = null, pan = zoom || !canDraw, drag = null, lastPt = null, startPt = null;
+  const stencilKey = String(cfg.ui?.stencilPack || '').trim();
+  const stencils = STENCIL_PACKS[stencilKey] || null;
+  if (!stencils) activeStencil = '';
+
   function syncInk() { if (lines.length) s.ink[k] = lines; else delete s.ink[k]; }
+  const snapPt = ([x, y]) => drawSnap ? [Math.round(x / 15) * 15, Math.round(y / 15) * 15] : [x, y];
+
   const swHtml = PEN_COLORS.map((p, i) => {
     const lbl = (i === 3 && boardKind === 'blank' && s.dark) ? 'أبيض (الوضع الداكن) / كحلي' : p.n;
     return `<button type="button" data-a="col-${i}" class="swatch${p.hl ? ' hl' : ''}${drawColor === p.c && drawHl === p.hl ? ' active' : ''}" style="background:${p.c}" title="${lbl}" aria-label="${lbl}"></button>`;
@@ -5339,14 +6665,65 @@ function editor(q, zoom) {
   const drawControls = canDraw
     ? `${btn('pan', pan ? 'ارسم' : 'تحريك', pan ? 'pen' : 'zoom', 'active')}<div class="drawPalette" role="group" aria-label="أدوات القلم">${swHtml}<span class="drawSep"></span>${wHtml}</div>${btn('undo', 'تراجع', 'reset')}${btn('redo', '', 'redo', '', 'title="إعادة" aria-label="إعادة"')}${btn('erase', 'مسح')}`
     : '';
-  dialog.innerHTML = `<div class="between caption"><div class="row">${drawControls}${btn('plus', '＋')}${btn('minus', '−')}${btn('fit', 'Fit')}${hasImg ? btn('native', '1:1', '', '', 'title="Original size"') : ''}</div>${btn('done', 'تم', 'tick', 'primary')}</div><h3 dir="${qDir}">${formatMath(q.text)}</h3><div class="board" data-board="${boardKind}" dir="ltr">${circuit(q, 'dlg_')}</div>${valuesFor(q)}`;
+  const toolsStrip = canDraw
+    ? `<div class="drawToolsBar" role="toolbar" aria-label="أدوات الرسم الهندسي">
+        <div class="drawToolGroup">${DRAW_TOOLS.map(t => `<button type="button" class="dtBtn${drawTool === t.id && !activeStencil ? ' active' : ''}" data-a="tool-${t.id}" title="${t.hint}">${t.lbl}</button>`).join('')}<button type="button" class="dtBtn dtSnap${drawSnap ? ' active' : ''}" data-a="snap" title="تثبيت الإحداثيات على شبكة 15px">شبكة</button></div>
+        ${stencils ? `<div class="drawStencilGroup" role="group" aria-label="أختام هندسية"><span class="dtPackLbl">أختام:</span>${stencils.map(st => `<button type="button" class="dtStencil${activeStencil === st.id ? ' active' : ''}" data-a="stamp-${st.id}" title="اضغط ثم انقر على اللوحة لإضافة ${st.lbl}">${st.lbl}</button>`).join('')}</div>` : ''}
+      </div>`
+    : '';
+  const dlgDir = resolveDir(q.text, qDir);
+  dialog.innerHTML = `<div class="between caption"><div class="row">${drawControls}${btn('plus', '＋')}${btn('minus', '−')}${btn('fit', 'Fit')}${hasImg ? btn('native', '1:1', '', '', 'title="Original size"') : ''}</div>${btn('done', 'تم', 'tick', 'primary')}</div>${toolsStrip}<div class="drawTextBar" hidden><input type="text" class="drawTextInp" dir="auto" maxlength="48" placeholder="اكتب التسمية (مثل A, B, Q, M=1) واضغط Enter…"><button type="button" class="primary" data-a="textok">إضافة</button><button type="button" data-a="textcancel">إلغاء</button></div><h3 dir="${dlgDir}" lang="${dlgDir === 'rtl' ? 'ar' : 'en'}">${formatMath(q.text)}</h3><div class="board" data-board="${boardKind}" dir="ltr">${circuit(q, 'dlg_')}</div>${valuesFor(q)}`;
+
   const svg = dialog.querySelector('.circuit'), ink = svg.querySelector('.ink'), boardEl = dialog.querySelector('.board');
+  const textBar = dialog.querySelector('.drawTextBar'), textInp = dialog.querySelector('.drawTextInp');
+  let pendingTextPt = null;
   svg.style.marginInline = 'auto';
+
+  function refreshToolUi() {
+    dialog.querySelectorAll('.dtBtn[data-a^="tool-"]').forEach(b => {
+      b.classList.toggle('active', !activeStencil && b.dataset.a === 'tool-' + drawTool);
+    });
+    dialog.querySelectorAll('.dtStencil').forEach(b => {
+      b.classList.toggle('active', b.dataset.a === 'stamp-' + activeStencil);
+    });
+    dialog.querySelector('.dtSnap')?.classList.toggle('active', drawSnap);
+    svg.classList.toggle('is-erasing', !pan && !activeStencil && drawTool === 'eraser');
+    svg.classList.toggle('is-stamping', !pan && !!activeStencil);
+    if (drawTool !== 'text' && textBar) { textBar.hidden = true; pendingTextPt = null; }
+  }
+
+  function ensureDrawMode() {
+    if (!pan) return;
+    pan = false;
+    svg.classList.remove('panning');
+    const pBtn = dialog.querySelector('[data-a="pan"]');
+    if (pBtn) pBtn.innerHTML = icon('zoom') + 'تحريك';
+  }
+
+  function commitTextLabel() {
+    if (!pendingTextPt || !textInp) return;
+    const txt = textInp.value.trim().slice(0, 48);
+    textBar.hidden = true;
+    const [tx, ty] = pendingTextPt;
+    pendingTextPt = null;
+    if (!txt) return;
+    redoStack.length = 0; clearedSnap = null;
+    const col = drawHl ? PEN_COLORS[0].c : drawColor;
+    lines.push({ t: 'text', x: Math.round(tx * 10) / 10, y: Math.round(ty * 10) / 10, txt, c: col, sz: 16 });
+    syncInk(); ink.innerHTML = strokes(q); save();
+  }
+
+  if (textInp) {
+    textInp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); commitTextLabel(); }
+      else if (e.key === 'Escape') { e.preventDefault(); textBar.hidden = true; pendingTextPt = null; }
+    });
+  }
 
   function calcBounds() {
     const cw = Math.max(260, boardEl.clientWidth || 600);
     const asp = Number(svg.style.getPropertyValue('--aspect')) || 1.5;
-    const f = Math.min(1, innerHeight * .56 * asp / cw);
+    const f = Math.min(1, innerHeight * .54 * asp / cw);
     const orig = hasImg ? (parseFloat(svg.style.getPropertyValue('--nativeW')) || cw) / cw : f;
     return { fit: f, original: orig, minimum: Math.min(orig, f) };
   }
@@ -5369,20 +6746,88 @@ function editor(q, zoom) {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
     return [p.x, p.y];
   }
+  function eraseNearestAt(x, y) {
+    const children = [...ink.children];
+    let hitIdx = -1, bestDist = 18;
+    for (let i = children.length - 1; i >= 0; i--) {
+      const el = children[i];
+      const idx = Number(el.dataset.si);
+      if (!Number.isInteger(idx)) continue;
+      try {
+        const bb = el.getBBox();
+        const pad = 10;
+        if (x >= bb.x - pad && x <= bb.x + bb.width + pad && y >= bb.y - pad && y <= bb.y + bb.height + pad) {
+          const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+          const dist = Math.hypot(x - cx, y - cy);
+          if (hitIdx === -1 || dist < bestDist) { hitIdx = idx; bestDist = dist; }
+        }
+      } catch {}
+    }
+    if (hitIdx >= 0 && hitIdx < lines.length) {
+      redoStack.length = 0; clearedSnap = null;
+      lines.splice(hitIdx, 1);
+      syncInk(); ink.innerHTML = strokes(q); save();
+    }
+  }
+
   svg.onpointerdown = e => {
     if (pan || !canDraw) {
       if (e.pointerType === 'mouse') { svg.setPointerCapture(e.pointerId); drag = [e.clientX + boardEl.scrollLeft, e.clientY + boardEl.scrollTop]; }
       return;
     }
     if (active != null) return;
-    const pt = getPt(e); if (!pt) return;
-    const [x, y] = pt; lastPt = [x, y];
+    const rawPt = getPt(e); if (!rawPt) return;
+
+    // 1. Single-item eraser
+    if (!activeStencil && drawTool === 'eraser') {
+      const directEl = e.target.closest('[data-si]');
+      if (directEl && ink.contains(directEl)) {
+        const idx = Number(directEl.dataset.si);
+        if (Number.isInteger(idx) && idx >= 0 && idx < lines.length) {
+          redoStack.length = 0; clearedSnap = null;
+          lines.splice(idx, 1);
+          syncInk(); ink.innerHTML = strokes(q); save();
+          return;
+        }
+      }
+      eraseNearestAt(rawPt[0], rawPt[1]);
+      return;
+    }
+
+    const pt = snapPt(rawPt);
+    const [x, y] = pt;
+
+    // 2. Vector stencil stamp
+    if (activeStencil && stencils) {
+      const def = stencils.find(st => st.id === activeStencil);
+      if (!def) return;
+      redoStack.length = 0; clearedSnap = null;
+      const col = drawHl ? PEN_COLORS[0].c : drawColor;
+      const d = def.d(Math.round(x), Math.round(y));
+      lines.push({ d, c: col, w: Math.max(2, Math.min(3.5, drawWidth)), o: 1 });
+      syncInk(); ink.innerHTML = strokes(q); save();
+      return;
+    }
+
+    // 3. Inline text label tool
+    if (drawTool === 'text' && textBar && textInp) {
+      pendingTextPt = [x, y];
+      textBar.hidden = false;
+      textInp.value = '';
+      textInp.focus({ preventScroll: true });
+      return;
+    }
+
+    // 4. Pen / Line / Rect / Ellipse
+    lastPt = [x, y]; startPt = [x, y];
     active = e.pointerId; svg.setPointerCapture(active);
     redoStack.length = 0; clearedSnap = null;
-    const d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l0.1 0';
-    const st = drawHl ? { d, c: drawColor, w: 15, o: .4 } : { d, c: drawColor, w: drawWidth, o: 1 };
+    const isShape = drawTool === 'line' || drawTool === 'rect' || drawTool === 'ellipse';
+    const d = isShape ? shapePath(drawTool, x, y, x + 0.1, y + 0.1) : ('M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l0.1 0');
+    const st = (drawHl && !isShape) ? { d, c: drawColor, w: 15, o: .4 } : { d, c: drawColor, w: drawWidth, o: drawHl ? .45 : 1 };
     lines.push(st); syncInk();
     const pe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pe.setAttribute('data-si', String(lines.length - 1));
     pe.setAttribute('d', st.d); pe.setAttribute('stroke', st.c); pe.setAttribute('stroke-width', String(st.w));
     if (st.o < 1) pe.setAttribute('stroke-opacity', String(st.o));
     pe.setAttribute('fill', 'none'); pe.setAttribute('stroke-linejoin', 'round'); pe.setAttribute('stroke-linecap', 'round');
@@ -5391,8 +6836,19 @@ function editor(q, zoom) {
   svg.onpointermove = e => {
     if (drag) { boardEl.scrollTo(drag[0] - e.clientX, drag[1] - e.clientY); return; }
     if (active !== e.pointerId) return;
-    const pt = getPt(e); if (!pt) return;
-    const [x, y] = pt;
+    const rawPt = getPt(e); if (!rawPt) return;
+    const isShape = drawTool === 'line' || drawTool === 'rect' || drawTool === 'ellipse';
+    let [x, y] = isShape ? snapPt(rawPt) : rawPt;
+    if (isShape && startPt) {
+      if (drawTool === 'line' && e.shiftKey) {
+        if (Math.abs(x - startPt[0]) >= Math.abs(y - startPt[1])) y = startPt[1];
+        else x = startPt[0];
+      }
+      const d = shapePath(drawTool, startPt[0], startPt[1], x, y);
+      const cur = lines[lines.length - 1];
+      if (cur && typeof cur === 'object') { cur.d = d; ink.lastChild?.setAttribute('d', d); }
+      return;
+    }
     if (lastPt) { const dx = x - lastPt[0], dy = y - lastPt[1]; if (dx * dx + dy * dy < 3.2) return; }
     lastPt = [x, y];
     const cur = lines[lines.length - 1];
@@ -5400,7 +6856,7 @@ function editor(q, zoom) {
     if (typeof cur === 'string') { lines[lines.length - 1] += seg; ink.lastChild?.setAttribute('d', lines[lines.length - 1]); }
     else { cur.d += seg; ink.lastChild?.setAttribute('d', cur.d); }
   };
-  svg.onlostpointercapture = () => { const drew = active != null; drag = null; active = null; lastPt = null; if (drew) { syncInk(); save(); } };
+  svg.onlostpointercapture = () => { const drew = active != null; drag = null; active = null; lastPt = null; startPt = null; if (drew) { syncInk(); save(); } };
   boardEl.onwheel = e => {
     if (!e.ctrlKey && !pan) return;
     e.preventDefault();
@@ -5420,10 +6876,24 @@ function editor(q, zoom) {
     if (!rawA) return;
     const [a, val] = rawA.split('-');
     if (a === 'done') return dialog.close();
+    if (a === 'textok') { commitTextLabel(); return; }
+    if (a === 'textcancel') { if (textBar) textBar.hidden = true; pendingTextPt = null; return; }
+    if (a === 'tool') {
+      drawTool = val || 'pen'; activeStencil = '';
+      ensureDrawMode(); refreshToolUi(); return;
+    }
+    if (a === 'stamp') {
+      activeStencil = activeStencil === val ? '' : val;
+      ensureDrawMode(); refreshToolUi(); return;
+    }
+    if (a === 'snap') {
+      drawSnap = !drawSnap; refreshToolUi(); return;
+    }
     if (a === 'col') {
       const p = PEN_COLORS[+val]; if (!p) return;
       drawColor = p.c; drawHl = p.hl;
-      if (pan) { pan = false; svg.classList.remove('panning'); dialog.querySelector('[data-a="pan"]').innerHTML = icon('zoom') + 'تحريك'; }
+      if (drawTool === 'eraser') drawTool = 'pen';
+      ensureDrawMode(); refreshToolUi();
       dialog.querySelectorAll('.swatch').forEach((x, idx) => x.classList.toggle('active', idx === +val));
       dialog.querySelectorAll('.wBtn').forEach(x => x.classList.toggle('active', !drawHl && Number(x.dataset.a.split('-')[1]) === drawWidth));
       return;
@@ -5431,11 +6901,12 @@ function editor(q, zoom) {
     if (a === 'wid') {
       drawWidth = Number(val) || 3; drawHl = false;
       if (drawColor === '#facc15') { drawColor = PEN_COLORS[0].c; dialog.querySelectorAll('.swatch').forEach((x, idx) => x.classList.toggle('active', idx === 0)); }
-      if (pan) { pan = false; svg.classList.remove('panning'); dialog.querySelector('[data-a="pan"]').innerHTML = icon('zoom') + 'تحريك'; }
+      if (drawTool === 'eraser') drawTool = 'pen';
+      ensureDrawMode(); refreshToolUi();
       dialog.querySelectorAll('.wBtn').forEach(x => x.classList.toggle('active', Number(x.dataset.a.split('-')[1]) === drawWidth));
       return;
     }
-    if (a === 'pan') { pan = !pan; svg.classList.toggle('panning', pan); btnEl.innerHTML = pan ? icon('pen') + 'ارسم' : icon('zoom') + 'تحريك'; return; }
+    if (a === 'pan') { pan = !pan; svg.classList.toggle('panning', pan); btnEl.innerHTML = pan ? icon('pen') + 'ارسم' : icon('zoom') + 'تحريك'; refreshToolUi(); return; }
     if (a === 'undo') {
       if (clearedSnap) { lines = clearedSnap; clearedSnap = null; lastClearedInk.delete(k); }
       else if (lines.length) { redoStack.push(lines.pop()); }
@@ -5462,8 +6933,15 @@ function editor(q, zoom) {
     window.removeEventListener('resize', onWinResize);
     document.body.classList.remove('modal-open');
     syncInk();
-    const layer = art(q)?.querySelector('.ink');
-    if (layer) layer.innerHTML = strokes(q);
+    const cardBoard = art(q)?.querySelector('.board');
+    if (cardBoard) {
+      const cardSvg = cardBoard.querySelector('.circuit');
+      if (cardSvg && !q.img) cardSvg.outerHTML = circuit(q);
+      else {
+        const layer = cardBoard.querySelector('.ink');
+        if (layer) layer.innerHTML = strokes(q);
+      }
+    }
     const picker = art(q)?.querySelector('.workspaces');
     if (picker) picker.outerHTML = methodPicker(q);
     save();
@@ -5473,6 +6951,7 @@ function editor(q, zoom) {
   dialog.querySelector('[data-a="done"]')?.focus({ preventScroll: true });
   bounds = calcBounds();
   svg.classList.toggle('panning', pan);
+  refreshToolUi();
   scale = zoom ? Math.min(bounds.fit * 1.5, bounds.original * 2.1, innerWidth < 740 ? 1.35 : bounds.fit) : bounds.fit;
   resize(true);
   animate(boardEl, [{ opacity: 0, transform: 'scale(.975)' }, { opacity: 1, transform: 'none' }], 230);
@@ -5592,7 +7071,29 @@ function openConfirm(title, body, okLabel, onOk, onCancel = null) {
 }
 
 function formatCmdSnippet(raw) {
-  return String(raw || '')
+  let str = String(raw || '');
+  if (str.includes('[[code:')) {
+    let out = '', pos = 0;
+    while (pos < str.length) {
+      const idx = str.indexOf('[[code:', pos);
+      if (idx === -1) { out += str.slice(pos); break; }
+      out += str.slice(pos, idx);
+      const end = typeof findCodeBlockEnd === 'function' ? findCodeBlockEnd(str, idx + 7) : str.indexOf(']]', idx + 7);
+      if (end === -1) { out += str.slice(idx); break; }
+      const spec = str.slice(idx + 7, end);
+      const bar = spec.indexOf('|');
+      const lang = bar > 0 ? spec.slice(0, bar).trim() : 'code';
+      const firstLine = (bar > 0 ? spec.slice(bar + 1) : spec).replace(/\\n/g, '\n').split('\n').map(l => l.trim()).find(Boolean) || '';
+      out += ` [${lang}: ${firstLine.slice(0, 36)}] `;
+      pos = end + 2;
+    }
+    str = out;
+  }
+  return str
+    .replace(/\[\[table:([^\]]+)\]\]/g, (_, spec) => ' ' + spec.split(';;')[0].split('|').map(c => c.trim()).filter(Boolean).join(' · ') + ' ')
+    .replace(/\[\[wave:[^\]]+\]\]/g, ' [Timing Waveform] ')
+    .replace(/\[\[kmap:[^\]]+\]\]/g, ' [Karnaugh Map] ')
+    .replace(/\[\[bar:([^\]]+)\]\]/g, (_, inner) => inner + '′')
     .replace(/\[\[cases:([^|\]]+)[^\]]*\]\]/g, (_, lhs) => lhs + ' = { … }')
     .replace(/\[\[display:([^\]]+)\]\]/g, (_, inner) => inner)
     .replace(/\[\[p?frac:([^|\]]+)\|([^\]]+)\]\]/g, (_, a, b) => a + '/' + b)
@@ -5771,6 +7272,7 @@ function fmtRichMath(txt) {
     pos = j + 2;
   }
   out = escHtml(out).replace(/([A-Za-z])\u20D7/g, '<span class="mvec"><i>$1</i></span>');
+  out = out.replace(/`([^`\n]+)`/g, (_, code) => hold('<code class="fmCode" dir="ltr">' + code + '</code>\u200F'));
   out = out.replace(/\*\*([^\n*]+)\*\*/g, '<strong>$1</strong>');
   return out.replace(/\uE000(\d+)\uE001/g, (_, idx) => stash[+idx]);
 }
@@ -5849,7 +7351,21 @@ function openFormulas(targetTab, targetCard = null) {
     `<div class="uxFoot"><span>${escHtml(UI.formulaModalFooter || 'المرجع السريع للمادة')}</span><span>اختصار سريع: L</span></div>`,
     'guideModal'
   );
-  bd.addEventListener('click', e => { if (e.target === bd || e.target.closest('[data-close-ux]')) stopWalkAuto(); });
+  bd.addEventListener('click', e => {
+    if (e.target === bd || e.target.closest('[data-close-ux]')) stopWalkAuto();
+    const cpBtn = e.target.closest('[data-a="copycode"]');
+    if (cpBtn) {
+      const codeTxt = cpBtn.closest('.mcodeBlock')?.querySelector('pre code')?.textContent || '';
+      if (codeTxt && navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(codeTxt).then(() => {
+          const prev = cpBtn.textContent;
+          cpBtn.textContent = '✓ تم النسخ';
+          setTimeout(() => { cpBtn.textContent = prev; }, 1400);
+          showToast('تم نسخ الكود بنجاح ✓', 'good');
+        }, () => {});
+      }
+    }
+  });
   const tabsEl = bd.querySelector('#f-tabs'), walkEl = bd.querySelector('#f-walk'), gridEl = bd.querySelector('#f-grid');
   const searchInp = bd.querySelector('#f-search'), searchClr = bd.querySelector('#f-search-clear');
 
@@ -5894,6 +7410,16 @@ ${renderTiles(st.tiles, '')}
     const parts = [`<h4><span class="fCardTitle">${fmtRichMath(c.t)}</span><span class="fCardMeta">${badges}</span></h4>`];
     if (c.simple) parts.push(`<div class="fSimple"><strong>ببساطة:</strong> ${fmtRichMath(c.simple)}</div>`);
     if (c.svg && GUIDE_SVGS[c.svg]) parts.push(`<div class="fDiagram">${GUIDE_SVGS[c.svg]}</div>`);
+    if (c.code) {
+      const codeSpec = typeof c.code === 'string' ? c.code : `${c.code.lang || 'code'}|${c.code.body || ''}`;
+      parts.push(renderCodeBlock(codeSpec));
+    }
+    if (c.table) {
+      const tblSpec = typeof c.table === 'string'
+        ? c.table
+        : [(c.table.headers || []).join('|'), ...(c.table.rows || []).map(r => r.join('|'))].join(';;');
+      parts.push(renderTableBlock(tblSpec));
+    }
     if (c.tiles) parts.push(renderTiles(c.tiles, c.cols || ''));
     if (c.steps) parts.push(`<ol class="fSteps">${c.steps.map((st, i) => `<li><b class="sNum">${i + 1}</b><span>${fmtRichMath(st)}</span></li>`).join('')}</ol>`);
     if (c.example) parts.push(renderExample(c.example));
@@ -5906,7 +7432,9 @@ ${renderTiles(st.tiles, '')}
   function cardMatches(tb, c, qTokens) {
     const tileTxt = (c.tiles || []).map(t => (t.tag || '') + ' ' + (t.sub || '') + ' ' + (t.math || []).join(' ')).join(' ');
     const exTxt = c.example ? ((c.example.q || '') + ' ' + (c.example.ans || '') + ' ' + (c.example.steps || []).join(' ')) : '';
-    const hay = normSearch([c.id, c.t, c.sub, c.extra, c.simple, c.keywords, c.note, c.tip, c.warn, (c.steps || []).join(' '), tileTxt, exTxt].filter(Boolean).join(' '));
+    const codeTxt = c.code ? (typeof c.code === 'string' ? c.code : ((c.code.lang || '') + ' ' + (c.code.body || ''))) : '';
+    const tblTxt = c.table ? (typeof c.table === 'string' ? c.table : JSON.stringify(c.table)) : '';
+    const hay = normSearch([c.id, c.t, c.sub, c.extra, c.simple, c.keywords, c.note, c.tip, c.warn, (c.steps || []).join(' '), tileTxt, exTxt, codeTxt, tblTxt].filter(Boolean).join(' '));
     return qTokens.every(tok => hay.includes(tok));
   }
 
