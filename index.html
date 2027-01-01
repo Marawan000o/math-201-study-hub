@@ -1526,7 +1526,6 @@ body.dark .fSearchBar input::placeholder{color:#a8bdd9;opacity:1}
  background:var(--card);border:1px solid var(--line);color:var(--sub);
 }
 .fTabLbl{min-width:0;flex:1;overflow-wrap:anywhere}
-.guideModal .mtable thead th{position:sticky;top:48px;z-index:2;background:var(--soft)}
 .fTabs button.fTab:hover:enabled{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));color:var(--ink);background:var(--tint);transform:none}
 .fTabs button.fTab.active,
 .fTabs button.fTab.active:hover:enabled{
@@ -1655,6 +1654,14 @@ body.dark .fTabs button.fTab.active:hover:enabled{
 }
 .fDiagram svg{width:100%;max-width:940px;height:auto;display:block;color:var(--ink);flex:0 0 auto}
 .fDiagram svg .halo,.fDiagram svg text.halo{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.fFigureGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin:2px 0 4px}
+.fFigureGrid.is-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){.fFigureGrid.is-4{grid-template-columns:1fr}}
+.fFigure{margin:0;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;align-items:center;gap:7px}
+.fFigBtn{display:block;width:100%;padding:8px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:10px;background:#ffffff;cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.fFigBtn:hover{border-color:var(--blue);box-shadow:0 3px 12px color-mix(in srgb,var(--blue) 18%,transparent);transform:none}
+.fFigBtn img{display:block;max-width:100%;max-height:280px;width:auto;height:auto;margin:0 auto;object-fit:contain;border-radius:4px}
+.fFigure figcaption{font-size:12.2px;font-weight:700;color:var(--sub);text-align:center;line-height:1.45}
 
 /* Spacious Container-Driven Formula Tiles Grid */
 .eqGrid{
@@ -7713,6 +7720,7 @@ function fmtFormulaMath(raw) {
   let str = String(raw || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const stash = [], hold = h => (stash.push(h), '\uE000' + (stash.length - 1) + '\uE001');
   str = str.replace(/\[\[u:([^\]]+)\]\]/g, (_, u) => hold('<span class="fmunit">' + u + '</span>'));
+  str = str.replace(/\[\[en:([^\]]+)\]\]/g, (_, t) => hold('<span class="fmunit">' + t + '</span>'));
   str = str.replace(/\[\[int:([^|\]]+)\|([^|\]]+)\|([^\]]*)\]\]/g, (_, lo, hi, body) => hold('<span class="mint" dir="ltr"><span class="mint-op"><span class="mint-hi">' + fmtFormulaMath(hi) + '</span><span class="mint-sym">∫</span><span class="mint-lo">' + fmtFormulaMath(lo) + '</span></span>' + (body.trim() ? '<span class="mint-body">' + fmtFormulaMath(body) + '</span>' : '') + '</span>'));
   str = str.replace(/\[\[pfrac:([^|\]]+)\|([^\]]+)\]\]²/g, (_, num, den) => hold('<span class="mpfrac" dir="ltr">' + MPAREN_L + '<span class="mfrac"><span class="mnum">' + fmtFormulaMath(num) + '</span><span class="mden">' + fmtFormulaMath(den) + '</span></span>' + MPAREN_R + '<sup class="mpExp">2</sup></span>'));
   str = str.replace(/\[\[frac:([^|\]]+)\|([^\]]+)\]\]/g, (_, num, den) => hold('<span class="mfrac" dir="ltr"><span class="mnum">' + fmtFormulaMath(num) + '</span><span class="mden">' + fmtFormulaMath(den) + '</span></span>'));
@@ -7857,6 +7865,8 @@ function openFormulas(targetTab, targetCard = null) {
   );
   bd.addEventListener('click', e => {
     if (e.target === bd || e.target.closest('[data-close-ux]')) stopWalkAuto();
+    const figBtn = e.target.closest('[data-a="guide-enlarge"]');
+    if (figBtn && typeof zoomStep === 'function') { zoomStep(figBtn); return; }
     const cpBtn = e.target.closest('[data-a="copycode"]');
     if (cpBtn) {
       const codeTxt = cpBtn.closest('.mcodeBlock')?.querySelector('pre code')?.textContent || '';
@@ -7908,6 +7918,26 @@ ${renderTiles(st.tiles, '')}
     return `<div class="fExample"><div class="fExHead"><span class="fExBadge">مثال سريع مبسّط</span><span class="fExQ">${fmtRichMath(ex.q || '')}</span></div>${stepsHtml ? `<ol class="fExSteps">${stepsHtml}</ol>` : ''}${ex.ans ? `<div class="fExAns"><strong>الناتج النهائي:</strong> ${fmtRichMath(ex.ans)}</div>` : ''}</div>`;
   }
 
+  function renderGuideFigures(c) {
+    const rawList = [];
+    if (c.img) rawList.push(c.img);
+    if (Array.isArray(c.imgs)) rawList.push(...c.imgs);
+    if (!rawList.length) return '';
+    const items = rawList.map(entry => {
+      const srcRaw = typeof entry === 'string' ? entry : (entry?.src || entry?.img || '');
+      if (!srcRaw) return '';
+      const original = imgSrc(srcRaw);
+      const readAsset = diagramAsset(original, false);
+      const largeAsset = diagramAsset(original, true);
+      const w = readAsset.w || 640, h = readAsset.h || 360;
+      const pixels = largeAsset.w || w;
+      const cap = typeof entry === 'object' ? (entry.caption || entry.alt || '') : '';
+      const alt = (typeof entry === 'object' ? (entry.alt || entry.caption) : '') || c.t || 'شكل توضيحي من المحاضرة';
+      return `<figure class="fFigure"><button type="button" class="fFigBtn" data-a="guide-enlarge" title="اضغط للتكبير"><img src="${escHtml(readAsset.url)}" data-large="${escHtml(largeAsset.url)}" data-pixels="${pixels}" data-diagram-fallback="${escHtml(original)}" width="${w}" height="${h}" alt="${escHtml(alt)}"/></button><figcaption><bdi dir="auto">${cap ? fmtRichMath(cap) : escHtml(alt)}</bdi></figcaption></figure>`;
+    }).filter(Boolean);
+    return items.length ? `<div class="fFigureGrid${items.length === 4 ? ' is-4' : ''}">${items.join('')}</div>` : '';
+  }
+
   function drawCard(c, tabLabel = '') {
     const badges = [
       c.extra ? `<span class="fExtraBadge">${escHtml(c.extra)}</span>` : '',
@@ -7917,6 +7947,8 @@ ${renderTiles(st.tiles, '')}
     const parts = [`<h4><span class="fCardTitle">${fmtRichMath(c.t)}</span><span class="fCardMeta">${badges}</span></h4>`];
     if (c.simple) parts.push(`<div class="fSimple"><strong>ببساطة:</strong> ${fmtRichMath(c.simple)}</div>`);
     if (c.svg && GUIDE_SVGS[c.svg]) parts.push(`<div class="fDiagram">${GUIDE_SVGS[c.svg]}</div>`);
+    const figHtml = renderGuideFigures(c);
+    if (figHtml) parts.push(figHtml);
     if (c.code) {
       const codeSpec = typeof c.code === 'string' ? c.code : `${c.code.lang || 'code'}|${c.code.body || ''}`;
       parts.push(renderCodeBlock(codeSpec));
@@ -8908,4 +8940,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 --></body></html>
 
-<!-- study-hub-engine: 5b3f1ecff2d9 -->
+<!-- study-hub-engine: d4ea0997f106 -->
