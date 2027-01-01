@@ -1457,65 +1457,125 @@ dialog .circuit.is-stamping{cursor:copy}
 .cmdSt.bad{color:var(--bad);background:transparent!important}
 .cmdEmpty{padding:28px 16px;text-align:center;color:var(--sub);font-size:13.5px}
 
-/* Illustrated ECE211 Formula & Practical Methods Guide (V6 — Textbook Math & Crisp Separation) */
-.uxBackdrop{padding:clamp(10px,4vh,48px) 10px 18px}
-.uxModal.guideModal{width:min(980px,100%);max-height:min(90dvh,880px);min-width:0}
-.uxModal.guideModal .uxBody{padding:14px 20px 36px;min-width:0}
+/* Illustrated Study Hub Formula & Practical Methods Guide (V7 — All-Visible Lecture Index, Big Readable Diagrams & Scale-Aware Tiles) */
+.uxBackdrop{padding:clamp(10px,3vh,32px) 10px 14px}
+.uxModal.guideModal{width:min(1120px,100%);max-height:min(92dvh,920px);min-width:0}
+.uxModal.guideModal .uxBody{--guidePad:14px;padding:var(--guidePad) 20px 36px;min-width:0}
 
 /* In-Modal Study Guide Search Bar */
 .fSearchBar{
- position:relative;display:flex;align-items:center;margin-bottom:13px;
+ position:relative;display:flex;align-items:center;margin-bottom:12px;
 }
 .fSearchBar .ico{
- position:absolute;right:12px;width:16px;height:16px;color:var(--sub);pointer-events:none;
+ position:absolute;inset-inline-start:12px;width:16px;height:16px;color:var(--sub);pointer-events:none;
 }
 .fSearchBar input{
- width:100%;min-height:40px;padding:7px 36px 7px 36px;border-radius:12px;
- font:700 13.5px Cairo,Arial,sans-serif;
+ width:100%;min-height:44px;padding:8px 38px 8px 40px;border-radius:12px;
+ font:700 15px Cairo,Arial,sans-serif;
  background:var(--soft);border:1.5px solid var(--line);color:var(--ink);
  transition:border-color .16s,box-shadow .16s,background .16s;
 }
-.fSearchBar input::placeholder{color:var(--sub);opacity:.85}
-body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
+.fSearchBar input::placeholder{color:var(--sub);opacity:1}
+body.dark .fSearchBar input::placeholder{color:#a8bdd9;opacity:1}
 .fSearchBar input:focus{
  background:var(--card);border-color:var(--blue);
- box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent);outline:none;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);outline:none;
 }
 .fSearchBar input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .fSearchClear{
- position:absolute;left:6px;width:28px;height:28px;min-height:28px;padding:0;
+ position:absolute;inset-inline-end:6px;width:34px;height:34px;min-height:34px;padding:0;
  border:0;border-radius:8px;background:transparent;color:var(--sub);
 }
+.fSearchClear[hidden]{display:none!important}
 .fSearchClear:hover:enabled{background:var(--rose);color:var(--bad);transform:none;box-shadow:none}
 .fSearchClear .ico{position:static;width:14px;height:14px;pointer-events:auto}
 .fSearchMeta{
- font-size:12.5px;font-weight:800;color:var(--blue);
- padding:6px 12px;border-radius:10px;background:var(--tint);border:1px solid color-mix(in srgb,var(--blue) 26%,var(--card));
+ font-size:13px;font-weight:800;color:var(--blue);
+ padding:7px 13px;border-radius:10px;background:var(--tint);border:1px solid color-mix(in srgb,var(--blue) 26%,var(--card));
 }
-.fTabs.is-searching{opacity:.45;margin-bottom:10px}
+.fTabsWrap[hidden],.fNavBar[hidden]{display:none!important}
 
-/* Navigation Tabs — Compact Single-Row Sticky Scrollable Strip */
+/* All-Visible Numbered Lecture Index Grid (Zero Hidden Horizontal Scroll) */
+.fTabsWrap{margin:0 0 12px;min-width:0}
+.fTabsHead{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ margin:0 0 7px;font-size:12px;font-weight:800;color:var(--sub);
+}
+.fTabsCount{
+ font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;
+ background:var(--tint);color:var(--blue);
+ border:1px solid color-mix(in srgb,var(--blue) 26%,var(--card));
+}
 .fTabs{
- position:sticky;top:-14px;z-index:5;
- display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;
- background:var(--card);padding:10px 2px 10px;margin:0 0 16px;
- border-bottom:1px solid var(--line);
- -webkit-overflow-scrolling:touch;
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(min(194px,100%),1fr));
+ gap:7px;padding:0;margin:0;
 }
 .fTab{
- flex:0 0 auto;white-space:nowrap;
- min-height:36px;padding:6px 12px;border-radius:11px;font-size:12px;font-weight:800;
- background:var(--soft);border:1px solid var(--line);color:var(--sub);
- display:inline-flex;align-items:center;gap:5px;
+ min-width:0;min-height:40px;padding:7px 10px;border-radius:11px;
+ font-size:12.4px;font-weight:800;line-height:1.35;
+ background:var(--soft);border:1px solid var(--line);color:var(--ink);
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
+ white-space:normal;text-align:start;
+ transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
 }
-.guideModal .mtable thead th{position:sticky;top:0;z-index:2;background:var(--soft)}
-.fTab:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));color:var(--ink)}
-.fTab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fTabNum{
+ flex:none;width:21px;height:21px;border-radius:7px;
+ display:inline-flex;align-items:center;justify-content:center;
+ font:900 11px/1 Arial,sans-serif;
+ background:var(--card);border:1px solid var(--line);color:var(--sub);
+}
+.fTabLbl{min-width:0;flex:1;overflow-wrap:anywhere}
+.guideModal .mtable thead th{position:sticky;top:48px;z-index:2;background:var(--soft)}
+.fTabs button.fTab:hover:enabled{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));color:var(--ink);background:var(--tint);transform:none}
+.fTabs button.fTab.active,
+.fTabs button.fTab.active:hover:enabled{
+ background:#1d4ed8;color:#fff;border-color:#1d4ed8;transform:none;
+ box-shadow:0 3px 10px color-mix(in srgb,#1d4ed8 28%,transparent);
+}
+body.dark .fTabs button.fTab.active,
+body.dark .fTabs button.fTab.active:hover:enabled{
+ background:#2563eb;color:#fff;border-color:#3b82f6;
+}
+.fTab.active .fTabNum{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.38);color:#fff}
 .fTab .echip{color:inherit;font-weight:800}
+
+/* Slim Sticky Context & Prev/Next Lecture Stepper Bar */
+.fNavBar{
+ position:sticky;top:calc(var(--guidePad) * -1);z-index:6;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ background:color-mix(in srgb,var(--card) 95%,transparent);
+ backdrop-filter:blur(8px);
+ padding:6px 10px;margin:0 0 15px;
+ border:1px solid var(--line);border-radius:12px;
+ box-shadow:0 4px 12px color-mix(in srgb,var(--ink) 7%,transparent);
+}
+.fNavBtn{
+ flex:none;min-height:36px;padding:5px 12px;border-radius:9px;
+ font-size:12.2px;font-weight:800;
+ background:var(--soft);border:1px solid var(--line);color:var(--ink);
+}
+.fNavBtn:hover:enabled{border-color:var(--blue);color:var(--blue);background:var(--tint);transform:none}
+.fNavBtn:disabled{opacity:.42;cursor:not-allowed}
+.fNavCur{
+ min-width:0;flex:1;min-height:36px;padding:4px 10px;border-radius:9px;
+ border:0;background:transparent;color:var(--blue);
+ font-size:12.8px;font-weight:900;
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.fNavCur:hover:enabled{background:var(--tint);transform:none}
+.fNavPos{
+ flex:none;font:900 11px/1 Arial,sans-serif;padding:3px 8px;border-radius:999px;
+ background:var(--tint);color:var(--blue);direction:ltr;
+}
+.fNavTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.guideModal :focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 68%,transparent);outline-offset:2px}
 
 /* Breathable Full-Width Topic Cards */
 .fStack{display:flex;flex-direction:column;gap:20px;min-width:0}
 .fCard{
+ container-type:inline-size;
  padding:18px 20px;border-radius:17px;
  background:var(--soft);border:1px solid var(--line);
  display:flex;flex-direction:column;gap:15px;
@@ -1542,8 +1602,8 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
  border-color:color-mix(in srgb,var(--blue) 28%,var(--card))!important;
 }
 .fSimple{
- font-size:13.4px;line-height:1.8;font-weight:700;color:var(--ink);
- padding:11px 14px;border-radius:12px;
+ font-size:clamp(13.5px,calc(14.2px * var(--scale,1)),17.5px);line-height:1.8;font-weight:700;color:var(--ink);
+ padding:12px 15px;border-radius:12px;
  background:var(--card);border:1px solid color-mix(in srgb,var(--blue) 26%,var(--line));
  border-inline-start:4px solid var(--blue);
 }
@@ -1555,7 +1615,7 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
 }
 .fExHead{
  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
- font-size:13.2px;font-weight:800;color:var(--ink);line-height:1.65;
+ font-size:clamp(13.4px,calc(13.8px * var(--scale,1)),17px);font-weight:800;color:var(--ink);line-height:1.65;
 }
 .fExBadge{
  flex:none;font:900 11px/1.25 Cairo,Arial,sans-serif;
@@ -1568,18 +1628,18 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
 }
 .fExSteps li{
  display:flex;align-items:flex-start;gap:8px;
- font-size:12.8px;line-height:1.72;font-weight:650;color:var(--sub);
- padding:6px 10px;border-radius:9px;background:var(--soft);border:1px solid var(--line);
+ font-size:clamp(13px,calc(13.4px * var(--scale,1)),16.5px);line-height:1.72;font-weight:650;color:var(--ink);
+ padding:7px 11px;border-radius:9px;background:var(--soft);border:1px solid var(--line);
 }
 .fExSteps li>span{min-width:0;flex:1;overflow-wrap:anywhere}
 .fExSteps li b.exNum{
- flex:none;width:20px;height:20px;border-radius:6px;
+ flex:none;width:22px;height:22px;border-radius:6px;
  display:inline-flex;align-items:center;justify-content:center;
- font:900 11px/1 Arial;background:var(--mint);color:var(--good);border:1px solid var(--lime);margin-top:2px;
+ font:900 11.5px/1 Arial;background:var(--mint);color:var(--good);border:1px solid var(--lime);margin-top:2px;
 }
 .fExAns{
- font-size:13px;font-weight:800;line-height:1.65;color:var(--good);
- padding:7px 11px;border-radius:9px;background:var(--mint);border:1px solid var(--lime);
+ font-size:clamp(13.2px,calc(13.8px * var(--scale,1)),17px);font-weight:800;line-height:1.65;color:var(--good);
+ padding:8px 12px;border-radius:9px;background:var(--mint);border:1px solid var(--lime);
 }
 .fExAns strong{margin-inline-end:4px}
 .fCard h4 small{
@@ -1587,43 +1647,51 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
  background:var(--card);border:1px solid var(--line);color:var(--sub);
 }
 
-/* Crisp SVG Diagram Frame */
+/* Crisp SVG Diagram Frame — Full-Width Readable Scale */
 .fDiagram{
  background:var(--card);border:1px solid var(--line);border-radius:14px;
- padding:14px 16px;display:flex;align-items:center;justify-content:center;
- direction:ltr;overflow:hidden;min-width:0;
+ padding:14px 16px;display:flex;align-items:center;justify-content:safe center;
+ direction:ltr;overflow-x:auto;overflow-y:hidden;min-width:0;
 }
-.fDiagram svg{width:100%;max-width:720px;height:auto;display:block;color:var(--ink)}
+.fDiagram svg{width:100%;max-width:940px;height:auto;display:block;color:var(--ink);flex:0 0 auto}
 .fDiagram svg .halo,.fDiagram svg text.halo{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 
-/* Spacious Formula Tiles Grid — Wide Horizontal & Vertical Breathing Room */
+/* Spacious Container-Driven Formula Tiles Grid */
 .eqGrid{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+ grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));
  gap:16px 18px;
  min-width:0;
 }
 .eqGrid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.eqGrid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eqGrid.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eqGrid.cols3>.eqTile:last-child:nth-child(odd){grid-column:1 / -1}
+@container (min-width:880px){
+ .eqGrid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .eqGrid.cols3>.eqTile:last-child:nth-child(odd){grid-column:auto}
+}
+@container (max-width:560px){
+ .eqGrid,.eqGrid.cols2,.eqGrid.cols3{grid-template-columns:minmax(0,1fr)}
+ .eqGrid.cols3>.eqTile:last-child:nth-child(odd){grid-column:auto}
+}
 .eqTile{
- display:flex;flex-direction:column;justify-content:space-between;gap:11px;
- padding:15px 18px;border-radius:14px;
+ display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+ padding:16px 19px;border-radius:14px;
  background:var(--card);border:1px solid var(--line);
  min-width:0;max-width:100%;
- transition:border-color .16s ease,box-shadow .16s ease;
+ transition:border-color .16s ease;
 }
-.eqTile:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 7%,transparent)}
 .eqTile.accent{
  background:color-mix(in srgb,var(--tint) 42%,var(--card));
  border-color:color-mix(in srgb,var(--blue) 34%,var(--line));
 }
 .eqTag{
- font:800 12px/1.45 Cairo,Arial,sans-serif;
- color:var(--blue);direction:rtl;text-align:right;
+ font:800 clamp(13px,calc(13.5px * var(--scale,1)),16.5px)/1.45 Cairo,Arial,sans-serif;
+ color:var(--blue);direction:rtl;text-align:start;
 }
 .eqMath{
  font-family:'Cambria Math','STIX Two Math','Times New Roman',Georgia,serif;
- font-size:17px;font-weight:500;line-height:1.65;
+ font-size:clamp(16.5px,calc(18.5px * var(--scale,1)),22px);font-weight:500;line-height:1.65;
  color:var(--ink);direction:ltr;text-align:center;
  overflow-x:auto;padding:4px 0;
  display:flex;flex-direction:column;align-items:stretch;gap:15px;
@@ -1643,9 +1711,9 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
  flex:none;align-self:center;
 }
 .eqSub{
- font:600 12px/1.55 Cairo,Arial,sans-serif;
- color:var(--sub);direction:rtl;text-align:right;
- border-top:1px dashed var(--line);padding-top:7px;margin-top:2px;
+ font:600 clamp(12.6px,calc(13px * var(--scale,1)),15.5px)/1.6 Cairo,Arial,sans-serif;
+ color:var(--ink);opacity:.82;direction:rtl;text-align:start;
+ border-top:1px dashed var(--line);padding-top:8px;margin-top:2px;
 }
 
 /* Textbook-Grade Fraction, Stretchy Vector Parens, Integral & Sub/Sup inside Guide Modal */
@@ -1722,8 +1790,8 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
 .fSteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;min-width:0}
 .fSteps li{
  display:flex;align-items:flex-start;gap:11px;
- font-size:13.2px;line-height:1.72;color:var(--ink);font-weight:600;
- padding:10px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+ font-size:clamp(13.2px,calc(13.8px * var(--scale,1)),17px);line-height:1.72;color:var(--ink);font-weight:600;
+ padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);
  min-width:0;
 }
 .fSteps li>span{min-width:0;flex:1;overflow-wrap:anywhere}
@@ -1732,21 +1800,21 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
  display:inline-flex;align-items:center;justify-content:center;
  font:900 11.5px/1 Arial;background:var(--blue);color:#fff;margin-top:2px;
 }
-.fNote{font-size:12.8px;line-height:1.7;color:var(--sub);font-weight:600;padding:0 3px}
+.fNote{font-size:clamp(12.8px,calc(13.3px * var(--scale,1)),16px);line-height:1.7;color:var(--sub);font-weight:600;padding:0 3px}
 .fWarn{
- font-size:12.8px;line-height:1.7;font-weight:700;
+ font-size:clamp(12.8px,calc(13.4px * var(--scale,1)),16.5px);line-height:1.7;font-weight:700;
  padding:11px 14px;border-radius:12px;
  background:var(--cream);color:var(--gold);
  border:1px solid color-mix(in srgb,var(--gold) 38%,var(--card));
 }
 .fTip{
- font-size:12.8px;line-height:1.7;font-weight:700;
+ font-size:clamp(12.8px,calc(13.4px * var(--scale,1)),16.5px);line-height:1.7;font-weight:700;
  padding:11px 14px;border-radius:12px;
  background:var(--mint);color:var(--good);
  border:1px solid color-mix(in srgb,var(--good) 36%,var(--card));
 }
 
-/* Interactive Visual Walkthrough Player (Thévenin Step-by-Step) */
+/* Interactive Visual Walkthrough Player — Full-Width Diagram On Top + Clear Explanation Below */
 .walkBox{
  border-radius:17px;padding:16px 18px;margin-bottom:20px;
  background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 7%,var(--soft)),var(--soft) 55%);
@@ -1754,56 +1822,67 @@ body.dark .fSearchBar input::placeholder{color:#9bb1cf;opacity:.92}
  min-width:0;max-width:100%;
 }
 .walkTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.walkTop h4{margin:0;font-size:15px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.walkBadge{font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--blue);color:#fff}
+.walkTop h4{margin:0;font-size:clamp(14.5px,calc(15.2px * var(--scale,1)),18.5px);font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.walkBadge{font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;background:#1d4ed8;color:#fff}
+body.dark .walkBadge{background:#2563eb;color:#fff}
 .walkControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.walkControls button{min-height:33px;padding:4px 12px;font-size:12px;font-weight:800;border-radius:9px}
-.walkStepsBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.walkControls button{min-height:38px;padding:5px 12px;font-size:12.2px;font-weight:800;border-radius:9px}
+.walkStepsBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:13px}
 .walkDot{
- min-height:38px;padding:6px 10px;border-radius:10px;
- font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--line);
- color:var(--sub);justify-content:flex-start;gap:7px;white-space:normal;text-align:right;line-height:1.35;
+ min-height:42px;padding:7px 11px;border-radius:10px;
+ font-size:12.6px;font-weight:800;background:var(--card);border:1px solid var(--line);
+ color:var(--ink);justify-content:flex-start;gap:7px;white-space:normal;text-align:start;line-height:1.35;
  min-width:0;
 }
 .walkDot>.wNum{
- flex:none;width:21px;height:21px;border-radius:50%;
+ flex:none;width:22px;height:22px;border-radius:50%;
  display:inline-flex;align-items:center;justify-content:center;
- font:900 11px/1 Arial;background:var(--soft);border:1px solid var(--line);color:var(--sub);
+ font:900 11.5px/1 Arial;background:var(--soft);border:1px solid var(--line);color:var(--sub);
 }
 .walkDot.active{
  background:var(--tint);border-color:var(--blue);color:var(--blue);
  box-shadow:0 2px 8px color-mix(in srgb,var(--blue) 18%,transparent);
 }
-.walkDot.active>.wNum{background:var(--blue);border-color:var(--blue);color:#fff}
+.walkDot.active>.wNum{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+body.dark .walkDot.active>.wNum{background:#2563eb;border-color:#3b82f6;color:#fff}
 .walkStage{
- display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:center;
- padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+ display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch;
+ padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);
  animation:chipFade .22s ease;min-width:0;
 }
-.walkStage .fDiagram{border:0;padding:4px;background:transparent}
+.walkStage .fDiagram{border:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding:12px 14px;background:var(--soft);border-radius:12px}
+.walkStage .fDiagram svg{width:100%;max-width:920px;max-height:360px;height:auto}
 .walkDesc{display:flex;flex-direction:column;gap:11px;min-width:0}
-.walkDesc h5{margin:0;font-size:14.8px;font-weight:900;color:var(--blue);line-height:1.5}
-.walkDesc p{margin:0;font-size:13.2px;line-height:1.72;color:var(--ink);font-weight:600}
+.walkDesc h5{margin:0;font-size:clamp(14.6px,calc(15.2px * var(--scale,1)),18.5px);font-weight:900;color:var(--blue);line-height:1.5}
+.walkDesc p{margin:0;font-size:clamp(13.2px,calc(13.8px * var(--scale,1)),17px);line-height:1.75;color:var(--ink);font-weight:600}
 .svgPulse{stroke-dasharray:6 5;animation:svgDash 1.4s linear infinite}
 @keyframes svgDash{to{stroke-dashoffset:-22}}
-
-@media(max-width:920px){
- .eqGrid.cols3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(prefers-reduced-motion:reduce){
+ .svgPulse,.fCard.is-spotlight,.uxModal,.uxBackdrop{animation:none!important}
 }
+
 @media(max-width:700px){
- .uxModal.guideModal .uxBody{padding:12px 12px 36px}
+ .uxModal.guideModal .uxBody{--guidePad:12px;padding:var(--guidePad) 12px 36px}
+ .fTabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .fTab{padding:6px 8px;font-size:11.8px;min-height:40px}
+ .fNavBar{padding:5px 7px;gap:5px}
+ .fNavBtn{padding:4px 9px;font-size:11.6px;min-height:36px}
+ .fNavCur{font-size:12px;padding:4px 6px}
  .fStack{gap:15px}
  .fCard{padding:13px 13px;gap:12px}
+ .fDiagram{padding:10px 8px;justify-content:flex-start;scrollbar-width:thin}
+ .fDiagram svg{min-width:min(480px,136vw)}
+ .walkStage .fDiagram{padding:8px 6px}
+ .walkStage .fDiagram svg{max-height:none;min-width:min(480px,136vw)}
  .eqGrid,.eqGrid.cols2,.eqGrid.cols3{grid-template-columns:minmax(0,1fr);gap:12px}
  .walkStepsBar{grid-template-columns:repeat(2,minmax(0,1fr))}
  .walkStage{grid-template-columns:minmax(0,1fr);padding:12px}
- .eqMath{font-size:15.5px;gap:12px}
+ .eqMath{font-size:clamp(15.5px,calc(16.8px * var(--scale,1)),20px);gap:12px}
  .eqLine{gap:10px 18px}
  .eqSep{display:none}
 }
 @media(max-width:520px){
- .guideModal .eqMath{font-size:13.8px}
- .guideModal .mint-sym{font-size:1.55em}
+ .guideModal .mint-sym{font-size:1.6em}
  .guideModal .mint+.mint{margin-inline-start:6px}
 }
 
@@ -2135,8 +2214,9 @@ dialog.diagramOverlay{inset:0;margin:auto;max-width:min(96vw,100%);width:fit-con
 .diagramOverlay::backdrop{background:#051532b3;backdrop-filter:blur(5px)}
 .diagramOverlay>div:first-child{display:flex;align-items:center;justify-content:space-between;padding-bottom:9px}
 .diagramStage{direction:ltr;overflow:auto;max-width:90vw;max-height:min(74dvh,calc(95dvh - 130px));background:#fff;border-radius:8px;overscroll-behavior:contain}
-.diagramStage img{display:block;width:auto;height:auto;max-width:none;max-height:none;margin:auto;cursor:zoom-in;user-select:none}
-.diagramStage img.nativeSize{cursor:zoom-out}
+.diagramStage img{display:block;width:auto;height:auto;max-width:100%;max-height:none;margin:auto;cursor:zoom-in;user-select:none}
+.diagramStage img.nativeSize{max-width:none;cursor:zoom-out}
+.solWrap :focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 68%,transparent);outline-offset:2px}
 .diagramOverlay .zoomTools{display:flex;gap:6px;direction:ltr;justify-content:center;margin-top:9px}
 .zoomTools button{min-width:42px;min-height:38px;padding:4px 10px}
 .diagramOverlay>div:first-child{gap:8px;flex-wrap:wrap}
@@ -7765,9 +7845,13 @@ function openFormulas(targetTab, targetCard = null) {
   activeFormulaTab = (targetTab && FORMULA_TABS.some(t => t.id === targetTab)) ? targetTab : lecDefault;
   walkIdx = 0;
   let guideQuery = '';
+  const tabsCountLabel = FORMULA_TABS.length === 1 ? 'قسم واحد' : FORMULA_TABS.length === 2 ? 'قسمان' : `${FORMULA_TABS.length} أقسام`;
   const bd = mountOverlay(
     `<div class="uxHead"><h3>${icon('sigma')} ${escHtml(UI.formulaModalTitle || ('مرجع ' + cfg.code))}</h3><button type="button" data-close-ux aria-label="إغلاق">${icon('x')}</button></div>` +
-    `<div class="uxBody"><div class="fSearchBar">${icon('search')}<input type="search" id="f-search" placeholder="${escHtml(UI.formulaSearchPlaceholder || 'ابحث في كل قواعد وشرح وأمثلة المرجع...')}" autocomplete="off" aria-label="بحث في مرجع القوانين"><button type="button" id="f-search-clear" class="fSearchClear" aria-label="مسح البحث" hidden>${icon('x')}</button></div><div class="fTabs" id="f-tabs"></div><div id="f-walk"></div><div class="fStack" id="f-grid"></div></div>` +
+    `<div class="uxBody"><div class="fSearchBar">${icon('search')}<input type="search" id="f-search" enterkeyhint="search" placeholder="${escHtml(UI.formulaSearchPlaceholder || 'ابحث في كل قواعد وشرح وأمثلة المرجع...')}" autocomplete="off" aria-label="بحث في مرجع القوانين"><button type="button" id="f-search-clear" class="fSearchClear" aria-label="مسح البحث" hidden>${icon('x')}</button></div>` +
+    `<div class="fTabsWrap" id="f-tabs-wrap"><div class="fTabsHead"><span>فهرس المحاضرات والأقسام</span><span class="fTabsCount">${escHtml(tabsCountLabel)}</span></div><nav class="fTabs" id="f-tabs" aria-label="أقسام ومحاضرات المرجع"></nav></div>` +
+    `<div class="fNavBar" id="f-nav-bar"><button type="button" class="fNavBtn" data-fnav="prev" aria-label="القسم السابق">‹ السابقة</button><button type="button" class="fNavCur" data-fnav="top" title="العودة لفهرس المحاضرات"><span class="fNavPos" id="f-nav-pos"></span><span class="fNavTitle" id="f-nav-title"></span><span>↑</span></button><button type="button" class="fNavBtn" data-fnav="next" aria-label="القسم التالي">التالية ›</button></div>` +
+    `<div id="f-walk"></div><div class="fStack" id="f-grid"></div></div>` +
     `<div class="uxFoot"><span>${escHtml(UI.formulaModalFooter || 'المرجع السريع للمادة')}</span><span>اختصار سريع: L</span></div>`,
     'guideModal'
   );
@@ -7787,8 +7871,10 @@ function openFormulas(targetTab, targetCard = null) {
       else { const ta = document.createElement('textarea'); ta.value = codeTxt; document.body.append(ta); ta.select(); try { document.execCommand('copy'); done(); } catch {} ta.remove(); }
     }
   });
-  const tabsEl = bd.querySelector('#f-tabs'), walkEl = bd.querySelector('#f-walk'), gridEl = bd.querySelector('#f-grid');
+  const tabsWrap = bd.querySelector('#f-tabs-wrap'), tabsEl = bd.querySelector('#f-tabs'), navBar = bd.querySelector('#f-nav-bar'), navPos = bd.querySelector('#f-nav-pos'), navTitle = bd.querySelector('#f-nav-title');
+  const walkEl = bd.querySelector('#f-walk'), gridEl = bd.querySelector('#f-grid'), uxBody = bd.querySelector('.uxBody');
   const searchInp = bd.querySelector('#f-search'), searchClr = bd.querySelector('#f-search-clear');
+  tabsEl.innerHTML = FORMULA_TABS.map((tb, idx) => `<button type="button" class="fTab${tb.id === activeFormulaTab ? ' active' : ''}" data-ftab="${escHtml(tb.id)}" aria-current="${tb.id === activeFormulaTab ? 'true' : 'false'}"><span class="fTabNum">${idx + 1}</span><span class="fTabLbl">${fmtRichMath(tb.label)}</span></button>`).join('');
 
   function drawWalk(steps, tabObj) {
     if (!steps || !steps.length) { walkEl.innerHTML = ''; stopWalkAuto(); return; }
@@ -7859,13 +7945,14 @@ ${renderTiles(st.tiles, '')}
     return qTokens.every(tok => hay.includes(tok));
   }
 
-  function drawTab() {
+  function drawTab(scrollToContent = false) {
     const qClean = normSearch(guideQuery);
     searchClr.hidden = !guideQuery.trim();
     if (qClean) {
       stopWalkAuto();
       walkEl.innerHTML = '';
-      tabsEl.classList.add('is-searching');
+      if (tabsWrap) tabsWrap.hidden = true;
+      if (navBar) navBar.hidden = true;
       const toks = qClean.split(' ').filter(Boolean);
       const hits = [];
       for (const tb of FORMULA_TABS) {
@@ -7878,17 +7965,44 @@ ${renderTiles(st.tiles, '')}
         : `<div class="cmdEmpty">مفيش قاعدة مطابقة لـ "${escHtml(guideQuery)}" — ${escHtml(UI.formulaSearchEmpty || 'جرّب كلمة تانية من اسم القانون أو الموضوع.')}</div>`;
       return;
     }
-    tabsEl.classList.remove('is-searching');
-    tabsEl.innerHTML = FORMULA_TABS.map(tb => `<button type="button" class="fTab${tb.id === activeFormulaTab ? ' active' : ''}" data-ftab="${escHtml(tb.id)}">${fmtRichMath(tb.label)}</button>`).join('');
-    tabsEl.querySelector('.fTab.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-    const cur = FORMULA_TABS.find(tb => tb.id === activeFormulaTab) || FORMULA_TABS[0];
+    if (tabsWrap) tabsWrap.hidden = false;
+    const curIdx = Math.max(0, FORMULA_TABS.findIndex(tb => tb.id === activeFormulaTab));
+    const cur = FORMULA_TABS[curIdx] || FORMULA_TABS[0];
+    tabsEl.querySelectorAll('.fTab').forEach(btn => {
+      const isAct = btn.dataset.ftab === cur.id;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'true' : 'false');
+    });
+    if (navBar) {
+      navBar.hidden = FORMULA_TABS.length <= 1;
+      const prevBtn = navBar.querySelector('[data-fnav="prev"]');
+      const nextBtn = navBar.querySelector('[data-fnav="next"]');
+      if (prevBtn) prevBtn.disabled = curIdx <= 0;
+      if (nextBtn) nextBtn.disabled = curIdx >= FORMULA_TABS.length - 1;
+      if (navPos) navPos.textContent = `${curIdx + 1} / ${FORMULA_TABS.length}`;
+      if (navTitle) navTitle.innerHTML = fmtRichMath(cur.label);
+    }
     drawWalk(cur.walkthrough, cur);
     gridEl.innerHTML = (cur.cards || []).map(c => drawCard(c)).join('');
+    if (scrollToContent && navBar && uxBody) {
+      const topTarget = Math.max(0, navBar.offsetTop - 6);
+      if (uxBody.scrollTop > topTarget) uxBody.scrollTo({ top: topTarget, behavior: motion() });
+    }
   }
 
   searchInp.addEventListener('input', () => { guideQuery = searchInp.value; drawTab(); });
   searchClr.addEventListener('click', () => { guideQuery = ''; searchInp.value = ''; drawTab(); searchInp.focus(); });
   tabsEl.onclick = e => { const b = e.target.closest('[data-ftab]'); if (b) { stopWalkAuto(); guideQuery = ''; searchInp.value = ''; activeFormulaTab = b.dataset.ftab; walkIdx = 0; drawTab(); } };
+  if (navBar) {
+    navBar.onclick = e => {
+      const act = e.target.closest('[data-fnav]')?.dataset.fnav;
+      if (!act) return;
+      const curIdx = Math.max(0, FORMULA_TABS.findIndex(tb => tb.id === activeFormulaTab));
+      if (act === 'prev' && curIdx > 0) { stopWalkAuto(); activeFormulaTab = FORMULA_TABS[curIdx - 1].id; walkIdx = 0; drawTab(true); }
+      else if (act === 'next' && curIdx < FORMULA_TABS.length - 1) { stopWalkAuto(); activeFormulaTab = FORMULA_TABS[curIdx + 1].id; walkIdx = 0; drawTab(true); }
+      else if (act === 'top' && uxBody) { uxBody.scrollTo({ top: 0, behavior: motion() }); }
+    };
+  }
   walkEl.onclick = e => {
     const cur = FORMULA_TABS.find(tb => tb.id === activeFormulaTab);
     const steps = cur?.walkthrough; if (!steps) return;
@@ -7904,9 +8018,10 @@ ${renderTiles(st.tiles, '')}
         walkAuto = setInterval(() => {
           if (!document.body.contains(bd)) { stopWalkAuto(); return; }
           if (document.hidden) return;
-          walkIdx = (walkIdx + 1) % steps.length;
+          if (walkIdx >= steps.length - 1) { stopWalkAuto(); drawWalk(steps, cur); return; }
+          walkIdx++;
           drawWalk(steps, cur);
-        }, 2600);
+        }, 4500);
         drawWalk(steps, cur);
       }
     }
@@ -8793,4 +8908,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 --></body></html>
 
-<!-- study-hub-engine: 4854d8ffa757 -->
+<!-- study-hub-engine: 0df7d90605b0 -->
