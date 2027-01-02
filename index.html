@@ -1579,7 +1579,16 @@ body.dark .fTabs button.fTab.active:hover:enabled{
  background:var(--soft);border:1px solid var(--line);
  display:flex;flex-direction:column;gap:15px;
  min-width:0;max-width:100%;
+ scroll-margin-top:68px;
 }
+.fLecTag{display:inline-block;white-space:nowrap;unicode-bidi:isolate}
+.uxModal.guideModal .uxBody{padding-bottom:44px}
+.fSearchBar input{text-overflow:ellipsis;min-width:0}
+.map{padding:3px}
+.solFbRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;line-height:1.7}
+.solFbLbl{font-weight:800;unicode-bidi:isolate}
+.solFbSep{opacity:.6;font-weight:900}
+.solFbTxt{unicode-bidi:isolate}
 .fCard.is-extra{
  border-color:color-mix(in srgb,var(--iris) 36%,var(--line));
  background:linear-gradient(165deg,color-mix(in srgb,var(--lilac) 52%,var(--soft)),var(--soft) 45%);
@@ -1793,6 +1802,32 @@ body.dark .fTabs button.fTab.active:hover:enabled{
  font-family:Cairo,Arial,sans-serif;font-weight:800;padding:0 1px;
 }
 
+/* Structured Key Theory Points & Definitions Block inside Guide Cards */
+.fPoints{
+ display:flex;flex-direction:column;gap:8px;min-width:0;
+ padding:11px 14px;border-radius:13px;
+ background:color-mix(in srgb,var(--card) 92%,var(--tint));
+ border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));
+}
+.fPointsHead{
+ font:800 clamp(12.2px,calc(12.8px * var(--scale,1)),15px)/1.35 Cairo,Arial,sans-serif;
+ color:var(--blue);display:flex;align-items:center;gap:6px;
+}
+.fPointsList{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fPoint{
+ display:flex;align-items:flex-start;gap:9px;min-width:0;
+ font-size:clamp(13px,calc(13.6px * var(--scale,1)),16.5px);line-height:1.68;color:var(--ink);font-weight:600;
+ padding:6px 9px;border-radius:9px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 82%,transparent);
+}
+.fPointDot{
+ flex:none;width:7px;height:7px;border-radius:50%;
+ background:var(--blue);margin-top:.6em;opacity:.85;
+}
+.fPointBody{min-width:0;flex:1;overflow-wrap:anywhere}
+.fPointTerm{font-weight:900;color:var(--blue)}
+.fPointSep{color:var(--sub);font-weight:800}
+.fPointText{color:var(--ink)}
+
 /* Numbered Practical Steps & Callout Boxes */
 .fSteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;min-width:0}
 .fSteps li{
@@ -1869,7 +1904,8 @@ body.dark .walkDot.active>.wNum{background:#2563eb;border-color:#3b82f6;color:#f
 }
 
 @media(max-width:700px){
- .uxModal.guideModal .uxBody{--guidePad:12px;padding:var(--guidePad) 12px 36px}
+ .uxModal.guideModal .uxBody{--guidePad:12px;padding:var(--guidePad) 12px 48px}
+ .uxModal.guideModal .uxFoot span:last-child{display:none}
  .fTabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .fTab{padding:6px 8px;font-size:11.8px;min-height:40px}
  .fNavBar{padding:5px 7px;gap:5px}
@@ -4828,8 +4864,25 @@ function evaluatePart(item, f, raw, attempt) {
     if (pre) return pre;
   }
 
-  // Exact match
-  if (near(f.value, f.tol, f.absTol)) return { ok: true };
+  // Declarative engineering design range grader: f.range = [min, max] or { min, max, minInclusive, maxInclusive, note }
+  let hasValidRange = false;
+  if (f.range) {
+    const rMin = Array.isArray(f.range) ? Number(f.range[0]) : Number(f.range.min);
+    const rMax = Array.isArray(f.range) ? Number(f.range[1]) : Number(f.range.max);
+    const minInc = Array.isArray(f.range) ? true : (f.range.minInclusive !== false);
+    const maxInc = Array.isArray(f.range) ? true : (f.range.maxInclusive !== false);
+    const rNote = Array.isArray(f.range) ? '' : (f.range.note || '');
+    if (Number.isFinite(rMin) && Number.isFinite(rMax) && rMin <= rMax) {
+      hasValidRange = true;
+      const eps = Math.max(1e-9, Math.abs(rMax - rMin) * 1e-6);
+      const geMin = minInc ? (num >= rMin - eps) : (num > rMin + eps);
+      const leMax = maxInc ? (num <= rMax + eps) : (num < rMax - eps);
+      if (geMin && leMax) return { ok: true, note: rNote };
+    }
+  }
+
+  // Exact match (skipped when f.range defines authoritative design bounds)
+  if (!hasValidRange && typeof f.value === 'number' && Number.isFinite(f.value) && near(f.value, f.tol, f.absTol)) return { ok: true };
 
   // Declarative accepted alternates (slide rounding, reversed reference sign, etc.)
   if (Array.isArray(f.accept)) {
@@ -4847,7 +4900,7 @@ function evaluatePart(item, f, raw, attempt) {
     if (post) return post;
   }
 
-  if (roundedQuantity(num, f)) return rounded;
+  if (!hasValidRange && roundedQuantity(num, f)) return rounded;
 
   if (ambiguous && Math.abs(Math.abs(num * 1000 / f.value) - 1) <= GRADE_TOL) {
     return { error: 'الفاصلة ممكن تتفهم كعلامة عشرية. اكتب الآلاف من غير فواصل، واستخدم نقطة للكسر العشري.' };
@@ -4869,6 +4922,20 @@ function evaluatePart(item, f, raw, attempt) {
   }
 
   if (!reason) {
+    if (f.range) {
+      const rMin = Array.isArray(f.range) ? Number(f.range[0]) : Number(f.range.min);
+      const rMax = Array.isArray(f.range) ? Number(f.range[1]) : Number(f.range.max);
+      const minInc = Array.isArray(f.range) ? true : f.range.minInclusive !== false;
+      const maxInc = Array.isArray(f.range) ? true : f.range.maxInclusive !== false;
+      if (Number.isFinite(rMin) && (minInc ? num < rMin : num <= rMin)) {
+        reason = 'القيمة أقل من الحد الأدنى الآمن المسموح في التصميم — راجع شرط أقصى تيار أو قدرة.';
+      } else if (Number.isFinite(rMax) && (maxInc ? num > rMax : num >= rMax)) {
+        reason = 'القيمة أكبر من الحد الأقصى المسموح في التصميم — راجع شرط التنظيم أو أقل تيار مطلوب.';
+      }
+    }
+  }
+
+  if (!reason && typeof f.value === 'number' && Number.isFinite(f.value)) {
     if (near(-f.value) || roundedQuantity(num, f, -1)) {
       reason = f.signReason || (Object.hasOwn(measurement.power, f.unit || '')
         ? 'المقدار صح والإشارة معكوسة. راجع هل المطلوب قدرة ممتصة ولا مسلّمة، والاتجاه المرجعي.'
@@ -4958,7 +5025,15 @@ function paperMath(source, inline = false) {
       if (end && (t === end || (end === ']' && t === ')'))) { fold(list); return { body: list.map(x => x.value).join(''), end: t, list }; }
       if (/^\s/.test(t)) { add(space, 'space', t); continue; }
       if (t === '/') { add('', 'divide', t); continue; }
-      if (lop.test(t) || t === '-') { add(op(t === '-' ? '−' : t === '→' ? '⟶' : t === '←' ? '⟵' : t === '⇒' ? '⟹' : t), 'op', t); continue; }
+      if (lop.test(t) || t === '-') {
+        if (t === '→' || t === '←' || t === '⇒') {
+          const sym = t === '→' ? '⟶' : t === '←' ? '⟵' : '⟹';
+          add('<mo lspace="0.34em" rspace="0.34em">' + sym + '</mo>', 'op', t);
+        } else {
+          add(op(t === '-' ? '−' : t), 'op', t);
+        }
+        continue;
+      }
       let value, inner, parts;
       if (fences[t]) {
         const group = parse(fences[t]);
@@ -5674,8 +5749,8 @@ function whyAnswer(item, results) {
   results.forEach((r, j) => {
     const f = item.fields[j];
     const reason = r.error || r.note || (r.ok === false && r.reason);
-    const lblDir = /[\u0600-\u06FF]/.test(f.label || '') ? 'rtl' : qDir;
-    if (reason) lines.push(`<div><bdi dir="${lblDir}">${renderFieldText(f.label, true)}</bdi> · ${workText(reason)}</div>`);
+    const lblDir = /[\u0600-\u06FF]/.test(f.label || '') ? 'rtl' : 'ltr';
+    if (reason) lines.push(`<div class="solFbRow"><bdi class="solFbLbl" dir="${lblDir}">${renderFieldText(f.label, true)}</bdi><span class="solFbSep" aria-hidden="true">·</span><bdi class="solFbTxt" dir="rtl">${workText(reason)}</bdi></div>`);
   });
   if (success && item.steps?.length) {
     const lastEq = renderStepEq(item.steps.at(-1)[0]);
@@ -6087,7 +6162,7 @@ function sourceOptions(all) {
   const groups = srcGroups.length > 1 && srcGroups.every(g => all.some(q => q.source === g.value))
     ? srcGroups.map(g => [g.value, g.label])
     : [];
-  return [['', UI.allSourcesLabel || (qDir === 'rtl' ? 'كل المصادر' : 'All sources')], ...current, ...groups, ...refs.map(t => [t, t])];
+  return [['', UI.allSourcesLabel || 'كل المصادر'], ...current, ...groups, ...refs.map(t => [t, t])];
 }
 function starOptions(all) {
   const s3 = all.filter(q => q.stars === 3).length;
@@ -6303,6 +6378,12 @@ function pastExamsLandingSection() {
   const finalsN = pastBank.filter(q => (q.examTypes || []).includes('Final')).length;
   const midsN = pastBank.filter(q => (q.examTypes || []).some(t => /midterm/i.test(t))).length;
   const quizzesN = pastBank.filter(q => (q.examTypes || []).includes('Quiz')).length;
+  const presentKinds = [finalsN ? 'فاينل' : '', midsN ? 'ميدترم' : '', quizzesN ? 'كويزات' : ''].filter(Boolean);
+  const kindsNote = presentKinds.length ? ' (' + presentKinds.join('، ') + ')' : '';
+  const defaultSecDesc = 'كل أسئلة الامتحانات السابقة' + kindsNote + ' موزّعة على المحاضرات ومرتّبة بالنجوم والمصادر.';
+  const defaultBankDesc = presentKinds.length > 1
+    ? 'بنك موحّد كبير لكل أسئلة الامتحانات السابقة' + kindsNote + ' مع فلترة بالنجوم والدكتور ونوع الامتحان والموضوع.'
+    : 'بنك موحّد لكل أسئلة الامتحانات السابقة' + kindsNote + ' مع فلترة بالنجوم والدكتور والموضوع.';
   const peQOnly = pastBank.every(isQuestionsOnly);
   const peGood = peQOnly ? 0 : countOf(pastBank, 'good');
   const peWrong = peQOnly ? 0 : countOf(pastBank, 'bad');
@@ -6315,22 +6396,22 @@ function pastExamsLandingSection() {
     <span class="hubSecIcon examsIcon">${icon('award')}</span>
     <div>
       <h2>${escHtml(PE_CFG.sectionTitle || 'الامتحانات السابقة')} <small dir="ltr">${escHtml(PE_CFG.sectionTitleEn || 'Past Exams Archive')}</small></h2>
-      <p>${escHtml(PE_CFG.sectionDesc || 'كل أسئلة الامتحانات السابقة (فاينل، ميدترم، كويزات) موزّعة على المحاضرات ومرتّبة بالنجوم والمصادر.')}</p>
+      <p>${escHtml(PE_CFG.sectionDesc || defaultSecDesc)}</p>
     </div>
   </div>
-  <div class="hubStarSummary">${qOnlyNote}${s3 ? `<a class="hsPill s3" href="#exams-bank/stars/3">★★★ ${s3} الأهم</a>` : ''}${s2 ? `<a class="hsPill s2" href="#exams-bank/stars/2">★★ ${s2} مهم</a>` : ''}${s1 ? `<a class="hsPill s1" href="#exams-bank/stars/1">★ ${s1} إضافي</a>` : ''}</div>
+  <div class="hubStarSummary">${qOnlyNote}${s3 ? `<a class="hsPill s3" href="#exams-bank/stars/3"><bdi dir="ltr">★★★ ×${s3}</bdi> الأهم</a>` : ''}${s2 ? `<a class="hsPill s2" href="#exams-bank/stars/2"><bdi dir="ltr">★★ ×${s2}</bdi> مهم</a>` : ''}${s1 ? `<a class="hsPill s1" href="#exams-bank/stars/1"><bdi dir="ltr">★ ×${s1}</bdi> إضافي</a>` : ''}</div>
 </div>
 <div class="routes">
 <a class="route homeTile examLibRoute" href="#exams-lectures">
 <div class="badge">${icon('archive')}</div>
 <h2 dir="ltr">${escHtml(PE_CFG.libraryTitle || 'Past Exams by Lecture')}</h2>
 <p>${escHtml(PE_CFG.libraryCardDesc || 'اختار محاضرة وراجع كل أسئلة الامتحانات السابقة اللي جت عليها مرتّبة من الأهم (★★★) للأقل مع ذكر المصدر والدكتور.')}</p>
-<div class="pills"><span>${examLectureCount}</span>${s3 ? `<span>★★★ ${s3} سؤال أهم</span>` : ''}<span>بدون تكرار</span></div>
+<div class="pills"><span>${examLectureCount}</span>${s3 ? `<span><bdi dir="ltr">★★★ ×${s3}</bdi> أهم</span>` : ''}<span>بدون تكرار</span></div>
 <strong>تصفّح حسب المحاضرة ${icon('left')}</strong></a>
 <a class="route homeTile examBankRoute" href="#exams-bank">
 <div class="badge">${icon('award')}</div>
 <h2 dir="ltr">${escHtml(PE_CFG.bankTitle || 'Past Exams Bank')}</h2>
-<p>${escHtml(PE_CFG.bankCardDesc || 'بنك موحّد كبير لكل أسئلة الفاينلات والميدترمات والكويزات السابقة مع فلترة بالنجوم والدكتور ونوع الامتحان والموضوع.')}</p>
+<p>${escHtml(PE_CFG.bankCardDesc || defaultBankDesc)}</p>
 <div class="pills"><span>${pastBank.length} سؤال</span>${finalsN ? `<span>${finalsN} فاينل</span>` : ''}${midsN ? `<span>${midsN} ميدترم</span>` : ''}${quizzesN ? `<span>${quizzesN} كويز</span>` : ''}</div>
 <strong>افتح بنك الامتحانات السابقة ${icon('left')}</strong></a>
 </div>
@@ -6404,7 +6485,7 @@ function examLecturePage() {
   const s1All = pastBank.filter(q => q.stars === 1).length;
   const peQOnly = pastBank.every(isQuestionsOnly);
   return `<div class="between pageLinks">${rootLink()}<div class="row"><a href="#lectures">منهج الترم ${icon('book')}</a><a href="#exams-bank">بنك الامتحانات السابقة ${icon('left')}</a></div></div>
-<section class="hero examHero">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; PAST EXAMS ARCHIVE</small><h1 dir="ltr">${escHtml(PE_CFG.libraryTitle || 'Past Exams by Lecture')}</h1><span>${escHtml(PE_CFG.librarySubtitle || 'كل أسئلة الامتحانات السابقة موزّعة على محاضرات المنهج ومرتّبة بالنجوم.')} · <bdi>★★★ ${s3All} · ★★ ${s2All} · ★ ${s1All}</bdi></span></div></section>
+<section class="hero examHero">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; PAST EXAMS ARCHIVE</small><h1 dir="ltr">${escHtml(PE_CFG.libraryTitle || 'Past Exams by Lecture')}</h1><span>${escHtml(PE_CFG.librarySubtitle || 'كل أسئلة الامتحانات السابقة موزّعة على محاضرات المنهج ومرتّبة بالنجوم.')} · <bdi dir="ltr">★★★ ×${s3All}</bdi> · <bdi dir="ltr">★★ ×${s2All}</bdi> · <bdi dir="ltr">★ ×${s1All}</bdi></span></div></section>
 <div class="routes syllabus">${availableExams.map(({ n, name, topics, qs }) => {
     const s3 = qs.filter(q => q.stars === 3).length;
     const s2 = qs.filter(q => q.stars === 2).length;
@@ -6420,10 +6501,10 @@ function examLecturePage() {
 <div class="lprogress examLprogress">
   ${peQOnly
     ? `<div class="starBar"><i class="sb3" style="width:${100 * s3 / Math.max(1, qs.length)}%"></i><i class="sb2" style="width:${100 * s2 / Math.max(1, qs.length)}%"></i><i class="sb1" style="width:${100 * s1 / Math.max(1, qs.length)}%"></i></div>
-  <div class="row starRow"><span class="sr3">★★★ ${s3}</span><span class="sr2">★★ ${s2}</span><span class="sr1">★ ${s1}</span>${flg ? `<span>${flagIcon} ${flg}</span>` : ''}</div>`
+  <div class="row starRow"><span class="sr3" dir="ltr">★★★ ×${s3}</span><span class="sr2" dir="ltr">★★ ×${s2}</span><span class="sr1" dir="ltr">★ ×${s1}</span>${flg ? `<span>${flagIcon} ${flg}</span>` : ''}</div>`
     : `<div class="between"><b>حلّيت ${done} من ${qs.length}</b><b>${Math.round(done * 100 / Math.max(1, qs.length))}%</b></div><div class="track"><i style="width:${100 * good / Math.max(1, qs.length)}%"></i><em style="width:${100 * wrong / Math.max(1, qs.length)}%"></em></div>
   <div class="row lprogRow"><span>${icon('tick')} ${good} صح</span><span>${icon('x')} ${wrong} غلط</span><span>${flagIcon} ${flg} معلّم</span></div>
-  <div class="row starRow compactStars"><span class="sr3">★★★ ${s3}</span><span class="sr2">★★ ${s2}</span><span class="sr1">★ ${s1}</span></div>`}
+  <div class="row starRow compactStars"><span class="sr3" dir="ltr">★★★ ×${s3}</span><span class="sr2" dir="ltr">★★ ×${s2}</span><span class="sr1" dir="ltr">★ ×${s1}</span></div>`}
 </div>
 <a href="${url}" class="startLecture">${peQOnly ? 'تصفّح أسئلة الامتحانات' : (done ? 'متابعة حل الامتحانات' : 'ابدأ حل الامتحانات')} ${icon('left')}</a>
 </section>`;
@@ -6619,7 +6700,7 @@ function render(anchor, control) {
     ? (s.lecture === -1 ? (PE_CFG.bankTitle || 'Past Exams Bank') : (titles[s.lecture] + ' · Past Exams'))
     : (titles[s.lecture] || UI.bankTitle || 'Question Bank');
   const heroSub = isExams
-    ? `<bdi>${s.lecture === -1 ? 'كل المحاضرات · امتحانات سابقة' : describe(s.lecture, 'exams') + ' · امتحانات سابقة'}</bdi> · <bdi>${arCount(N, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')}</bdi> · <bdi>★★★ ${s3} · ★★ ${s2} · ★ ${s1}</bdi>`
+    ? `<bdi>${s.lecture === -1 ? 'كل المحاضرات · امتحانات سابقة' : describe(s.lecture, 'exams') + ' · امتحانات سابقة'}</bdi> · <bdi>${arCount(N, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')}</bdi> · <bdi dir="ltr">★★★ ×${s3}</bdi> · <bdi dir="ltr">★★ ×${s2}</bdi> · <bdi dir="ltr">★ ×${s1}</bdi>`
     : `<bdi>${s.lecture === -1 ? 'كل المحاضرات' : describe(s.lecture, 'course')}</bdi> · <bdi>${arCount(N, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤال')}</bdi> · <bdi>${arCount((lec.topics || []).length, 'موضوع واحد', 'موضوعان', 'موضوعات', 'موضوع')}</bdi>`;
   shell.innerHTML = `<aside><div class="aside-top"><div class="between">${btn('close', '', 'x', 'mobile', 'aria-label="إغلاق"')}<div class="brand"><div><b>${escHtml(META.brandName || cfg.code + ' Study Hub')}</b><br><small>${escHtml(isExams ? 'PAST EXAMS' : (META.shortSub || ''))}</small></div>${icon(isExams ? 'award' : 'bolt').replace('ico', 'logo')}</div></div>
 <div class="sep"></div>${asideStatsHtml}<div class="sep"></div></div>
@@ -6633,7 +6714,7 @@ ${settings()}</header>
 <section class="hero${isExams ? ' examHero' : ''}">${traces}<div><small dir="ltr">${escHtml(cfg.code)} &nbsp; / &nbsp; ${escHtml(isExams ? 'PAST EXAMS ARCHIVE' : (META.shortSub || ''))}</small><h1 class="quizName" dir="${textDir(heroTitle)}">${escHtml(heroTitle)}</h1><span>${heroSub}</span></div></section>
 ${mobileHud}
 ${printSummary(visible)}
-<div class="filters"><div class="filterTopRow"><div class="row switch">${btn('focus', 'سؤال بسؤال', 'focus', single ? 'primary' : '')}${btn('all', 'كل الأسئلة', 'list', single ? '' : 'primary')}</div><div class="searchWrap">${icon('search').replace('ico', 'sIco')}<input type="search" data-search="inline" value="${escHtml(query)}" placeholder="${escHtml(isExams ? (PE_CFG.searchPlaceholder || 'ابحث بسؤال، دكتور، سنة، أو موضوع...') : (UI.searchPlaceholder || 'ابحث برقم السؤال أو كلمة...'))}" aria-label="بحث في الأسئلة">${query ? btn('clearq', '', 'x', 'searchClear', 'aria-label="مسح البحث"') : ''}</div></div>${(starMenu || docMenu || etMenu || (lec.topics || []).length > 1 || sourceOptions(all).length > 2 || hasAnyFilter) ? `<div class="row filterMenus">${starMenu}${docMenu}${etMenu}${(lec.topics || []).length > 1 ? menu('topic', [['', UI.allTopicsLabel || (qDir === 'rtl' ? 'كل المواضيع' : 'All topics')], ...(lec.topics || []).map(x => [x, en(x)])], topic, 'الموضوع') : ''}${sourceOptions(all).length > 2 ? menu('source', sourceOptions(all), source, 'المصدر') : ''}${hasAnyFilter ? btn('clear', 'إلغاء الكل', 'x', 'clear') : ''}</div>` : ''}</div>
+<div class="filters"><div class="filterTopRow"><div class="row switch">${btn('focus', 'سؤال بسؤال', 'focus', single ? 'primary' : '')}${btn('all', 'كل الأسئلة', 'list', single ? '' : 'primary')}</div><div class="searchWrap">${icon('search').replace('ico', 'sIco')}<input type="search" data-search="inline" value="${escHtml(query)}" placeholder="${escHtml(isExams ? (PE_CFG.searchPlaceholder || 'ابحث بسؤال، دكتور، سنة، أو موضوع...') : (UI.searchPlaceholder || 'ابحث برقم السؤال أو كلمة...'))}" aria-label="بحث في الأسئلة">${query ? btn('clearq', '', 'x', 'searchClear', 'aria-label="مسح البحث"') : ''}</div></div>${(starMenu || docMenu || etMenu || (lec.topics || []).length > 1 || sourceOptions(all).length > 2 || hasAnyFilter) ? `<div class="row filterMenus">${starMenu}${docMenu}${etMenu}${(lec.topics || []).length > 1 ? menu('topic', [['', UI.allTopicsLabel || 'كل المواضيع'], ...(lec.topics || []).map(x => [x, en(x)])], topic, 'الموضوع') : ''}${sourceOptions(all).length > 2 ? menu('source', sourceOptions(all), source, 'المصدر') : ''}${hasAnyFilter ? btn('clear', 'إلغاء الكل', 'x', 'clear') : ''}</div>` : ''}</div>
 ${activeFilterChips(visible.length, N)}
 ${storageError ? '<div class="notice">تعذّر حفظ التقدّم في المتصفح.</div>' : ''}
 ${!visible.length ? '<div class="panel empty">مفيش أسئلة مطابقة حاليًا' + btn('clear', 'عرض كل الأسئلة') + '</div>' : single ? card(visible[cursor]) + nav : refresh ? card(visible[cursor]) : visible.map(card).join('')}
@@ -7131,11 +7212,11 @@ function editor(q, zoom) {
   const toolsStrip = canDraw
     ? `<div class="drawToolsBar" role="toolbar" aria-label="أدوات الرسم الهندسي">
         <div class="drawToolGroup">${DRAW_TOOLS.map(t => `<button type="button" class="dtBtn${drawTool === t.id && !activeStencil ? ' active' : ''}" data-a="tool-${t.id}" title="${t.hint}">${t.lbl}</button>`).join('')}<button type="button" class="dtBtn dtSnap${drawSnap ? ' active' : ''}" data-a="snap" title="تثبيت الإحداثيات على شبكة 15px">شبكة</button></div>
-        ${stencils ? `<div class="drawStencilGroup" role="group" aria-label="أختام هندسية"><span class="dtPackLbl">أختام:</span>${stencils.map(st => `<button type="button" class="dtStencil${activeStencil === st.id ? ' active' : ''}" data-a="stamp-${st.id}" title="اضغط ثم انقر على اللوحة لإضافة ${st.lbl}">${st.lbl}</button>`).join('')}</div>` : ''}
+        ${stencils ? `<div class="drawStencilGroup" role="group" aria-label="أختام هندسية"><span class="dtPackLbl" dir="rtl">أختام:</span>${stencils.map(st => `<button type="button" class="dtStencil${activeStencil === st.id ? ' active' : ''}" data-a="stamp-${st.id}" title="اضغط ثم انقر على اللوحة لإضافة ${st.lbl}">${st.lbl}</button>`).join('')}</div>` : ''}
       </div>`
     : '';
   const dlgDir = resolveDir(q.text, qDir);
-  dialog.innerHTML = `<div class="between caption"><div class="row">${drawControls}${btn('plus', '＋')}${btn('minus', '−')}${btn('fit', 'Fit')}${hasImg ? btn('native', '1:1', '', '', 'title="Original size"') : ''}</div>${btn('done', 'تم', 'tick', 'primary')}</div>${toolsStrip}<div class="drawTextBar" hidden><input type="text" class="drawTextInp" dir="auto" maxlength="48" placeholder="اكتب التسمية (مثل A, B, Q, M=1) واضغط Enter…"><button type="button" class="primary" data-a="textok">إضافة</button><button type="button" data-a="textcancel">إلغاء</button></div><h3 dir="${dlgDir}" lang="${dlgDir === 'rtl' ? 'ar' : 'en'}">${formatMath(q.text)}</h3><div class="board" data-board="${boardKind}" dir="ltr">${circuit(q, 'dlg_')}</div>${valuesFor(q)}`;
+  dialog.innerHTML = `<div class="between caption"><div class="row">${drawControls}${btn('plus', '＋')}${btn('minus', '−')}${btn('fit', 'ملاءمة')}${hasImg ? btn('native', '1:1', '', '', 'title="الحجم الأصلي"') : ''}</div>${btn('done', 'تم', 'tick', 'primary')}</div>${toolsStrip}<div class="drawTextBar" hidden><input type="text" class="drawTextInp" dir="auto" maxlength="48" placeholder="اكتب التسمية (مثل A, B, Q, M=1) واضغط Enter…"><button type="button" class="primary" data-a="textok">إضافة</button><button type="button" data-a="textcancel">إلغاء</button></div><h3 dir="${dlgDir}" lang="${dlgDir === 'rtl' ? 'ar' : 'en'}">${formatMath(q.text)}</h3><div class="board" data-board="${boardKind}" dir="ltr">${circuit(q, 'dlg_')}</div>${valuesFor(q)}`;
 
   const svg = dialog.querySelector('.circuit'), ink = svg.querySelector('.ink'), boardEl = dialog.querySelector('.board');
   const textBar = dialog.querySelector('.drawTextBar'), textInp = dialog.querySelector('.drawTextInp');
@@ -7707,7 +7788,7 @@ function openCmdPalette() {
    13 · Illustrated Formula / Study Guide V7, Search, Concept Links & Walkthrough
    ========================================================================== */
 let activeFormulaTab = UI.formulaDefaultTab || (FORMULA_TABS[0]?.id || 'f1'), walkIdx = 0, walkAuto = null;
-const FM_SUB_RM = /^(?:[0-9]+|TH|Th|IN|OUT|eq|AB|BC|CD|AC|BD|Δ|φ|RC|RL|max|min|eff|oc|sc|loop|in|out|node|series|parallel|Y|T|S|S1|S2|L|N|C|R|R1|R2|R3|A|B|D|E|V|F|Z|ZT|ZK|ZM|RRM|RSM|AVG|RMS|DC|AC|PIV|FL|NL|BIAS|LIMIT|sec|pri|rect|pp|p-p|supplied|n|p|i|d|s|r|g|k|m|z|tot|adj|branch|source|start|end|ind|drops|loaded|unloaded|shared|top|bot)$/;
+const FM_SUB_RM = /^(?:[0-9]+|TH|Th|th|IN|OUT|eq|AB|BC|CD|AC|BD|Δ|φ|RC|RL|max|min|eff|oc|sc|loop|in|out|node|series|parallel|Y|T|S|S1|S2|L|N|C|R|R1|R2|R3|A|B|D|E|V|F|Z|ZT|ZK|ZM|zk|zm|zt|RRM|RSM|AVG|avg|RMS|rms|DC|dc|AC|ac|PIV|piv|peak|base|line|load|ref|nom|FL|NL|BIAS|LIMIT|sec|pri|rect|pp|p-p|supplied|n|p|i|d|s|r|g|k|m|z|tot|adj|branch|source|start|end|ind|drops|loaded|unloaded|shared|top|bot)$/;
 const MPAREN_L = '<svg class="mpSvg" viewBox="0 0 8 36" preserveAspectRatio="none" aria-hidden="true"><path d="M7.2 1.2 C2.2 7 2.2 29 7.2 34.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 const MPAREN_R = '<svg class="mpSvg" viewBox="0 0 8 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0.8 1.2 C5.8 7 5.8 29 0.8 34.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 const FM_SUP_MAP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', 'ˣ': 'x', 'ⁿ': 'n', 'ᵘ': 'u', 'ᵗ': 't' };
@@ -7779,6 +7860,22 @@ function fmtRichMath(txt) {
   // Auto-format stray plain-text math subscripts/primes outside [[m:...]] / [[en:...]] / code spans
   out = out.replace(/(?<![A-Za-z0-9_\/])([A-Za-zμνηωλσεαβγθπΩτφρΔ][′']?_(?:\{[A-Za-z0-9Δφ\-]+\}|[A-Za-z0-9Δφ]+(?:\([A-Za-z0-9\-]+\))?[²³⁴]?))/g, tok =>
     hold('<bdi dir="ltr" class="mchip">' + fmtFormulaMath(tok) + '</bdi>\u200F')
+  );
+  // BiDi-isolate lecture tags like "(Lec 5)" or "(Lec 10)" so parentheses never split across lines
+  out = out.replace(/(\((?:Lec(?:ture)?\.?\s*\d+(?:\s*[–\-]\s*\d+)?)\))/gi, (_, tag) =>
+    hold('<bdi dir="ltr" class="fLecTag">' + tag + '</bdi>\u200F')
+  );
+  // BiDi-isolate Arabic conjunction "و" glued directly to a Latin term (e.g. "وDatasheet", "وTC")
+  out = out.replace(/(^|[\s(،؛:])و([A-Za-z][A-Za-z0-9_.\-]{1,})/g, (_, pre, term) =>
+    pre + 'و ' + hold('<bdi dir="ltr" class="echip">' + term + '</bdi>\u200F')
+  );
+  // BiDi-isolate ion / particle charge tokens (e.g. e⁻, h⁺, Al³⁺, Cr³⁺) so signs never migrate
+  out = out.replace(/(?<![A-Za-z0-9_])([A-Za-z]{1,2}[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻])/g, (_, ion) =>
+    hold('<bdi dir="ltr" class="mchip">' + ion + '</bdi>\u200F')
+  );
+  // BiDi-isolate standalone percentages (e.g. 50%, 20%) so % never flips before the number in RTL
+  out = out.replace(/(?<![A-Za-z0-9_.])(\d+(?:\.\d+)?%)/g, (_, pct) =>
+    hold('<bdi dir="ltr">' + pct + '</bdi>\u200F')
   );
   out = out.replace(/\*\*([^\n*]+)\*\*/g, '<strong>$1</strong>');
   return out.replace(/\uE000(\d+)\uE001/g, (_, idx) => stash[+idx]);
@@ -7858,7 +7955,7 @@ function openFormulas(targetTab, targetCard = null) {
     `<div class="uxHead"><h3>${icon('sigma')} ${escHtml(UI.formulaModalTitle || ('مرجع ' + cfg.code))}</h3><button type="button" data-close-ux aria-label="إغلاق">${icon('x')}</button></div>` +
     `<div class="uxBody"><div class="fSearchBar">${icon('search')}<input type="search" id="f-search" enterkeyhint="search" placeholder="${escHtml(UI.formulaSearchPlaceholder || 'ابحث في كل قواعد وشرح وأمثلة المرجع...')}" autocomplete="off" aria-label="بحث في مرجع القوانين"><button type="button" id="f-search-clear" class="fSearchClear" aria-label="مسح البحث" hidden>${icon('x')}</button></div>` +
     `<div class="fTabsWrap" id="f-tabs-wrap"><div class="fTabsHead"><span>فهرس المحاضرات والأقسام</span><span class="fTabsCount">${escHtml(tabsCountLabel)}</span></div><nav class="fTabs" id="f-tabs" aria-label="أقسام ومحاضرات المرجع"></nav></div>` +
-    `<div class="fNavBar" id="f-nav-bar"><button type="button" class="fNavBtn" data-fnav="prev" aria-label="القسم السابق">‹ السابقة</button><button type="button" class="fNavCur" data-fnav="top" title="العودة لفهرس المحاضرات"><span class="fNavPos" id="f-nav-pos"></span><span class="fNavTitle" id="f-nav-title"></span><span>↑</span></button><button type="button" class="fNavBtn" data-fnav="next" aria-label="القسم التالي">التالية ›</button></div>` +
+    `<div class="fNavBar" id="f-nav-bar"><button type="button" class="fNavBtn" data-fnav="prev" aria-label="القسم السابق">‹ السابقة</button><button type="button" class="fNavCur" data-fnav="top" title="العودة لفهرس المحاضرات"><span class="fNavPos" id="f-nav-pos" dir="ltr"></span><span class="fNavTitle" id="f-nav-title"></span><span>↑</span></button><button type="button" class="fNavBtn" data-fnav="next" aria-label="القسم التالي">التالية ›</button></div>` +
     `<div id="f-walk"></div><div class="fStack" id="f-grid"></div></div>` +
     `<div class="uxFoot"><span>${escHtml(UI.formulaModalFooter || 'المرجع السريع للمادة')}</span><span>اختصار سريع: L</span></div>`,
     'guideModal'
@@ -7902,7 +7999,7 @@ function openFormulas(targetTab, targetCard = null) {
 </div>
 <div class="walkStepsBar">${steps.map((x, i) => `<button type="button" class="walkDot${i === walkIdx ? ' active' : ''}" data-wki="${i}"><span class="wNum">${i + 1}</span><span>${fmtRichMath(x.label)}</span></button>`).join('')}</div>
 <div class="walkStage">
-<div class="fDiagram">${GUIDE_SVGS[st.svg] || ''}</div>
+${st.svg && GUIDE_SVGS[st.svg] ? `<div class="fDiagram">${GUIDE_SVGS[st.svg]}</div>` : ''}
 <div class="walkDesc">
 <h5>${fmtRichMath(st.title)}</h5>
 ${renderTiles(st.tiles, '')}
@@ -7938,6 +8035,24 @@ ${renderTiles(st.tiles, '')}
     return items.length ? `<div class="fFigureGrid${items.length === 4 ? ' is-4' : ''}">${items.join('')}</div>` : '';
   }
 
+  function renderPoints(points) {
+    if (!Array.isArray(points) || !points.length) return '';
+    const items = points.map(pt => {
+      if (typeof pt === 'string') {
+        const txt = pt.trim();
+        return txt ? `<li class="fPoint"><span class="fPointDot" aria-hidden="true"></span><span class="fPointBody"><span class="fPointText">${fmtRichMath(txt)}</span></span></li>` : '';
+      }
+      if (pt && typeof pt === 'object') {
+        const term = String(pt.term ?? pt.title ?? pt.k ?? '').trim();
+        const text = String(pt.text ?? pt.body ?? pt.v ?? '').trim();
+        if (!term && !text) return '';
+        return `<li class="fPoint"><span class="fPointDot" aria-hidden="true"></span><span class="fPointBody">${term ? `<strong class="fPointTerm">${fmtRichMath(term)}</strong>` : ''}${term && text ? `<span class="fPointSep">: </span>` : ''}${text ? `<span class="fPointText">${fmtRichMath(text)}</span>` : ''}</span></li>`;
+      }
+      return '';
+    }).filter(Boolean);
+    return items.length ? `<div class="fPoints"><div class="fPointsHead">أهم النقاط والمفاهيم الأساسية</div><ul class="fPointsList">${items.join('')}</ul></div>` : '';
+  }
+
   function drawCard(c, tabLabel = '') {
     const badges = [
       c.extra ? `<span class="fExtraBadge">${escHtml(c.extra)}</span>` : '',
@@ -7949,15 +8064,21 @@ ${renderTiles(st.tiles, '')}
     if (c.svg && GUIDE_SVGS[c.svg]) parts.push(`<div class="fDiagram">${GUIDE_SVGS[c.svg]}</div>`);
     const figHtml = renderGuideFigures(c);
     if (figHtml) parts.push(figHtml);
+    const ptsHtml = renderPoints(c.points);
+    if (ptsHtml) parts.push(ptsHtml);
     if (c.code) {
       const codeSpec = typeof c.code === 'string' ? c.code : `${c.code.lang || 'code'}|${c.code.body || ''}`;
       parts.push(renderCodeBlock(codeSpec));
     }
     if (c.table) {
-      const tblSpec = typeof c.table === 'string'
-        ? c.table
-        : [(c.table.headers || []).join('|'), ...(c.table.rows || []).map(r => r.join('|'))].join(';;');
-      parts.push(renderTableBlock(tblSpec));
+      const rows = typeof c.table === 'string'
+        ? c.table.split(';;').map(r => r.split('|').map(cell => cell.trim()))
+        : [c.table.headers || [], ...(c.table.rows || [])];
+      const rawTxt = rows.flat().join(' ');
+      const tblDir = /[\u0600-\u06FF]/.test(rawTxt) ? 'rtl' : 'ltr';
+      const th = (rows[0] || []).map(cell => `<th>${fmtRichMath(cell)}</th>`).join('');
+      const tb = rows.slice(1).map(r => `<tr>${r.map(cell => `<td>${fmtRichMath(cell)}</td>`).join('')}</tr>`).join('');
+      parts.push(`<div class="mtableWrap" dir="${tblDir}"><table class="mtable"><thead><tr>${th}</tr></thead>${tb ? `<tbody>${tb}</tbody>` : ''}</table></div>`);
     }
     if (c.tiles) parts.push(renderTiles(c.tiles, c.cols || ''));
     if (c.steps) parts.push(`<ol class="fSteps">${c.steps.map((st, i) => `<li><b class="sNum">${i + 1}</b><span>${fmtRichMath(st)}</span></li>`).join('')}</ol>`);
@@ -7970,10 +8091,11 @@ ${renderTiles(st.tiles, '')}
 
   function cardMatches(tb, c, qTokens) {
     const tileTxt = (c.tiles || []).map(t => (t.tag || '') + ' ' + (t.sub || '') + ' ' + (t.math || []).join(' ')).join(' ');
+    const ptsTxt = (c.points || []).map(pt => typeof pt === 'string' ? pt : `${pt?.term || pt?.title || pt?.k || ''} ${pt?.text || pt?.body || pt?.v || ''}`).join(' ');
     const exTxt = c.example ? ((c.example.q || '') + ' ' + (c.example.ans || '') + ' ' + (c.example.steps || []).join(' ')) : '';
     const codeTxt = c.code ? (typeof c.code === 'string' ? c.code : ((c.code.lang || '') + ' ' + (c.code.body || ''))) : '';
     const tblTxt = c.table ? (typeof c.table === 'string' ? c.table : JSON.stringify(c.table)) : '';
-    const hay = normSearch([c.id, c.t, c.sub, c.extra, c.simple, c.keywords, c.note, c.tip, c.warn, (c.steps || []).join(' '), tileTxt, exTxt, codeTxt, tblTxt].filter(Boolean).join(' '));
+    const hay = normSearch([c.id, c.t, c.sub, c.extra, c.simple, c.keywords, c.note, c.tip, c.warn, ptsTxt, (c.steps || []).join(' '), tileTxt, exTxt, codeTxt, tblTxt].filter(Boolean).join(' '));
     return qTokens.every(tok => hay.includes(tok));
   }
 
@@ -8940,4 +9062,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 --></body></html>
 
-<!-- study-hub-engine: d4ea0997f106 -->
+<!-- study-hub-engine: eefe0a766aa9 -->
